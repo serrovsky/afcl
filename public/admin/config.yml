@@ -327,7 +327,7 @@ collections:
               - { name: orgao, label: Órgão, hint: 'Ex.: Direção, Assembleia Geral, Conselho Fiscal', widget: string }
               - { name: cargo, label: Cargo, widget: string }
               - { name: nome, label: Nome, widget: string }
-          - { name: morada, label: Morada, widget: string, required: false }
+          - { name: morada, label: Morada, hint: 'Uma linha por parte da morada.', widget: text, required: false }
           - { name: email, label: Email, widget: string, required: false }
           - { name: telefone, label: Telefone, widget: string, required: false }
           - name: redes

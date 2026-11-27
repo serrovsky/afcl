@@ -1,0 +1,58 @@
+---
+/**
+ * Texto que se escreve e apaga, rodando por várias frases.
+ * Leitores de ecrã e quem prefere menos movimento recebem só a primeira frase, fixa.
+ */
+interface Props {
+  frases: string[];
+}
+const { frases } = Astro.props;
+---
+<span class="tw" data-frases={JSON.stringify(frases)}>
+  <span class="visually-hidden">{frases[0]}</span>
+  <span class="tw__txt" aria-hidden="true">{frases[0]}</span><span class="tw__caret" aria-hidden="true"></span>
+</span>
+
+<script>
+  const ESCREVER = 55;
+  const APAGAR = 30;
+  const PAUSA = 2200;
+  const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('.tw[data-frases]').forEach((el) => {
+    const txt = el.querySelector<HTMLElement>('.tw__txt');
+    const frases: string[] = JSON.parse(el.dataset.frases ?? '[]');
+    if (!txt || frases.length < 2 || reduzido) return;
+    el.classList.add('tw--on');
+
+    let i = 0;
+    const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const visivel = () => new Promise<void>((r) => {
+      if (!document.hidden) return r();
+      document.addEventListener('visibilitychange', () => r(), { once: true });
+    });
+
+    (async () => {
+      await espera(PAUSA);
+      for (;;) {
+        await visivel();
+        const atual = frases[i];
+        for (let n = atual.length; n >= 0; n--) { txt.textContent = atual.slice(0, n); await espera(APAGAR); }
+        i = (i + 1) % frases.length;
+        const nova = frases[i];
+        for (let n = 1; n <= nova.length; n++) { txt.textContent = nova.slice(0, n); await espera(ESCREVER); }
+        await espera(PAUSA);
+      }
+    })();
+  });
+</script>
+
+<style>
+  .tw__txt { color: var(--teal-on-night, #5ccad8); }
+  .tw__caret { display: none; }
+  .tw--on .tw__caret {
+    display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em;
+    background: currentColor; animation: tw-pisca 1s steps(1) infinite;
+  }
+  @keyframes tw-pisca { 50% { opacity: 0; } }
+</style>

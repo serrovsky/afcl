@@ -29,7 +29,7 @@ const ano = new Date().getFullYear();
       <div>
         <h2 class="ftr__h">{_('footer.contacts')}</h2>
         <ul class="ftr__list">
-          {assoc.morada && <li>{assoc.morada}</li>}
+          {assoc.morada && <li class="morada">{assoc.morada}</li>}
           {assoc.email && <li><a href={`mailto:${assoc.email}`}>{assoc.email}</a></li>}
           {assoc.telefone && <li>{assoc.telefone}</li>}
           <li><a href={url(lang, '/contactos')}>{_('nav.contactos')} →</a></li>
@@ -79,4 +79,5 @@ const ano = new Date().getFullYear();
   .ftr__social { display: flex; gap: 12px; }
   .ftr__social a { width: 44px; height: 44px; border: 1px solid rgba(234,244,245,.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--on-night); }
   .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 24px 32px; border-top: 1px solid rgba(234,244,245,.16); font-size: 13px; color: var(--on-night-muted); }
+  .morada { white-space: pre-line; line-height: 1.6; margin-bottom: 8px; }
 </style>

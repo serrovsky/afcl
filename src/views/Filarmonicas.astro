@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import LogoTile from '../components/LogoTile.astro';
 import MapaConcelho from '../components/MapaConcelho.astro';
+import Typewriter from '../components/Typewriter.astro';
 import { anoDe, filarmonicas, logoDe } from '../lib/dados';
 import { t, url, type Lang } from '../i18n/ui';
 
@@ -10,6 +11,10 @@ const { lang } = Astro.props;
 const _ = t(lang);
 const fils = await filarmonicas();
 const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
+// Pares de localidades, com as contrações certas; juntos cobrem as 11 filarmónicas.
+const frases = lang === 'en'
+  ? ['from Monte Redondo to Arrabal', 'from Bajouca to Caranguejeira', 'from Pousos to Cortes', 'from Chãs to Marrazes', 'from Bidoeira to Soutocico', 'from Maceira to Monte Redondo']
+  : ['de Monte Redondo ao Arrabal', 'da Bajouca à Caranguejeira', 'dos Pousos às Cortes', 'das Chãs aos Marrazes', 'da Bidoeira ao Soutocico', 'da Maceira a Monte Redondo'];
 ---
 <Base lang={lang} title={_('nav.filarmonicas')} description={_('fil.index.lead')} active="filarmonicas">
   <section class="section on-night">
@@ -17,7 +22,7 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
       <div>
         <p class="kicker">{_('nav.filarmonicas')}</p>
         <h1 class="h1">{_('home.fil.title')}</h1>
-        <p class="lead">{_('fil.index.lead')}</p>
+        <p class="lead">{_('fil.index.lead.pre')}<Typewriter frases={frases} />{_('fil.index.lead.post')}</p>
       </div>
       <div class="intro__map"><MapaConcelho lang={lang} pontos={fils} hrefDe={hrefFil} /></div>
     </div>
