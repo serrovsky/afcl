@@ -1,0 +1,50 @@
+{
+  "slug": "banda-sinfonica",
+  "ordem": 1,
+  "publicado": true,
+  "nome": {
+    "pt": "Banda Sinfónica da AFCL",
+    "en": "AFCL Symphonic Band"
+  },
+  "kicker": {
+    "pt": "Desde 2013",
+    "en": "Since 2013"
+  },
+  "resumo": {
+    "pt": "Músicos das 11 filarmónicas, selecionados por audição. Todos os anos abre a temporada com o Concerto de Ano Novo.",
+    "en": "Musicians from the 11 bands, selected by audition. Every year it opens the season with the New Year's Concert."
+  },
+  "corpo": {
+    "pt": [
+      "A Banda Sinfónica da AFCL estreou-se a 5 de janeiro de 2013, no Teatro José Lúcio da Silva, com cerca de 50 músicos escolhidos por audição entre as 11 filarmónicas do concelho. A primeira direção artística coube a Alberto Roque e Paulo Salgado, com Jean-Sébastien Béreau como maestro convidado.",
+      "A direção artística é rotativa entre as filarmónicas, e o Concerto de Ano Novo tornou-se a sua tradição. Em 2026, cerca de 100 músicos subiram ao palco sob a direção de Nuno Mendes e Nuno Pinheiro, com José Alberto Pina como maestro convidado."
+    ],
+    "en": [
+      "The AFCL Symphonic Band made its debut on 5 January 2013 at Teatro José Lúcio da Silva, with around 50 musicians chosen by audition from the 11 bands of the municipality. Its first artistic directors were Alberto Roque and Paulo Salgado, with Jean-Sébastien Béreau as guest conductor.",
+      "Artistic direction rotates between the bands, and the New Year's Concert has become its tradition. In 2026 around 100 musicians performed under Nuno Mendes and Nuno Pinheiro, with José Alberto Pina as guest conductor."
+    ]
+  },
+  "factos": [
+    {
+      "valor": "2013",
+      "pt": "estreia, a 5 de janeiro, no Teatro José Lúcio da Silva",
+      "en": "debut, on 5 January, at Teatro José Lúcio da Silva"
+    },
+    {
+      "valor": "11",
+      "pt": "filarmónicas de onde vêm os músicos",
+      "en": "bands the musicians come from"
+    },
+    {
+      "valor": "≈100",
+      "pt": "músicos no Concerto de Ano Novo 2026",
+      "en": "musicians at the 2026 New Year's Concert"
+    }
+  ],
+  "marcos": [],
+  "fontes": [
+    "https://www.regiaodeleiria.pt/2013/01/",
+    "https://www.viralagenda.com/pt/events/1726252"
+  ],
+  "logo": "banda-sinfonica.png"
+}

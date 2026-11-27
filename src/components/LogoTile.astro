@@ -9,7 +9,8 @@ interface Props {
   mono?: boolean;
 }
 const { src, alt, size = 60, mono = false } = Astro.props;
-const inner = Math.round(size * 0.73);
+// 0.68 mantém um logótipo quadrado inteiro dentro do círculo.
+const inner = Math.round(size * 0.68);
 ---
 <span class:list={['tile', { 'tile--mono': mono }]} style={`--s:${size}px;--i:${inner}px`}>
   <Image src={src} alt={alt} width={inner * 2} />

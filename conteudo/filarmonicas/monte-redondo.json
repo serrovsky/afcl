@@ -1,0 +1,59 @@
+{
+  "slug": "monte-redondo",
+  "nome": "Sociedade Filarmónica de Monte Redondo",
+  "nomeCurto": "Monte Redondo",
+  "localidade": "Monte Redondo",
+  "fundacao": "1872",
+  "historia": "A mais antiga filarmónica do concelho de Leiria. Nasceu de um grupo de rapazes que tocava pelas ruas no Carnaval; num desses Carnavais, o Padre Pedrosa sugeriu a criação de uma filarmónica. A Família Costa forneceu os instrumentos e o fardamento, contratou o maestro Stophels e cedeu as instalações para os ensaios.",
+  "marcos": [
+    {
+      "ano": "1872",
+      "texto": "Fundação, com o apoio da Família Costa e a regência do maestro Stophels."
+    },
+    {
+      "ano": "1986",
+      "texto": "Gualdino Branco assume a direção da banda (até 1996)."
+    },
+    {
+      "ano": "c. 1996",
+      "texto": "Gualdino Branco funda a escola de música."
+    },
+    {
+      "ano": "2017",
+      "texto": "Gualdino Branco regressa como maestro da banda."
+    }
+  ],
+  "maestro": "Gualdino Branco",
+  "presidente": "Jorge Manuel da Silva Rodrigues",
+  "musicos": null,
+  "escola": "Academia de Artes (Escola de Música e Escola de Dança). Secretaria aos sábados, 9h–12h e 14h–17h.",
+  "outrasFormacoes": [],
+  "sede": "R. Luís Pereira da Costa 14, 2425-617 Monte Redondo",
+  "email": "bandanossamredondo@gmail.com",
+  "telefone": "244 685 759",
+  "site": "https://filarmonicamr.pt",
+  "redes": {
+    "facebook": "https://www.facebook.com/bandamonteredondo",
+    "instagram": "https://www.instagram.com/filarmonicamr",
+    "youtube": "https://www.youtube.com/@filarmonicamonteredondo",
+    "tiktok": "https://www.tiktok.com/@filarmonicamr"
+  },
+  "confirmar": [
+    "maestro atual (a página não diz 'atual')",
+    "número de músicos",
+    "ano exato da escola"
+  ],
+  "fontes": [
+    "https://filarmonicamr.pt/historia",
+    "https://filarmonicamr.pt/maestros",
+    "https://filarmonicamr.pt/direcao",
+    "https://filarmonicamr.pt/escola-musica",
+    "https://filarmonicamr.pt/contactos"
+  ],
+  "mapa": {
+    "x": 39.7,
+    "y": 23.6,
+    "lado": "esquerda"
+  },
+  "logo": "monteredondo-cor.png"
+}

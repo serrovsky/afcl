@@ -1,0 +1,79 @@
+{
+  "slug": "chas",
+  "nome": "Filarmónica do Sagrado Coração de Jesus e Maria",
+  "nomeCurto": "Chãs",
+  "localidade": "Chãs, Regueira de Pontes",
+  "fundacao": "1896",
+  "historia": "Fundada em 1896 no lugar de Chãs, freguesia de Regueira de Pontes, por António Fonseca e o filho Joaquim Vieira, entre outros. Os primeiros estatutos datam de 23 de abril de 1931, com 39 músicos a assinar a primeira ata. Entre 1994 e 2000, com o maestro Vítor Santos, a banda e a escola foram reestruturadas, com ensino gratuito. Tem mais de 250 obras em repertório, é Instituição de Utilidade Pública desde 2004 e inaugurou em 2008 o auditório e sede.",
+  "marcos": [
+    {
+      "ano": "1896",
+      "texto": "Fundação."
+    },
+    {
+      "ano": "1931",
+      "texto": "Primeiros estatutos (23 de abril)."
+    },
+    {
+      "ano": "1991",
+      "texto": "Primeira gravação, em cassete."
+    },
+    {
+      "ano": "1996",
+      "texto": "Centenário e criação da Orquestra de Sopros."
+    },
+    {
+      "ano": "2004",
+      "texto": "Instituição de Utilidade Pública; primeiro CD."
+    },
+    {
+      "ano": "2008",
+      "texto": "Novo edifício-sede e auditório."
+    },
+    {
+      "ano": "2010",
+      "texto": "Concertos em Nyon e Gland, na Suíça."
+    },
+    {
+      "ano": "2017",
+      "texto": "Galardão do Município de Leiria e Medalha de Prata da Região de Turismo de Leiria."
+    }
+  ],
+  "maestro": "Pedro Henriques (desde novembro de 2024)",
+  "presidente": "Hermínia Moteiro Dinis Gaspar",
+  "musicos": null,
+  "escola": "Escola de Música de Chãs (e=mc2), direção pedagógica de Juliana Gaspar. A partir dos 3 anos (classe infantil); instrumentos, canto, guitarra elétrica, bateria e combos.",
+  "outrasFormacoes": [
+    "Orquestra de Sopros",
+    "Classe de canto",
+    "Combos"
+  ],
+  "sede": "R. da Filarmónica 110, 2415-215 Regueira de Pontes, Leiria",
+  "email": "filarchas@filarchas.pt",
+  "emailEscola": "filarchas.escola@gmail.com",
+  "telefone": "244 841 511",
+  "site": "https://filarchas.pt",
+  "redes": {
+    "facebook": "https://www.facebook.com/filarchas",
+    "instagram": "https://www.instagram.com/filarchas",
+    "youtube": "https://www.youtube.com/@filarchas"
+  },
+  "confirmar": [
+    "maestro (o historial ainda refere Rolando Ferreira)",
+    "número de músicos",
+    "corpos sociais são de 2023"
+  ],
+  "fontes": [
+    "https://filarchas.pt/historial/",
+    "https://filarchas.pt/maestro/",
+    "https://filarchas.pt/corpos-sociais/",
+    "https://filarchas.pt/sobre-a-escola/",
+    "https://filarchas.pt/contactos/"
+  ],
+  "mapa": {
+    "x": 45.0,
+    "y": 53.6,
+    "lado": "esquerda"
+  },
+  "logo": "chas.png"
+}

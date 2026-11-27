@@ -1,0 +1,43 @@
+{
+  "slug": "ensemble-de-sopros",
+  "ordem": 2,
+  "publicado": true,
+  "nome": {
+    "pt": "Ensemble de Sopros da AFCL",
+    "en": "AFCL Wind Ensemble"
+  },
+  "kicker": {
+    "pt": "Música de câmara",
+    "en": "Chamber music"
+  },
+  "resumo": {
+    "pt": "Solistas selecionados das filarmónicas do concelho, num formato de câmara.",
+    "en": "Selected soloists from the municipality's bands, in a chamber format."
+  },
+  "corpo": {
+    "pt": [
+      "O Ensemble de Sopros reúne músicos selecionados das filarmónicas do concelho. Atuou na Fundação Calouste Gulbenkian em outubro de 2021, sob a direção de Alberto Roque, e encerrou o II Festival Leiria Cidade Criativa da Música, a 9 de dezembro de 2023, dirigido por Tiago Alves."
+    ],
+    "en": [
+      "The Wind Ensemble brings together selected musicians from the municipality's bands. It performed at the Calouste Gulbenkian Foundation in October 2021 under Alberto Roque, and closed the 2nd Leiria Creative City of Music Festival on 9 December 2023, conducted by Tiago Alves."
+    ]
+  },
+  "factos": [],
+  "marcos": [
+    {
+      "ano": "2021",
+      "pt": "Concerto na Fundação Calouste Gulbenkian, dirigido por Alberto Roque.",
+      "en": "Concert at the Calouste Gulbenkian Foundation, conducted by Alberto Roque."
+    },
+    {
+      "ano": "2023",
+      "pt": "Encerra o II Festival Leiria Cidade Criativa da Música, dirigido por Tiago Alves.",
+      "en": "Closes the 2nd Leiria Creative City of Music Festival, conducted by Tiago Alves."
+    }
+  ],
+  "fontes": [
+    "https://www.regiaodeleiria.pt/2021/10/",
+    "https://leiriagenda.cm-leiria.pt"
+  ],
+  "logo": "ensemble-de-sopros.png"
+}

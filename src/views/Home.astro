@@ -1,10 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import EventoCartao from '../components/EventoCartao.astro';
 import MapaConcelho from '../components/MapaConcelho.astro';
 import LogoTile from '../components/LogoTile.astro';
 import assoc from '../../conteudo/associacao.json';
-import { anoDe, eventos, filarmonicas, logoDe, valencias, dataEvento } from '../lib/dados';
+import { anoDe, eventos, filarmonicas, logoDe, valencias, dataEvento, logoValencia } from '../lib/dados';
 import { pick, t, url, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -126,7 +127,9 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
       <div class="grid-auto">
         {vals.map((v) => (
           <a class="val" href={url(lang, `/valencias/${v.slug}`)}>
-            <span class="panel val__panel" aria-hidden="true"><span>{pick(v.nome, lang)}</span></span>
+            <span class:list={['panel val__panel', { 'val__panel--logo': logoValencia(v) }]} aria-hidden="true">
+              {logoValencia(v) ? <Image src={logoValencia(v)!} alt="" width={360} /> : <span>{pick(v.nome, lang)}</span>}
+            </span>
             <span class="kicker val__k">{pick(v.kicker, lang)}</span>
             <span class="val__t">{pick(v.nome, lang)}</span>
             <span class="val__r">{pick(v.resumo, lang)}</span>
@@ -187,6 +190,8 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
   .val__lead { margin: 20px 0 48px; }
   .val { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
   .val__panel { aspect-ratio: 16 / 10; display: flex; align-items: flex-end; padding: 20px; }
+  .val__panel--logo { align-items: center; justify-content: center; background: var(--surface); background-image: none; border: 1px solid var(--line); }
+  .val__panel--logo img { max-width: 62%; max-height: 70%; width: auto; object-fit: contain; }
   .val__panel span { font-family: var(--f-display); font-size: 28px; line-height: 1.1; color: #fff; max-width: 10em; }
   .val__k { margin: 20px 0 0; }
   .val__t { margin-top: 8px; font-family: var(--f-display); font-size: 26px; line-height: 1.2; }

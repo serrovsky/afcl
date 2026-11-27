@@ -1,0 +1,359 @@
+# Sveltia CMS — gestão de conteúdos do site da AFCL
+# Documentação: https://github.com/sveltia/sveltia-cms
+# Cada gravação faz um commit no repositório; o site atualiza-se na publicação seguinte.
+
+backend:
+  name: github
+  repo: serrovsky/afcl
+  branch: main
+  commit_messages:
+    create: 'Conteúdo: cria {{collection}} «{{slug}}»'
+    update: 'Conteúdo: atualiza {{collection}} «{{slug}}»'
+    delete: 'Conteúdo: apaga {{collection}} «{{slug}}»'
+    uploadMedia: 'Conteúdo: carrega «{{path}}»'
+    deleteMedia: 'Conteúdo: apaga «{{path}}»'
+
+site_url: https://afcleiria.pt
+display_url: https://afcleiria.pt
+logo_url: /favicon.png
+
+media_folder: /conteudo/logos
+public_folder: ''
+
+collections:
+  # ---------------------------------------------------------------- Agenda
+  - name: eventos
+    label: Agenda
+    label_singular: Evento
+    description: 'Concertos, festivais e outros eventos. Os eventos passados ficam automaticamente no arquivo.'
+    folder: conteudo/eventos
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: slug
+    slug: '{{slug}}'
+    summary: '{{slug}}'
+    sortable_fields: [slug]
+    fields:
+      - name: slug
+        label: Identificador
+        hint: 'Aparece no endereço da página. Só minúsculas, números e hífenes (ex.: concerto-ano-novo-2027). Não mudar depois de publicado.'
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use só minúsculas, números e hífenes.']
+      - name: titulo
+        label: Título
+        widget: object
+        fields:
+          - { name: pt, label: Português, widget: string }
+          - { name: en, label: Inglês, widget: string, required: false }
+      - name: tipo
+        label: Tipo
+        widget: select
+        default: afcl
+        options:
+          - { label: AFCL e valências, value: afcl }
+          - { label: Filarmónica, value: filarmonica }
+          - { label: Festival, value: festival }
+      - name: organizador
+        label: Organizador (como aparece no site)
+        widget: string
+      - name: valencia
+        label: Valência
+        hint: 'Se o evento for de uma valência, aparece também na página dela.'
+        widget: relation
+        collection: valencias
+        value_field: slug
+        search_fields: [slug, nome.pt]
+        display_fields: [nome.pt]
+        required: false
+      - name: filarmonica
+        label: Filarmónica
+        hint: 'Se o evento for de uma filarmónica, aparece também na página dela.'
+        widget: relation
+        collection: filarmonicas
+        value_field: slug
+        search_fields: [nomeCurto, nome]
+        display_fields: [nomeCurto]
+        required: false
+      - name: inicio
+        label: Início (data e hora)
+        hint: 'Hora de Lisboa. Preencha quando a data e a hora estão confirmadas.'
+        widget: datetime
+        format: 'YYYY-MM-DDTHH:mm'
+        required: false
+      - name: fim
+        label: Fim (opcional)
+        widget: datetime
+        format: 'YYYY-MM-DDTHH:mm'
+        required: false
+      - name: data
+        label: Dia (sem hora)
+        hint: 'Use quando se sabe o dia mas não a hora.'
+        widget: datetime
+        format: 'YYYY-MM-DD'
+        time_format: false
+        required: false
+      - name: mes
+        label: Mês (só se o dia ainda não estiver confirmado)
+        hint: 'Formato AAAA-MM (ex.: 2027-04). O evento aparece como «data a confirmar».'
+        widget: string
+        pattern: ['^(\d{4}-\d{2})?$', 'Formato AAAA-MM.']
+        required: false
+      - { name: local, label: Local, widget: string, required: false }
+      - { name: morada, label: Localidade ou morada, widget: string, required: false }
+      - { name: preco, label: Preço, hint: 'Ex.: Entrada livre, 10 €', widget: string, required: false }
+      - { name: link, label: Link para bilhetes ou mais informação, widget: string, required: false }
+      - name: descricao
+        label: Descrição
+        widget: object
+        fields:
+          - { name: pt, label: Português, widget: text }
+          - { name: en, label: Inglês, widget: text, required: false }
+      - name: fontes
+        label: Fontes (links)
+        widget: list
+        field: { name: url, label: Link, widget: string }
+        required: false
+
+  # ---------------------------------------------------------- Filarmónicas
+  - name: filarmonicas
+    label: Filarmónicas
+    label_singular: Filarmónica
+    folder: conteudo/filarmonicas
+    extension: json
+    format: json
+    create: false
+    delete: false
+    identifier_field: slug
+    slug: '{{slug}}'
+    summary: '{{nomeCurto}}'
+    sortable_fields: [nomeCurto, fundacao]
+    fields:
+      - { name: slug, label: Identificador, widget: string, hint: 'Não mudar.'}
+      - { name: nome, label: Nome oficial, widget: string }
+      - { name: nomeCurto, label: Nome curto, widget: string }
+      - { name: localidade, label: Localidade, widget: string }
+      - { name: fundacao, label: Fundação, hint: 'AAAA ou AAAA-MM-DD', widget: string }
+      - { name: historia, label: História, widget: text, required: false }
+      - name: marcos
+        label: Marcos
+        widget: list
+        summary: '{{fields.ano}} — {{fields.texto}}'
+        required: false
+        fields:
+          - { name: ano, label: Ano, widget: string }
+          - { name: texto, label: O que aconteceu, widget: string }
+      - { name: maestro, label: Maestro, widget: string, required: false }
+      - { name: presidente, label: Presidente da direção, widget: string, required: false }
+      - { name: musicos, label: Número de músicos, widget: string, required: false }
+      - { name: escola, label: Escola de música, widget: text, required: false }
+      - name: outrasFormacoes
+        label: Outras formações
+        widget: list
+        field: { name: nome, label: Formação, widget: string }
+        required: false
+      - { name: sede, label: Morada da sede, widget: string, required: false }
+      - { name: email, label: Email, widget: string, required: false }
+      - { name: telefone, label: Telefone, widget: string, required: false }
+      - { name: emailEscola, label: Email da escola, widget: string, required: false }
+      - { name: telefoneEscola, label: Telefone da escola, widget: string, required: false }
+      - { name: site, label: Site, widget: string, required: false }
+      - name: redes
+        label: Redes sociais
+        widget: object
+        required: false
+        fields:
+          - { name: facebook, label: Facebook, widget: string, required: false }
+          - { name: instagram, label: Instagram, widget: string, required: false }
+          - { name: youtube, label: YouTube, widget: string, required: false }
+          - { name: tiktok, label: TikTok, widget: string, required: false }
+      - name: logo
+        label: Logótipo
+        hint: 'PNG, JPG, WebP ou SVG, com fundo transparente ou branco. Dê ao ficheiro o nome da filarmónica (ex.: arrabal.jpg) antes de o carregar.'
+        widget: image
+        media_folder: /conteudo/logos
+        public_folder: ''
+      - name: mapa
+        label: Posição no mapa
+        hint: 'Percentagens a partir do canto superior esquerdo do mapa.'
+        widget: object
+        collapsed: true
+        fields:
+          - { name: x, label: Horizontal (%), widget: number, value_type: float, min: 0, max: 100 }
+          - { name: y, label: Vertical (%), widget: number, value_type: float, min: 0, max: 100 }
+          - name: lado
+            label: Nome do lado
+            widget: select
+            options:
+              - { label: Direita, value: direita }
+              - { label: Esquerda, value: esquerda }
+      - name: confirmar
+        label: A confirmar (notas internas, não aparecem no site)
+        widget: list
+        field: { name: nota, label: Nota, widget: string }
+        required: false
+      - name: fontes
+        label: Fontes (links)
+        widget: list
+        field: { name: url, label: Link, widget: string }
+        required: false
+
+  # ------------------------------------------------------------- Valências
+  - name: valencias
+    label: Valências
+    label_singular: Valência
+    folder: conteudo/valencias
+    extension: json
+    format: json
+    create: true
+    delete: false
+    identifier_field: slug
+    slug: '{{slug}}'
+    summary: '{{slug}}'
+    sortable_fields: [ordem, slug]
+    fields:
+      - name: slug
+        label: Identificador
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use só minúsculas, números e hífenes.']
+      - { name: ordem, label: Ordem, widget: number, value_type: int }
+      - { name: publicado, label: Publicado, hint: 'Desligado esconde a valência do site.', widget: boolean, default: false }
+      - name: logo
+        label: Logótipo
+        widget: image
+        media_folder: /conteudo/logos/valencias
+        public_folder: ''
+        required: false
+      - name: nome
+        label: Nome
+        widget: object
+        fields:
+          - { name: pt, label: Português, widget: string }
+          - { name: en, label: Inglês, widget: string, required: false }
+      - name: kicker
+        label: Etiqueta curta
+        hint: 'Ex.: Desde 2013, Festival anual'
+        widget: object
+        fields:
+          - { name: pt, label: Português, widget: string }
+          - { name: en, label: Inglês, widget: string, required: false }
+      - name: resumo
+        label: Resumo
+        widget: object
+        fields:
+          - { name: pt, label: Português, widget: text }
+          - { name: en, label: Inglês, widget: text, required: false }
+      - name: corpo
+        label: Texto
+        widget: object
+        fields:
+          - name: pt
+            label: Português (um parágrafo por item)
+            widget: list
+            field: { name: p, label: Parágrafo, widget: text }
+          - name: en
+            label: Inglês (um parágrafo por item)
+            widget: list
+            field: { name: p, label: Paragraph, widget: text }
+            required: false
+      - name: factos
+        label: Números em destaque
+        widget: list
+        required: false
+        summary: '{{fields.valor}} — {{fields.pt}}'
+        fields:
+          - { name: valor, label: Valor, widget: string }
+          - { name: pt, label: Descrição (PT), widget: string }
+          - { name: en, label: Descrição (EN), widget: string }
+      - name: marcos
+        label: Marcos
+        widget: list
+        required: false
+        summary: '{{fields.ano}} — {{fields.pt}}'
+        fields:
+          - { name: ano, label: Ano, widget: string }
+          - { name: pt, label: Texto (PT), widget: string }
+          - { name: en, label: Texto (EN), widget: string }
+      - name: fontes
+        label: Fontes (links)
+        widget: list
+        field: { name: url, label: Link, widget: string }
+        required: false
+
+  # ------------------------------------------------------------- Associação
+  - name: site
+    label: Associação
+    files:
+      - name: associacao
+        label: Dados da AFCL
+        file: conteudo/associacao.json
+        format: json
+        fields:
+          - { name: nome, label: Nome, widget: string }
+          - { name: sigla, label: Sigla, widget: string }
+          - { name: nif, label: NIF, widget: string }
+          - { name: fundacao, label: Ano de fundação, widget: string }
+          - name: lema
+            label: Frase de abertura (página inicial)
+            widget: object
+            fields:
+              - { name: pt, label: Português, widget: string }
+              - { name: en, label: Inglês, widget: string }
+          - name: apresentacao
+            label: Apresentação (página inicial)
+            widget: object
+            fields:
+              - { name: pt, label: Português, widget: text }
+              - { name: en, label: Inglês, widget: text }
+          - name: historia
+            label: História (página A Associação)
+            widget: object
+            fields:
+              - name: pt
+                label: Português (um parágrafo por item)
+                widget: list
+                field: { name: p, label: Parágrafo, widget: text }
+              - name: en
+                label: Inglês (um parágrafo por item)
+                widget: list
+                field: { name: p, label: Paragraph, widget: text }
+          - name: orgaosSociais
+            label: Órgãos sociais
+            widget: list
+            required: false
+            summary: '{{fields.cargo}} — {{fields.nome}}'
+            fields:
+              - { name: orgao, label: Órgão, hint: 'Ex.: Direção, Assembleia Geral, Conselho Fiscal', widget: string }
+              - { name: cargo, label: Cargo, widget: string }
+              - { name: nome, label: Nome, widget: string }
+          - { name: morada, label: Morada, widget: string, required: false }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: telefone, label: Telefone, widget: string, required: false }
+          - name: redes
+            label: Redes sociais
+            widget: object
+            fields:
+              - { name: facebook, label: Facebook, widget: string }
+              - { name: instagram, label: Instagram, widget: string }
+          - name: apoios
+            label: Apoios
+            widget: list
+            summary: '{{fields.nome}}'
+            fields:
+              - { name: nome, label: Entidade, widget: string }
+              - { name: url, label: Site, widget: string, required: false }
+              - { name: logo, label: Logótipo, widget: image, required: false, media_folder: /public/apoios, public_folder: /apoios }
+          - name: numeros
+            label: Números da página inicial
+            widget: list
+            summary: '{{fields.valor}} — {{fields.pt}}'
+            fields:
+              - { name: valor, label: Valor, widget: string }
+              - { name: pt, label: Descrição (PT), widget: string }
+              - { name: en, label: Descrição (EN), widget: string }
+          - name: fontes
+            label: Fontes
+            widget: list
+            field: { name: url, label: Fonte, widget: string }
+            required: false

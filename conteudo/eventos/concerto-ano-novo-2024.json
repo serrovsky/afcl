@@ -1,0 +1,26 @@
+{
+  "slug": "concerto-ano-novo-2024",
+  "titulo": {
+    "pt": "Concerto de Ano Novo 2024",
+    "en": "New Year's Concert 2024"
+  },
+  "tipo": "afcl",
+  "organizador": "Banda Sinfónica da AFCL",
+  "valencia": "banda-sinfonica",
+  "filarmonica": null,
+  "inicio": "2024-01-06T21:30:00+00:00",
+  "fim": null,
+  "data": "2024-01-06",
+  "mes": "2024-01",
+  "local": "Teatro José Lúcio da Silva",
+  "morada": "Leiria",
+  "preco": null,
+  "link": null,
+  "descricao": {
+    "pt": "Concerto de Ano Novo da Banda Sinfónica da AFCL, que junta as onze filarmónicas do concelho, numa tradição com cerca de 13 anos. Maestro convidado: Diogo Costa. Duração de 1h15.",
+    "en": ""
+  },
+  "fontes": [
+    "https://leiriagenda.cm-leiria.pt/pt/agenda/concerto-de-ano-novo"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "formacao",
+  "ordem": 4,
+  "publicado": true,
+  "nome": {
+    "pt": "Formação",
+    "en": "Training"
+  },
+  "kicker": {
+    "pt": "Masterclasses",
+    "en": "Masterclasses"
+  },
+  "resumo": {
+    "pt": "Masterclasses e ações de formação para músicos e maestros das filarmónicas do concelho.",
+    "en": "Masterclasses and training for musicians and conductors of the municipality's bands."
+  },
+  "corpo": {
+    "pt": [
+      "A AFCL organiza masterclasses e ações de formação para os músicos e maestros das filarmónicas associadas, com o apoio do Município de Leiria."
+    ],
+    "en": [
+      "AFCL organises masterclasses and training sessions for the musicians and conductors of its member bands, with the support of the Municipality of Leiria."
+    ]
+  },
+  "factos": [],
+  "marcos": [],
+  "fontes": [],
+  "logo": null
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "concerto-ano-novo-2026",
+  "titulo": {
+    "pt": "Concerto de Ano Novo 2026",
+    "en": "New Year's Concert 2026"
+  },
+  "tipo": "afcl",
+  "organizador": "Banda Sinfónica da AFCL",
+  "valencia": "banda-sinfonica",
+  "filarmonica": null,
+  "inicio": "2026-01-03T21:30:00+00:00",
+  "fim": null,
+  "data": "2026-01-03",
+  "mes": "2026-01",
+  "local": "Teatro José Lúcio da Silva",
+  "morada": "Leiria",
+  "preco": null,
+  "link": null,
+  "descricao": {
+    "pt": "A Banda Sinfónica da AFCL, com quase uma centena de músicos das onze filarmónicas do concelho, abriu o ano sob a direção artística dos maestros Nuno Mendes (Filarmónica da Caranguejeira) e Nuno Pinheiro (Associação Filarmónica Bidoeirense). Convidado: o maestro e compositor espanhol José Alberto Pina, com um programa centrado na sua música. Duração de 1h15, sem intervalo.",
+    "en": ""
+  },
+  "fontes": [
+    "https://leiriagenda.cm-leiria.pt/pt/agenda/concerto-de-ano-novo-3"
+  ]
+}

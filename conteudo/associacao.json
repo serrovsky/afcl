@@ -1,10 +1,12 @@
 {
-  "_nota": "Dados institucionais da AFCL. Campos a null ainda não foram fornecidos e não aparecem no site.",
   "nome": "Associação das Filarmónicas do Concelho de Leiria",
   "sigla": "AFCL",
   "nif": "502877650",
   "fundacao": "1961",
-  "lema": { "pt": "Mais de mil anos de espírito filarmónico.", "en": "Over a thousand years of band music spirit." },
+  "lema": {
+    "pt": "Mais de mil anos de espírito filarmónico.",
+    "en": "Over a thousand years of band music spirit."
+  },
   "apresentacao": {
     "pt": "Onze filarmónicas, mais de 400 músicos e uma associação que as une. A AFCL leva a música filarmónica do concelho de Leiria mais longe — da Banda Sinfónica ao FilarFest.",
     "en": "Eleven community bands, more than 400 musicians and one association that brings them together. AFCL takes the band music of Leiria further — from the Symphonic Band to FilarFest."
@@ -30,13 +32,33 @@
     "instagram": "https://www.instagram.com/afcleiria"
   },
   "apoios": [
-    { "nome": "Município de Leiria", "url": "https://www.cm-leiria.pt", "logo": null }
+    {
+      "nome": "Município de Leiria",
+      "url": "https://www.cm-leiria.pt",
+      "logo": null
+    }
   ],
   "numeros": [
-    { "valor": "11", "pt": "filarmónicas associadas", "en": "member bands" },
-    { "valor": "400+", "pt": "músicos ativos no concelho", "en": "active musicians in the municipality" },
-    { "valor": "1872", "pt": "fundação da mais antiga, em Monte Redondo", "en": "the oldest band, in Monte Redondo, was founded" },
-    { "valor": "600+", "pt": "músicos em palco no FilarFest 2025", "en": "musicians on stage at FilarFest 2025" }
+    {
+      "valor": "11",
+      "pt": "filarmónicas associadas",
+      "en": "member bands"
+    },
+    {
+      "valor": "400+",
+      "pt": "músicos ativos no concelho",
+      "en": "active musicians in the municipality"
+    },
+    {
+      "valor": "1872",
+      "pt": "fundação da mais antiga, em Monte Redondo",
+      "en": "the oldest band, in Monte Redondo, was founded"
+    },
+    {
+      "valor": "600+",
+      "pt": "músicos em palco no FilarFest 2025",
+      "en": "musicians on stage at FilarFest 2025"
+    }
   ],
   "fontes": [
     "https://www.arrabal.pt/coletividade-detalhe.php?slug=sociedade-artistica-musical-20-de-julho-de-santa-margarida-do-arrabal",

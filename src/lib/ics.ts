@@ -1,7 +1,7 @@
-import type { Evento } from './dados';
+import { instante, type Evento } from './dados';
 
 const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-const utc = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const utc = (iso: string) => instante(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
 /** Dobra linhas a 75 octetos, como exige o RFC 5545. */
 function dobrar(linha: string) {
@@ -33,7 +33,7 @@ export function calendario(evs: Evento[], site: URL, nome = 'AFCL — Agenda') {
   ];
   for (const e of evs) {
     if (!e.inicio) continue;
-    const fim = e.fim ?? new Date(new Date(e.inicio).getTime() + 2 * 3600e3).toISOString();
+    const fim = e.fim ?? new Date(instante(e.inicio).getTime() + 2 * 3600e3).toISOString();
     const pagina = new URL(`/agenda/${e.slug}`, site).href;
     linhas.push(
       'BEGIN:VEVENT',

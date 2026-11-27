@@ -1,0 +1,26 @@
+{
+  "slug": "concerto-ano-novo-2019",
+  "titulo": {
+    "pt": "Concerto de Ano Novo 2019",
+    "en": "New Year's Concert 2019"
+  },
+  "tipo": "afcl",
+  "organizador": "Banda Sinfónica da AFCL",
+  "valencia": "banda-sinfonica",
+  "filarmonica": null,
+  "inicio": "2019-01-05T21:30:00+00:00",
+  "fim": null,
+  "data": "2019-01-05",
+  "mes": "2019-01",
+  "local": "Teatro José Lúcio da Silva",
+  "morada": "Leiria",
+  "preco": null,
+  "link": null,
+  "descricao": {
+    "pt": "Concerto que encerrou o primeiro ciclo de seis anos da Banda Sinfónica da AFCL, com direção artística a cargo das Bandas Filarmónicas do Arrabal e de Soutocico. Maestro convidado: Mark Heron, num programa dedicado a compositores portugueses.",
+    "en": ""
+  },
+  "fontes": [
+    "https://www.visiteleiria.pt/agenda/vi-concerto-de-ano-novo-da-banda-sinfonica-da-associacao-de-filarmonicas-do-concelho-de-leiria/"
+  ]
+}

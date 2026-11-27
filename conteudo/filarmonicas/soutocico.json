@@ -1,0 +1,49 @@
+{
+  "slug": "soutocico",
+  "nome": "Sociedade Filarmónica Senhor dos Aflitos do Soutocico",
+  "nomeCurto": "Soutocico",
+  "localidade": "Soutocico, Arrabal",
+  "fundacao": "1946",
+  "historia": "Fundada em 1946 por iniciativa de 14 soutocicenses, com o apoio da população, estreou-se em agosto desse ano na Festa do Senhor dos Aflitos, sob a regência do maestro fundador Afonso Dinis Vieira. Nas primeiras décadas atuou em festas e romarias por todo o país e, nos anos 60, atravessou uma crise que levou a uma paragem entre 1966 e 1967. Em 1984 criou a escola de música, de onde nasceu uma Orquestra Juvenil com êxitos nacionais e internacionais, mais tarde integrada na banda.",
+  "marcos": [
+    {
+      "ano": "1946",
+      "texto": "Fundação e estreia na Festa do Senhor dos Aflitos (agosto)."
+    },
+    {
+      "ano": "1966",
+      "texto": "Paragem de atividade (até 1967)."
+    },
+    {
+      "ano": "1984",
+      "texto": "Criação da escola de música, com 24 alunos."
+    }
+  ],
+  "maestro": "Luís Paulo Salgado",
+  "presidente": "Sérgio Ferreira",
+  "musicos": "64",
+  "escola": "Escola de música com cerca de 40 alunos.",
+  "outrasFormacoes": [
+    "Orquestra (30 elementos), dirigida por Filipe Faustino"
+  ],
+  "sede": "Soutocico, 2420-422 Arrabal",
+  "email": "filarmonica.soutocico@gmail.com",
+  "telefone": null,
+  "site": null,
+  "redes": {
+    "facebook": "https://www.facebook.com/filarmonicadosoutocico"
+  },
+  "confirmar": [
+    "telefone",
+    "morada completa"
+  ],
+  "fontes": [
+    "https://www.arrabal.pt/coletividade-detalhe.php?slug=sociedade-filarmonica-senhor-dos-aflitos-do-soutocico"
+  ],
+  "mapa": {
+    "x": 63.6,
+    "y": 75.6,
+    "lado": "direita"
+  },
+  "logo": "soutocico.png"
+}

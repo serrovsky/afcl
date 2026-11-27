@@ -1,0 +1,26 @@
+{
+  "slug": "ensemble-sopros-gulbenkian-fjm-2021",
+  "titulo": {
+    "pt": "Concerto de Sopros – Festival Jovens Músicos 2021",
+    "en": ""
+  },
+  "tipo": "afcl",
+  "organizador": "Ensemble de Sopros da AFCL",
+  "valencia": "ensemble-de-sopros",
+  "filarmonica": null,
+  "inicio": "2021-10-01T18:00:00+01:00",
+  "fim": null,
+  "data": "2021-10-01",
+  "mes": "2021-10",
+  "local": "Grande Auditório da Fundação Calouste Gulbenkian",
+  "morada": "Lisboa",
+  "preco": null,
+  "link": null,
+  "descricao": {
+    "pt": "A convite da 11.ª edição do Festival Jovens Músicos (Antena 2), o Ensemble de Sopros da AFCL atuou no Grande Auditório da Gulbenkian sob a direção de Alberto Roque. Solistas: Ana Telles e José Pedro Ribeiro (piano), Tomás Moital e Francisco Cipriano (percussão). Programa: Concerto para Piano e Instrumentos de Sopro de Stravinsky, «Double» para dois percussionistas e orquestra de sopros de João Madureira e «Pianíssimo» para piano, orquestra de sopros e eletrónica de Carlos Caires.",
+    "en": ""
+  },
+  "fontes": [
+    "https://antena2.rtp.pt/?p=244"
+  ]
+}

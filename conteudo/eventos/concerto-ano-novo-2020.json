@@ -1,0 +1,26 @@
+{
+  "slug": "concerto-ano-novo-2020",
+  "titulo": {
+    "pt": "Concerto de Ano Novo 2020 com a Banda Sinfónica da AFCL",
+    "en": ""
+  },
+  "tipo": "afcl",
+  "organizador": "Banda Sinfónica da AFCL",
+  "valencia": "banda-sinfonica",
+  "filarmonica": null,
+  "inicio": "2020-01-04T21:30:00+00:00",
+  "fim": null,
+  "data": "2020-01-04",
+  "mes": "2020-01",
+  "local": "Teatro José Lúcio da Silva",
+  "morada": "Leiria",
+  "preco": null,
+  "link": null,
+  "descricao": {
+    "pt": "Concerto da oitava temporada da Banda Sinfónica da AFCL, com direção artística a cargo das Bandas Filarmónicas da Bidoeira e da Bajouca. Maestro convidado: Darío Sotelo (Brasil), com obras de referência do outro lado do Atlântico.",
+    "en": ""
+  },
+  "fontes": [
+    "https://web.archive.org/web/20191209052424/https://www.teatrojlsilva.pt/evento/concerto-de-ano-novo-3/"
+  ]
+}

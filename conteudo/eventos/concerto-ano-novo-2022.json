@@ -1,0 +1,26 @@
+{
+  "slug": "concerto-ano-novo-2022",
+  "titulo": {
+    "pt": "Concerto de Ano Novo 2022",
+    "en": "New Year's Concert 2022"
+  },
+  "tipo": "afcl",
+  "organizador": "Banda Sinfónica da AFCL",
+  "valencia": "banda-sinfonica",
+  "filarmonica": null,
+  "inicio": "2022-01-23T11:00:00+00:00",
+  "fim": null,
+  "data": "2022-01-23",
+  "mes": "2022-01",
+  "local": "Teatro José Lúcio da Silva",
+  "morada": "Leiria",
+  "preco": null,
+  "link": null,
+  "descricao": {
+    "pt": "Concerto da décima temporada da Banda Sinfónica da AFCL, com direção artística dos maestros Ricardo Botelho e Élio Fróis (Filarmónicas de Cortes e Maceira). Pela primeira vez, a banda foi dirigida por uma maestrina convidada, Renata Oliveira, com obras de referência em Portugal e na Europa. Entrada livre.",
+    "en": ""
+  },
+  "fontes": [
+    "https://web.archive.org/web/20220121012255/https://www.teatrojlsilva.pt/evento/concerto-de-ano-novo-4/"
+  ]
+}

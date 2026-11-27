@@ -1,0 +1,55 @@
+{
+  "slug": "bajouca",
+  "nome": "Sociedade Artística e Musical da Bajouca (SAMB)",
+  "nomeCurto": "Bajouca",
+  "localidade": "Bajouca",
+  "fundacao": "2003-04-15",
+  "historia": "A Sociedade Artística e Musical da Bajouca nasceu da escola de música criada em 1996 na A.B.A.D. – Associação Bajouquense para o Desenvolvimento. A partir de 1999 o ensino evoluiu para uma orquestra ligeira e depois para uma orquestra filarmónica, apresentada oficialmente a 27 de outubro de 2002 como Orquestra Filarmónica de Santo Aleixo. A SAMB foi constituída a 15 de abril de 2003, com o objetivo de desenvolver a orquestra, formar músicos e promover a cultura musical na Bajouca.",
+  "marcos": [
+    {
+      "ano": "1996",
+      "texto": "Escola de música na A.B.A.D., com 3 professores."
+    },
+    {
+      "ano": "1999",
+      "texto": "Primeiros passos para formar uma orquestra filarmónica."
+    },
+    {
+      "ano": "2002",
+      "texto": "Apresentação da Orquestra Filarmónica de Santo Aleixo (27 de outubro)."
+    },
+    {
+      "ano": "2003",
+      "texto": "Constituição da SAMB (15 de abril)."
+    }
+  ],
+  "maestro": "Nelson Arneiro Caetano (diretor artístico e fundador)",
+  "presidente": null,
+  "musicos": "30 (dados de 2006)",
+  "escola": "Escola de música com mais de 85 alunos e 6 professores (dados de 2006).",
+  "outrasFormacoes": [
+    "Orquestra Filarmónica de Santo Aleixo (OFSA)"
+  ],
+  "sede": "Rua das Acácias, n.º 1, Marinha do Engenho, 2425-195 Bajouca",
+  "email": "samb-ofsa@hotmail.com",
+  "telefone": "244 684 730",
+  "site": "http://www.samb-ofsa.blogspot.com",
+  "redes": {
+    "facebook": "https://www.facebook.com/samb.ofsa/"
+  },
+  "confirmar": [
+    "presidente",
+    "maestro, músicos e alunos (fonte de 2006)",
+    "telefone ainda ativo"
+  ],
+  "fontes": [
+    "https://www.freguesiadabajouca.pt/edificios/instituicoes-associacoes/3 (atualizado 2025-12-08)",
+    "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-artistica-e-musical-de-bajouca/ (2006)"
+  ],
+  "mapa": {
+    "x": 52.3,
+    "y": 22.4,
+    "lado": "direita"
+  },
+  "logo": "bajouca.png"
+}

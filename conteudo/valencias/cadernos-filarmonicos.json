@@ -1,0 +1,60 @@
+{
+  "slug": "cadernos-filarmonicos",
+  "ordem": 6,
+  "publicado": true,
+  "nome": {
+    "pt": "Cadernos Filarmónicos",
+    "en": "Cadernos Filarmónicos"
+  },
+  "kicker": {
+    "pt": "Publicação",
+    "en": "Publication"
+  },
+  "resumo": {
+    "pt": "Coleção de partituras e gravações para sopros, interpretadas por músicos das 11 filarmónicas do concelho.",
+    "en": "A series of scores and recordings for wind band, performed by musicians from the 11 bands of the municipality."
+  },
+  "corpo": {
+    "pt": [
+      "Os Cadernos Filarmónicos são uma coleção editada pela AFCL que reúne partituras e gravações de repertório para sopros, interpretadas por músicos profissionais das 11 filarmónicas do concelho.",
+      "O primeiro número, lançado a 2 de outubro de 2020 no Teatro José Lúcio da Silva, foi dedicado aos 250 anos do nascimento de Beethoven, com obras selecionadas pela musicóloga Ana Lúcia Carvalho e um CD gravado por 30 músicos sob a direção de Alberto Roque. Seguiram-se volumes dedicados a Alfred Reed, Serge Lancen, Marcos Romão Júnior e Fernando Lopes-Graça."
+    ],
+    "en": [
+      "Cadernos Filarmónicos is a series published by AFCL that brings together scores and recordings of wind repertoire, performed by professional musicians from the municipality's 11 bands.",
+      "The first issue, launched on 2 October 2020 at Teatro José Lúcio da Silva, marked Beethoven's 250th anniversary, with works selected by musicologist Ana Lúcia Carvalho and a CD recorded by 30 musicians conducted by Alberto Roque. Later volumes were dedicated to Alfred Reed, Serge Lancen, Marcos Romão Júnior and Fernando Lopes-Graça."
+    ]
+  },
+  "factos": [],
+  "marcos": [
+    {
+      "ano": "2020",
+      "pt": "N.º 1 — Beethoven, nos 250 anos do nascimento.",
+      "en": "No. 1 — Beethoven, for his 250th anniversary."
+    },
+    {
+      "ano": "2021",
+      "pt": "N.º 2 — Alfred Reed.",
+      "en": "No. 2 — Alfred Reed."
+    },
+    {
+      "ano": "2022",
+      "pt": "N.º 3 — Serge Lancen, no centenário do compositor.",
+      "en": "No. 3 — Serge Lancen, for the composer's centenary."
+    },
+    {
+      "ano": "2023",
+      "pt": "N.º 4 — Marcos Romão Júnior.",
+      "en": "No. 4 — Marcos Romão Júnior."
+    },
+    {
+      "ano": "2024",
+      "pt": "N.º 5 — Fernando Lopes-Graça, gravado no CCB com cerca de 40 músicos.",
+      "en": "No. 5 — Fernando Lopes-Graça, recorded at CCB with around 40 musicians."
+    }
+  ],
+  "fontes": [
+    "https://www.regiaodeleiria.pt/2020/10/filarmonicas-de-leiria-lancam-caderno-original-com-obras-de-beethoven-para-sopros/",
+    "https://www.regiaodeleiria.pt/2022/09/ensemble-de-sopros-de-leiria-interpreta-serge-lancen-nas-chas/"
+  ],
+  "logo": null
+}

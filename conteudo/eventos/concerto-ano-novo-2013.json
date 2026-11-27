@@ -1,0 +1,26 @@
+{
+  "slug": "concerto-ano-novo-2013",
+  "titulo": {
+    "pt": "Concerto de Ano Novo 2013",
+    "en": "New Year's Concert 2013"
+  },
+  "tipo": "afcl",
+  "organizador": "Banda Sinfónica da AFCL",
+  "valencia": "banda-sinfonica",
+  "filarmonica": null,
+  "inicio": "2013-01-05T21:30:00+00:00",
+  "fim": null,
+  "data": "2013-01-05",
+  "mes": "2013-01",
+  "local": "Teatro José Lúcio da Silva",
+  "morada": "Leiria",
+  "preco": null,
+  "link": null,
+  "descricao": {
+    "pt": "Concerto de estreia da Banda Sinfónica da Associação de Filarmónicas do Concelho de Leiria, formada por cerca de 50 músicos selecionados por provas entre as 11 filarmónicas do concelho (Arrabal, Bajouca, Bidoeira de Cima, Caranguejeira, Chãs, Cortes, Maceira, Marrazes, Monte Redondo, Pousos e Soutocico). Maestro convidado: o francês Jean-Sébastien Béreau. Direção artística de Alberto Roque (Pousos) e Paulo Salgado (Soutocico), num modelo de direção rotativa entre as bandas do concelho.",
+    "en": ""
+  },
+  "fontes": [
+    "https://www.regiaodeleiria.pt/2013/01/super-filarmonica-de-leiria-estreia-se-no-concerto-de-ano-novo-e-faz-historia/"
+  ]
+}

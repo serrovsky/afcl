@@ -1,0 +1,43 @@
+{
+  "slug": "filarfest",
+  "ordem": 3,
+  "publicado": true,
+  "nome": {
+    "pt": "FilarFest",
+    "en": "FilarFest"
+  },
+  "kicker": {
+    "pt": "Festival anual",
+    "en": "Annual festival"
+  },
+  "resumo": {
+    "pt": "As 11 filarmónicas na mesma praça. A 1.ª edição, em 2025, juntou mais de 600 músicos.",
+    "en": "All 11 bands in one square. The first edition, in 2025, brought together more than 600 musicians."
+  },
+  "corpo": {
+    "pt": [
+      "O FilarFest é o festival filarmónico do concelho de Leiria. A 1.ª edição decorreu a 26 de abril de 2025, no Largo do Papa, integrada na Festa do Povo, com as 11 filarmónicas e mais de 600 músicos em palco."
+    ],
+    "en": [
+      "FilarFest is the philharmonic band festival of the municipality of Leiria. The first edition took place on 26 April 2025 at Largo do Papa, as part of Festa do Povo, with all 11 bands and more than 600 musicians."
+    ]
+  },
+  "factos": [
+    {
+      "valor": "2025",
+      "pt": "1.ª edição, no Largo do Papa",
+      "en": "first edition, at Largo do Papa"
+    },
+    {
+      "valor": "600+",
+      "pt": "músicos em palco",
+      "en": "musicians on stage"
+    }
+  ],
+  "marcos": [],
+  "fontes": [
+    "https://www.regiaodeleiria.pt/2025/04/",
+    "https://www.jornaldeleiria.pt"
+  ],
+  "logo": null
+}

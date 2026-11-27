@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import EventoLinha from '../components/EventoLinha.astro';
-import { eventos, filarmonicas, mesGrupo } from '../lib/dados';
-import { t, type Lang } from '../i18n/ui';
+import { eventos, eventosPassados, filarmonicas, mesGrupo } from '../lib/dados';
+import { t, url, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const _ = t(lang);
 const evs = await eventos();
 const fils = await filarmonicas();
+const nPassados = (await eventosPassados()).length;
 
 const grupos: { chave: string; nome: string; ano: number; itens: typeof evs }[] = [];
 for (const e of evs) {
@@ -30,6 +31,7 @@ const tipos = [
       <p class="kicker">{_('nav.agenda')}</p>
       <h1 class="h1">{_('agenda.title')}</h1>
       <p class="lead">{_('agenda.lead')}</p>
+      {nPassados > 0 && <a class="link-arrow past" href={url(lang, '/agenda/arquivo')}>{_('agenda.past')} ({nPassados}) →</a>}
     </div>
   </section>
 
@@ -117,6 +119,7 @@ const tipos = [
 <style>
   .intro { padding-block: clamp(40px, 6vw, 80px) 32px; }
   .intro .lead { margin-top: 20px; }
+  .past { margin-top: 12px; }
   .filters { position: sticky; top: 0; z-index: 5; background: var(--paper); border-block: 1px solid var(--line); }
   .filters__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }

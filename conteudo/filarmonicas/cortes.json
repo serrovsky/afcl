@@ -1,0 +1,67 @@
+{
+  "slug": "cortes",
+  "nome": "Sociedade Artística e Musical Cortesense",
+  "nomeCurto": "Cortes",
+  "localidade": "Cortes",
+  "fundacao": "1881-01-31",
+  "historia": "Criada por escritura a 31 de janeiro de 1881 com o nome de Phylarmonica de Nossa Senhora da Gaiola das Cortes, depois de ensaios de solfejo iniciados em outubro de 1879 com o mestre António João Quinta. Na primeira ata constam 33 executantes, e o primeiro instrumental foi comprado no Porto com dinheiro emprestado pelo Visconde de S. Sebastião. Passou a Sociedade Filarmónica Cortesense em 1940 e à designação atual em 1950. Integra elementos femininos desde 1981 e atuou na Expo 98, na Madeira e nos Açores.",
+  "marcos": [
+    {
+      "ano": "1879",
+      "texto": "Primeiros ensaios de solfejo (outubro)."
+    },
+    {
+      "ano": "1881",
+      "texto": "Escritura de constituição (31 de janeiro)."
+    },
+    {
+      "ano": "1930",
+      "texto": "Vence o festival de filarmónicas dos Bombeiros Municipais de Leiria."
+    },
+    {
+      "ano": "1950",
+      "texto": "Adota a designação Sociedade Artística e Musical Cortesense."
+    },
+    {
+      "ano": "1976",
+      "texto": "Reformula-se como Orquestra Filarmónica de Cortes, com coro misto."
+    },
+    {
+      "ano": "1998",
+      "texto": "Atua na Expo 98."
+    },
+    {
+      "ano": "2002",
+      "texto": "Apresenta o primeiro CD (26 de maio)."
+    }
+  ],
+  "maestro": null,
+  "presidente": null,
+  "musicos": null,
+  "escola": null,
+  "outrasFormacoes": [
+    "Coro misto (1976)"
+  ],
+  "sede": "Edifício Quinta da Cerca – Cortes, 2410-847 Leiria",
+  "email": "filarmonicadecortes@gmail.com",
+  "telefone": "244 856 250",
+  "site": "https://www.filarmonicadecortes.pt",
+  "redes": {
+    "facebook": "https://www.facebook.com/filarmonicadascortes"
+  },
+  "confirmar": [
+    "data de fundação a usar (1878 tradição / 1879 ensaios / 1881 escritura)",
+    "maestro e direção atuais",
+    "escola de música",
+    "fonte de 2006 — dados podem estar desatualizados"
+  ],
+  "fontes": [
+    "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-artistica-musical-cortesense/"
+  ],
+  "mapa": {
+    "x": 52.9,
+    "y": 78.1,
+    "lado": "esquerda"
+  },
+  "logo": "cortes.png"
+}

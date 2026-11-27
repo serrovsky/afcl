@@ -1,0 +1,76 @@
+{
+  "slug": "caranguejeira",
+  "nome": "Sociedade Filarmónica de São Cristóvão da Caranguejeira",
+  "nomeCurto": "Caranguejeira",
+  "localidade": "Caranguejeira",
+  "fundacao": "1945-12-26",
+  "historia": "Em julho de 1945, Manuel António Faria, antigo músico da Filarmónica do Arrabal, propôs formar uma filarmónica na Caranguejeira, com o apoio de Henrique Pereira Rodrigues, José Lopes da Cunha e Francisco Pereira Menezes. A sociedade foi formalmente criada a 26 de dezembro de 1945 e apresentou-se em público a 21 de abril de 1946, data em que celebra o aniversário. Construiu a primeira sede em 1949, junto à igreja paroquial. Venceu festivais regionais em 1972, 1976 e 1978, foi 2.ª no Concurso Nacional de Bandas em 1988 e atuou em França, Canadá, Itália e Alemanha.",
+  "marcos": [
+    {
+      "ano": "1945",
+      "texto": "Constituição formal (26 de dezembro)."
+    },
+    {
+      "ano": "1946",
+      "texto": "Primeira apresentação pública (21 de abril), data do aniversário."
+    },
+    {
+      "ano": "1949",
+      "texto": "Primeiro edifício-sede, junto à igreja paroquial."
+    },
+    {
+      "ano": "1972",
+      "texto": "Vence o festival de bandas de Leiria."
+    },
+    {
+      "ano": "1976",
+      "texto": "Vence o festival «Rota do Sol»."
+    },
+    {
+      "ano": "1978",
+      "texto": "Vence o Festival de Orquestras de Sopro da Câmara Municipal de Leiria."
+    },
+    {
+      "ano": "1988",
+      "texto": "2.º lugar no Concurso Nacional de Bandas."
+    },
+    {
+      "ano": "1993",
+      "texto": "Digressão a Toronto, Canadá (repetida em 2001)."
+    },
+    {
+      "ano": "1996",
+      "texto": "50 anos."
+    }
+  ],
+  "maestro": "Jorge Pereira Dias",
+  "presidente": "Lucília Pereira Lopes",
+  "musicos": "69 (dados de 2014)",
+  "escola": "Escola de música: Formação Musical, Classe de Conjunto, flauta, oboé, clarinete, saxofone, trompete, trompa, trombone, percussão e piano.",
+  "outrasFormacoes": [
+    "Projeto «Filar Rock» (a confirmar)"
+  ],
+  "sede": "R. Padre Joaquim J. Pereira, 3, 2410 Caranguejeira",
+  "email": "filarmonicadacaranguejeira@gmail.com",
+  "telefone": "244 734 626",
+  "site": "https://filarmonicacaranguejeira.weebly.com",
+  "redes": {
+    "facebook": "https://www.facebook.com/filarmonicasaocristovao"
+  },
+  "confirmar": [
+    "maestro e n.º de músicos são de 2014",
+    "presidente: Lucília Pereira Lopes (site) vs Fernando de Sousa Menino (fonte de 2014)",
+    "código postal completo"
+  ],
+  "fontes": [
+    "https://filarmonicacaranguejeira.weebly.com/historial.html (PDF)",
+    "https://filarmonicacaranguejeira.weebly.com/oacutergatildeos-sociais.html",
+    "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-filarmonica-sao-cristovao-da-caranguejeira/ (c. 2014)"
+  ],
+  "mapa": {
+    "x": 73.6,
+    "y": 66.1,
+    "lado": "direita"
+  },
+  "logo": "caranguejeira.png"
+}

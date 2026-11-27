@@ -13,6 +13,7 @@ const { lang, pagina } = Astro.props;
 const _ = t(lang);
 const fils = await filarmonicas();
 const historia = lang === 'en' ? assoc.historia.en : assoc.historia.pt;
+const orgaos = ((assoc.orgaosSociais ?? []) as { orgao: string; cargo: string; nome: string }[]).filter((o) => o.nome);
 const titulos = {
   associacao: _('assoc.title'),
   contactos: _('contact.title'),
@@ -58,7 +59,20 @@ const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : unde
       <section class="section">
         <div class="wrap">
           <h2 class="h2">{_('assoc.bodies')}</h2>
-          <p class="lead gap-sm">{_('assoc.bodies.pending')}</p>
+          {orgaos.length > 0 ? (
+            <div class="bodies">
+              {[...new Set(orgaos.map((o) => o.orgao))].map((g) => (
+                <div>
+                  <h3 class="bodies__h">{g}</h3>
+                  <dl class="facts">
+                    {orgaos.filter((o) => o.orgao === g).map((o) => <div><dt>{o.cargo}</dt><dd>{o.nome}</dd></div>)}
+                  </dl>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p class="lead gap-sm">{_('assoc.bodies.pending')}</p>
+          )}
           <p class="nif">NIF {assoc.nif}</p>
         </div>
       </section>
@@ -151,7 +165,9 @@ const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : unde
   .members span { display: flex; flex-direction: column; }
   .members b { font-family: var(--f-display); font-weight: 500; font-size: 19px; }
   .members small { color: var(--on-night-muted); }
-  .nif { color: var(--muted); font-size: 15px; }
+  .nif { color: var(--muted); font-size: 15px; margin-top: 32px; }
+  .bodies { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; margin-top: 32px; }
+  .bodies__h { font-size: 22px; margin-bottom: 8px; }
   .box { padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); align-self: flex-start; }
   .small { color: var(--muted); font-size: 15px; margin-top: 8px; }
   .plain { list-style: none; margin: 16px 0 0; padding: 0; line-height: 2.2; }

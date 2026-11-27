@@ -1,0 +1,50 @@
+{
+  "slug": "marrazes",
+  "nome": "Filarmónica de S. Tiago de Marrazes",
+  "nomeCurto": "Marrazes",
+  "localidade": "Marrazes",
+  "fundacao": "1880-09-28",
+  "historia": "Constituída por escritura pública a 28 de setembro de 1880, em Leiria, por um grupo de homens com posses e influência local. O primeiro presidente foi o pároco, Rev. Pe. Manuel da Silva, e o primeiro diretor e gerente Joaquim Soares de Cêa Simões. Nos primeiros anos coexistiu com a Filarmónica União Gandarense, acabando por prevalecer. Um dos primeiros maestros, José Stoffel Júnior, será provavelmente o autor do hino.",
+  "marcos": [
+    {
+      "ano": "1880",
+      "texto": "Fundação por escritura pública (28 de setembro)."
+    },
+    {
+      "ano": "2026",
+      "texto": "146.º aniversário."
+    }
+  ],
+  "maestro": "Luís Casalinho",
+  "contramestre": "Rui Miguel Aldeia Silva",
+  "presidente": "António Luís Ferreira Ferrinho",
+  "musicos": "36 (dos 15 aos 72 anos)",
+  "escola": "Escola de música com inscrições abertas para crianças a partir dos 6 anos; 37 alunos e 15 professores.",
+  "outrasFormacoes": [],
+  "sede": "R. Joaquim Soares Cêa Simões, 13, 2415-690 Leiria",
+  "email": "fstmarrazes@gmail.com",
+  "emailEscola": "fstm.escola.musica@gmail.com",
+  "telefone": "925 588 511",
+  "telefoneEscola": "968 441 646",
+  "site": "https://fstmarrazes.wordpress.com",
+  "redes": {
+    "facebook": "https://www.facebook.com/Banda-Filarm%C3%B3nica-de-S%C3%A3o-Tiago-de-Marrazes-225647127481344/"
+  },
+  "confirmar": [
+    "número de músicos (36 vs. 'cerca de quarenta')",
+    "mandato da direção"
+  ],
+  "fontes": [
+    "https://fstmarrazes.wordpress.com/a-historia/",
+    "https://fstmarrazes.wordpress.com/os-musicos-e-o-maestro/",
+    "https://fstmarrazes.wordpress.com/orgaos-sociais/",
+    "https://fstmarrazes.wordpress.com/escola-de-musica/",
+    "https://fstmarrazes.wordpress.com/contacto/"
+  ],
+  "mapa": {
+    "x": 47.3,
+    "y": 60.8,
+    "lado": "esquerda"
+  },
+  "logo": "marrazes.png"
+}

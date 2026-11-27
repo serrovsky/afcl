@@ -32,17 +32,34 @@ npx astro dev stop     # parar
 
 ## Onde está o conteúdo
 
-Todo o conteúdo editável vive em `conteudo/`. O código lê estes ficheiros na compilação e valida-os com os esquemas definidos em `src/content.config.ts`.
+Todo o conteúdo editável vive em `conteudo/`, num ficheiro JSON por entrada. O código lê estes ficheiros na compilação e valida-os com os esquemas de `src/content.config.ts`. Um ficheiro com um erro faz a compilação falhar e diz qual é o problema.
 
-| Ficheiro | O que contém |
+| Pasta / ficheiro | O que contém |
 | --- | --- |
-| `conteudo/filarmonicas.json` | As 11 filarmónicas: história, marcos, direção, escola, contactos, posição no mapa, logótipo e o que falta confirmar |
-| `conteudo/eventos.json` | Agenda. Usar `inicio` (ISO 8601, hora de Lisboa) quando a data está confirmada; caso contrário só `mes` (`AAAA-MM`) e o evento aparece como «data a confirmar» |
-| `conteudo/valencias.json` | Projetos da AFCL. `publicado: false` esconde uma valência até haver conteúdo confirmado |
-| `conteudo/associacao.json` | Dados institucionais, números da página inicial, apoios e redes sociais |
-| `conteudo/logos/` | Logótipos das filarmónicas, recortados e centrados |
+| `conteudo/eventos/` | Agenda e arquivo, um ficheiro por evento. Com `inicio` (data e hora de Lisboa) quando estão confirmadas; com `data` quando só se sabe o dia; ou só com `mes` (`AAAA-MM`), e o evento aparece como «data a confirmar». Os eventos passados passam sozinhos para o arquivo |
+| `conteudo/filarmonicas/` | As 11 filarmónicas: história, marcos, direção, escola, contactos, posição no mapa, logótipo e notas internas «a confirmar» |
+| `conteudo/valencias/` | Projetos da AFCL. `publicado: false` esconde uma valência do site |
+| `conteudo/associacao.json` | Dados institucionais, órgãos sociais, números da página inicial, apoios e redes sociais |
+| `conteudo/logos/` | Logótipos das filarmónicas; `conteudo/logos/valencias/` os das valências |
 
 Os textos fixos da interface (menus, botões, etiquetas) estão em `src/i18n/ui.ts`, em PT e EN. Quando um conteúdo não tem versão inglesa, a página em inglês mostra o texto português com um aviso.
+
+## Gestão de conteúdos (Sveltia CMS)
+
+O site inclui o [Sveltia CMS](https://github.com/sveltia/sveltia-cms) em `/admin/`, com formulários em português para a agenda, as filarmónicas, as valências e os dados da associação. Cada gravação faz um commit em `conteudo/` no GitHub; a configuração está em `public/admin/config.yml`.
+
+**Localmente** (Chrome ou Edge):
+
+1. `npm run dev`
+2. Abrir http://localhost:4321/admin/index.html
+3. Escolher **Work with Local Repository** e selecionar a pasta do projeto
+
+As alterações ficam nos ficheiros locais e aparecem logo no site em http://localhost:4321; o commit faz-se depois, com o git.
+
+**No site publicado** (afcleiria.pt/admin/), cada pessoa entra com a sua conta GitHub, que precisa de acesso de escrita ao repositório:
+
+- **Sign In Using Access Token** — funciona já: criar um *fine-grained personal access token* no GitHub com acesso a este repositório e permissão *Contents: Read and write*.
+- **Sign In with GitHub** — precisa de um pequeno serviço de autenticação ([Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth), gratuito no Cloudflare Workers) e de `base_url` no `config.yml`. Fica para quando o site estiver publicado.
 
 ## Estrutura
 
@@ -70,6 +87,6 @@ Pensado para o Cloudflare Pages:
 
 ## Próximos passos
 
-- Ligar um CMS (Sanity) para a equipa da AFCL editar sem mexer em ficheiros. Os ficheiros de `conteudo/` já seguem a estrutura dos futuros tipos de documento.
+- Publicar no Cloudflare Pages e configurar o início de sessão GitHub no CMS.
 - Recolher o conteúdo em falta com o modelo de recolha enviado às filarmónicas (ver `confirmar` em cada entrada).
 - Fotografias, logótipos em alta resolução e contactos da AFCL.

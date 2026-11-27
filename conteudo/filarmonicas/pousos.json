@@ -1,0 +1,65 @@
+{
+  "slug": "pousos",
+  "nome": "Sociedade Artística Musical dos Pousos (SAMP)",
+  "nomeCurto": "Pousos",
+  "localidade": "Pousos",
+  "fundacao": "1873",
+  "historia": "Instituição de Utilidade Pública fundada em 1873, tendo como primeiro presidente o Barão de Viamonte; Eça de Queiroz esteve entre as personalidades ligadas à sua constituição. A Banda Filarmónica é o corpo histórico da SAMP, com atividade ininterrupta desde a fundação. Os primeiros regentes vieram da Banda Militar de Leiria e entre os maestros mais marcantes contam-se António Cordeiro Gonçalves, Joaquim Lopes e Alberto Roque. Foi a filarmónica da região especializada em touradas, além das festas religiosas.",
+  "marcos": [
+    {
+      "ano": "1873",
+      "texto": "Fundação."
+    },
+    {
+      "ano": "1877",
+      "texto": "1.º prémio no Grande Concurso de Bandas de Leiria (29 de junho)."
+    },
+    {
+      "ano": "1965",
+      "texto": "Prémio no Concurso das Filarmónicas da Região de Turismo de Leiria."
+    },
+    {
+      "ano": "2004",
+      "texto": "Participação no Blasmusikfest, em Viena."
+    },
+    {
+      "ano": "2017",
+      "texto": "Simão Francisco retoma a direção da banda."
+    }
+  ],
+  "maestro": "Simão Francisco",
+  "direcaoMusical": "Alberto Roque",
+  "presidente": "Carlos Lopes",
+  "musicos": null,
+  "escola": "Escola de Artes SAMP — Ensino Artístico Especializado da Música (Básico e Secundário, regimes articulado e supletivo) e cursos livres.",
+  "outrasFormacoes": [
+    "Coro SAMP",
+    "SwingSAMP",
+    "Filarmónicos Pais & Filhos"
+  ],
+  "sede": "Rua Coronel José Pereira Pascoal, n.º 3, Pousos, 2410-234 Leiria",
+  "email": null,
+  "telefone": "244 801 685",
+  "site": "https://samp.pt",
+  "redes": {
+    "facebook": "https://www.facebook.com/samp.pousos.1",
+    "instagram": "https://www.instagram.com/samp.pousos/",
+    "youtube": "https://www.youtube.com/channel/UCd4dtte4y68HtJ5rSy98YIw"
+  },
+  "confirmar": [
+    "email (oculto no site)",
+    "número de músicos"
+  ],
+  "fontes": [
+    "https://samp.pt/historia/",
+    "https://samp.pt/premios/",
+    "https://samp.pt/corpos-sociais/",
+    "https://samp.pt/contactos/"
+  ],
+  "mapa": {
+    "x": 54.8,
+    "y": 66.7,
+    "lado": "direita"
+  },
+  "logo": "pousos.png"
+}

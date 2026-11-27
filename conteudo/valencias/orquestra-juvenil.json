@@ -1,0 +1,25 @@
+{
+  "slug": "orquestra-juvenil",
+  "ordem": 5,
+  "publicado": false,
+  "nome": {
+    "pt": "Orquestra Juvenil",
+    "en": "Youth Orchestra"
+  },
+  "kicker": {
+    "pt": "Formação de jovens",
+    "en": "Young musicians"
+  },
+  "resumo": {
+    "pt": "[A confirmar com a AFCL]",
+    "en": ""
+  },
+  "corpo": {
+    "pt": [],
+    "en": []
+  },
+  "factos": [],
+  "marcos": [],
+  "fontes": [],
+  "logo": null
+}

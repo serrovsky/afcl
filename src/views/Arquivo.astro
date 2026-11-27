@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import EventoLinha from '../components/EventoLinha.astro';
+import { eventosPassados } from '../lib/dados';
+import { t, url, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const _ = t(lang);
+const evs = await eventosPassados();
+const anos = [...new Set(evs.map((e) => (e.inicio ?? e.data ?? e.mes).slice(0, 4)))];
+---
+<Base lang={lang} title={_('agenda.past')} description={_('agenda.past.lead')} active="agenda">
+  <section class="intro">
+    <div class="wrap">
+      <a class="back" href={url(lang, '/agenda')}>← {_('agenda.upcoming')}</a>
+      <p class="kicker">{_('nav.agenda')}</p>
+      <h1 class="h1">{_('agenda.past')}</h1>
+      <p class="lead">{_('agenda.past.lead')}</p>
+      {anos.length > 1 && (
+        <nav class="years" aria-label={_('agenda.past')}>
+          {anos.map((a) => <a href={`#ano-${a}`}>{a}</a>)}
+        </nav>
+      )}
+    </div>
+  </section>
+  <section class="list">
+    <div class="wrap">
+      {evs.length === 0 && <p class="empty">{_('agenda.past.none')}</p>}
+      {anos.map((a) => (
+        <div class="ano" id={`ano-${a}`}>
+          <h2 class="ano__h">{a}</h2>
+          <div class="ano__staff" aria-hidden="true"></div>
+          {evs.filter((e) => (e.inicio ?? e.data ?? e.mes).startsWith(a)).map((e) => <EventoLinha lang={lang} e={e} />)}
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-block: 24px 24px; }
+  .back { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; text-decoration: none; margin-bottom: clamp(16px, 3vw, 40px); }
+  .intro .lead { margin-top: 20px; }
+  .years { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .years a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .years a:hover { border-color: var(--teal); color: var(--teal-text); }
+  .list { padding-block: 8px var(--section); }
+  .ano { margin-top: 40px; scroll-margin-top: 16px; }
+  .ano__h { font-size: 36px; margin-bottom: 8px; }
+  .ano__staff { height: 17px; background: repeating-linear-gradient(to bottom, #cfe3e6 0 1px, transparent 1px 4px); margin-bottom: 8px; }
+  .empty { padding: 48px 24px; text-align: center; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+</style>

@@ -1,0 +1,26 @@
+{
+  "slug": "filarfest-2025",
+  "titulo": {
+    "pt": "FILARFEST – Festival Filarmónico (1.ª edição)",
+    "en": ""
+  },
+  "tipo": "festival",
+  "organizador": "AFCL, com o apoio do Município de Leiria",
+  "valencia": "filarfest",
+  "filarmonica": null,
+  "inicio": null,
+  "fim": null,
+  "data": "2025-04-26",
+  "mes": "2025-04",
+  "local": "Largo do Papa (Festa do Povo)",
+  "morada": "Leiria",
+  "preco": null,
+  "link": null,
+  "descricao": {
+    "pt": "Primeira edição do FILARFEST, integrada na Festa do Povo que assinalou os 51 anos do 25 de Abril, com as 11 bandas filarmónicas do concelho (Arrabal, Bajouca, Bidoeirense, Caranguejeira, Chãs, Cortes, Maceirense, Marrazes, Monte Redondo, Pousos e Soutocico) e mais de 600 músicos. Cerca de cinco horas de música em dois palcos. Entrada livre.",
+    "en": ""
+  },
+  "fontes": [
+    "https://www.jornaldeleiria.pt/noticia/mais-de-600-musicos-e-11-filarmonicas-no-primeiro-filarfest"
+  ]
+}

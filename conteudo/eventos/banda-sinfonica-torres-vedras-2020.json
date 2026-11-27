@@ -1,0 +1,26 @@
+{
+  "slug": "banda-sinfonica-torres-vedras-2020",
+  "titulo": {
+    "pt": "Banda Sinfónica da AFCL em Torres Vedras",
+    "en": ""
+  },
+  "tipo": "afcl",
+  "organizador": "Banda Sinfónica da AFCL",
+  "valencia": "banda-sinfonica",
+  "filarmonica": null,
+  "inicio": "2020-01-05T16:30:00+00:00",
+  "fim": null,
+  "data": "2020-01-05",
+  "mes": "2020-01",
+  "local": "Cine-Teatro de Torres Vedras",
+  "morada": "Torres Vedras",
+  "preco": null,
+  "link": null,
+  "descricao": {
+    "pt": "No dia seguinte ao Concerto de Ano Novo em Leiria, a Banda Sinfónica da AFCL apresentou-se no cine-teatro de Torres Vedras, às 16h30.",
+    "en": ""
+  },
+  "fontes": [
+    "https://www.regiaodeleiria.pt/2019/12/duas-centenas-de-musicos-e-maestros-na-iii-master-classe-curso-de-direcao-e-estagio-da-banda-sinfonica-de-leiria/"
+  ]
+}

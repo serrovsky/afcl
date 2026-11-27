@@ -1,0 +1,61 @@
+{
+  "slug": "bidoeira",
+  "nome": "Associação Filarmónica Bidoeirense (AFILBI)",
+  "nomeCurto": "Bidoeira",
+  "localidade": "Bidoeira de Cima",
+  "fundacao": "1920",
+  "historia": "Fundada em 1920, esteve ativa até 1954. Foi refundada em 1978, depois de Manuel Agostinho e Sousa ter formado jovens músicos a partir do final de 1975; o primeiro concerto da nova banda foi a 28 de maio de 1978, na Bidoeira de Cima. Criou a escola de música em 2004 e atuou em festivais em França (1995), nos Estados Unidos (2002) e na ilha do Faial (2009).",
+  "marcos": [
+    {
+      "ano": "1920",
+      "texto": "Fundação."
+    },
+    {
+      "ano": "1954",
+      "texto": "Início de um interregno."
+    },
+    {
+      "ano": "1978",
+      "texto": "Concerto de refundação (28 de maio)."
+    },
+    {
+      "ano": "2004",
+      "texto": "Criação da Escola de Música."
+    },
+    {
+      "ano": "2008",
+      "texto": "Sérgio Ventura assume a direção artística."
+    },
+    {
+      "ano": "2010",
+      "texto": "4.º lugar no concurso internacional de Vila Franca de Xira."
+    }
+  ],
+  "maestro": "Sérgio de Sousa Ventura",
+  "presidente": "Adriano Sereno Dias",
+  "musicos": "cerca de 40",
+  "escola": "Escola de Música AFILBI: sopros, cordas e percussão; cerca de 40 alunos.",
+  "outrasFormacoes": [],
+  "sede": "Centro Cultural e Recreativo Bidoeirense, Bidoeira de Cima",
+  "email": "filarm.bidoeirense@gmail.com",
+  "telefone": null,
+  "site": "https://filarmonicabidoeira.wordpress.com",
+  "redes": {},
+  "confirmar": [
+    "dados de músicos e alunos são de 2012",
+    "mandato da direção",
+    "telefone institucional (o site só lista contactos pessoais)"
+  ],
+  "fontes": [
+    "https://filarmonicabidoeira.wordpress.com/",
+    "https://filarmonicabidoeira.wordpress.com/maestro/",
+    "https://filarmonicabidoeira.wordpress.com/direccao/",
+    "https://filarmonicabidoeira.wordpress.com/contactos/"
+  ],
+  "mapa": {
+    "x": 62.7,
+    "y": 37.9,
+    "lado": "direita"
+  },
+  "logo": "bidoeira.png"
+}

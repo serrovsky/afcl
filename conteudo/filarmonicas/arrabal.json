@@ -1,0 +1,71 @@
+{
+  "slug": "arrabal",
+  "nome": "Sociedade Artística Musical 20 de Julho de Santa Margarida do Arrabal",
+  "nomeCurto": "Arrabal",
+  "localidade": "Arrabal",
+  "fundacao": "1899-12-27",
+  "historia": "Fundada em 1899, com estatutos aprovados a 27 de dezembro pelo Governador Civil de Leiria; os fundadores foram Luís Lopes Vieira e o Padre João Maria d'Assis Gomes. Começou com 25 executantes e contou 18 maestros ao longo da história, o primeiro dos quais o Capitão António Fernandes Barbosa. Tem sede própria desde 1956 e atividade ininterrupta desde a fundação. Em 1961 esteve na origem da Associação das Filarmónicas do Concelho de Leiria.",
+  "marcos": [
+    {
+      "ano": "1899",
+      "texto": "Fundação; estatutos aprovados a 27 de dezembro."
+    },
+    {
+      "ano": "1956",
+      "texto": "Sede própria."
+    },
+    {
+      "ano": "1961",
+      "texto": "Está na origem da criação da AFCL."
+    },
+    {
+      "ano": "1987",
+      "texto": "Galardão do Município de Leiria."
+    },
+    {
+      "ano": "1993",
+      "texto": "Pessoa Coletiva de Utilidade Pública."
+    },
+    {
+      "ano": "1999",
+      "texto": "Centenário, com o livro «Filarmónica do Arrabal – Cem anos de vida»."
+    },
+    {
+      "ano": "2001",
+      "texto": "CD do centenário; intercâmbio com a banda de Santa Bárbara, Açores."
+    }
+  ],
+  "maestro": "Ruben Carlos Antunes Leiria",
+  "presidente": "Luís Bernardino",
+  "musicos": "40",
+  "escola": "Escola de música gratuita com 10 professores: Formação Musical, Música de Câmara, instrumento, Órgão e Viola.",
+  "outrasFormacoes": [
+    "Formação PopRock \"Os Cecilia\"",
+    "Orquestra Juvenil"
+  ],
+  "sede": "2420-006 Arrabal, Leiria",
+  "email": "filarmonicadoarrabal@gmail.com",
+  "telefone": "919 664 684",
+  "emailEscola": "",
+  "telefoneEscola": "",
+  "site": "",
+  "redes": {
+    "facebook": "https://www.facebook.com/fiarmonicadearrabal",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "logo": "arrabal.jpg",
+  "mapa": {
+    "x": 69.5,
+    "y": 80.6,
+    "lado": "direita"
+  },
+  "confirmar": [
+    "página da Junta mistura dados de 2003–2006 com dados atuais: validar maestro, presidente e número de músicos",
+    "morada completa da sede"
+  ],
+  "fontes": [
+    "https://www.arrabal.pt/coletividade-detalhe.php?slug=sociedade-artistica-musical-20-de-julho-de-santa-margarida-do-arrabal"
+  ]
+}
