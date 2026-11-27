@@ -1,0 +1,40 @@
+---
+import { dataEvento, type Evento } from '../lib/dados';
+import { pick, t, url, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; e: Evento }
+const { lang, e } = Astro.props;
+const _ = t(lang);
+const d = dataEvento(e, lang);
+const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmonica'), festival: _('agenda.type.festival') }[e.tipo];
+---
+<a class="row" href={url(lang, `/agenda/${e.slug}`)} data-tipo={e.tipo} data-filarmonica={e.filarmonica ?? 'afcl'}>
+  <div class="row__date">
+    <span class="row__d">{d.dia}</span>
+    <span class="row__w">{d.confirmada ? d.semana : _('event.tbc')}</span>
+  </div>
+  <div class="row__main">
+    <span class="chip">{tipo}</span>
+    <span class="row__t">{pick(e.titulo, lang)}</span>
+    <span class="row__o">{e.organizador}</span>
+  </div>
+  <div class="row__meta">
+    {d.hora && <span>{d.hora}</span>}
+    {(e.local || e.morada) && <span>{[e.local, e.morada].filter(Boolean).join(', ')}</span>}
+    {e.preco && <strong>{e.preco}</strong>}
+  </div>
+  <span class="row__arrow" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 24px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .row:hover .row__t { color: var(--teal-text); }
+  .row__date { flex: 0 0 88px; display: flex; flex-direction: column; }
+  .row__d { font-family: var(--f-display); font-size: 36px; line-height: 1; color: var(--teal-text); }
+  .row__w { margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .row__main { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .row__t { font-family: var(--f-display); font-size: 24px; line-height: 1.25; }
+  .row__o { font-size: 15px; color: var(--muted); }
+  .row__meta { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; font-size: 15px; color: var(--ink-2); }
+  .row__arrow { font-size: 20px; color: var(--teal-text); }
+</style>

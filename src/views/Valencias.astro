@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { valencias } from '../lib/dados';
+import { pick, t, url, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const _ = t(lang);
+const vals = await valencias();
+---
+<Base lang={lang} title={_('val.title')} description={_('val.lead')} active="valencias">
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">{_('home.val.kicker')}</p>
+      <h1 class="h1">{_('home.val.title')}</h1>
+      <p class="lead intro">{_('home.val.lead')}</p>
+      <div class="grid-auto">
+        {vals.map((v) => (
+          <a class="val" href={url(lang, `/valencias/${v.slug}`)}>
+            <span class="panel val__panel" aria-hidden="true"><span>{pick(v.nome, lang)}</span></span>
+            <span class="kicker val__k">{pick(v.kicker, lang)}</span>
+            <span class="val__t">{pick(v.nome, lang)}</span>
+            <span class="val__r">{pick(v.resumo, lang)}</span>
+            <span class="val__m">{_('val.more')} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { margin: 24px 0 56px; }
+  .val { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+  .val__panel { aspect-ratio: 16 / 10; display: flex; align-items: flex-end; padding: 20px; }
+  .val__panel span { font-family: var(--f-display); font-size: 28px; line-height: 1.1; color: #fff; max-width: 10em; }
+  .val__k { margin: 20px 0 0; }
+  .val__t { margin-top: 8px; font-family: var(--f-display); font-size: 26px; line-height: 1.2; }
+  .val__r { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .val__m { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--teal-text); }
+  .val:hover .val__t { color: var(--teal-text); }
+</style>

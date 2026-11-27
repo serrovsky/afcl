@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/ui';
+const lang = Astro.url.pathname.startsWith('/en') ? 'en' : 'pt';
+const _ = t(lang);
+---
+<Base lang={lang} title={_('notfound.title')} description={_('notfound.text')}>
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">404</p>
+      <h1 class="h1">{_('notfound.title')}</h1>
+      <p class="lead" style="margin: 20px 0 32px">{_('notfound.text')}</p>
+      <a class="btn btn--primary" href={lang === 'en' ? '/en/' : '/'}>{_('notfound.home')}</a>
+    </div>
+  </section>
+</Base>

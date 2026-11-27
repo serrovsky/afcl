@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import EventoLinha from '../components/EventoLinha.astro';
+import { eventos, valencias } from '../lib/dados';
+import { pick, t, url, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const _ = t(lang);
+const vals = await valencias();
+const v = vals.find((x) => x.slug === slug)!;
+const outras = vals.filter((x) => x.slug !== slug);
+const evs = (await eventos()).filter((e) => e.valencia === slug);
+const corpo = lang === 'en' && v.corpo.en.length ? v.corpo.en : v.corpo.pt;
+const soPt = lang === 'en' && !v.corpo.en.length;
+---
+<Base lang={lang} title={pick(v.nome, lang)} description={pick(v.resumo, lang)} active="valencias">
+  <section class="top">
+    <div class="wrap">
+      <nav aria-label="breadcrumb"><a class="back" href={url(lang, '/valencias')}>← {_('val.back')}</a></nav>
+      <div class="split top__row">
+        <div>
+          <p class="kicker">{pick(v.kicker, lang)}</p>
+          <h1 class="h1">{pick(v.nome, lang)}</h1>
+        </div>
+        <p class="lead">{pick(v.resumo, lang)}</p>
+      </div>
+    </div>
+  </section>
+
+  {v.factos.length > 0 && (
+    <section class="facts-band" aria-label={_('fil.facts')}>
+      <div class="wrap facts-band__grid">
+        {v.factos.map((f) => (
+          <div>
+            <div class="fv">{f.valor}</div>
+            <div class="fl">{lang === 'en' ? f.en : f.pt}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2 class="h2 sec">{_('val.project')}</h2>
+        {soPt && <p class="notice">{_('pt.only')}</p>}
+        <div class="prose" lang={soPt ? 'pt-PT' : undefined}>{corpo.map((p) => <p>{p}</p>)}</div>
+      </div>
+      {v.marcos.length > 0 && (
+        <div>
+          <h2 class="h2 sec">{_('val.history')}</h2>
+          <ol class="timeline">
+            {v.marcos.map((m) => <li><span class="ano">{m.ano}</span><span>{lang === 'en' ? m.en : m.pt}</span></li>)}
+          </ol>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {evs.length > 0 && (
+    <section class="section evs">
+      <div class="wrap">
+        <h2 class="h2 sec">{_('val.events')}</h2>
+        {evs.map((e) => <EventoLinha lang={lang} e={e} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="others">
+    <div class="wrap">
+      <h2 class="others__h">{_('val.others')}</h2>
+      <ul>
+        {outras.map((o) => <li><a href={url(lang, `/valencias/${o.slug}`)}>{pick(o.nome, lang)}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top { padding-block: 24px clamp(48px, 6vw, 80px); }
+  .back { text-decoration: none; font-size: 14px; display: inline-flex; min-height: 44px; align-items: center; }
+  .top__row { margin-top: clamp(24px, 4vw, 56px); align-items: flex-end; }
+  .facts-band { background: var(--night); color: var(--on-night); }
+  .facts-band__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; padding-block: 40px; }
+  .fv { font-family: var(--f-display); font-size: 44px; line-height: 1; color: var(--teal-on-night); }
+  .fl { margin-top: 10px; font-size: 15px; color: var(--on-night-soft); }
+  .sec { margin-bottom: 20px; font-size: 32px; }
+  .notice { margin-bottom: 20px; }
+  .evs { padding-top: 0; }
+  .others { border-top: 1px solid var(--line); padding-block: 40px 72px; }
+  .others__h { font-family: var(--f-body); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .others ul { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 0; padding: 0; }
+  .others a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); text-decoration: none; font-family: var(--f-display); font-size: 18px; }
+  .others a:hover { border-color: var(--teal); color: var(--teal-text); }
+</style>

@@ -1,0 +1,47 @@
+---
+import { t, type Lang } from '../i18n/ui';
+
+interface Ponto { n: number; nomeCurto: string; slug: string; mapa: { x: number; y: number; lado: 'esquerda' | 'direita' } }
+interface Props { lang: Lang; pontos: Ponto[]; hrefDe: (slug: string) => string }
+const { lang, pontos, hrefDe } = Astro.props;
+const _ = t(lang);
+// Contorno do concelho de Leiria (OpenStreetMap, relação 5399202), projetado numa caixa 400×500.
+const contorno = 'M14 130 L38 129 L48 135 L52 130 L53 124 L74 126 L80 127 L82 134 L94 140 L90 150 L87 153 L78 156 L66 163 L57 163 L63 175 L69 192 L88 207 L92 227 L89 230 L89 234 L85 236 L81 247 L75 250 L81 260 L81 267 L83 272 L90 277 L92 274 L96 277 L104 274 L108 281 L121 286 L122 289 L121 298 L118 302 L116 312 L113 315 L113 318 L116 332 L105 338 L96 352 L91 356 L87 359 L80 353 L76 358 L74 362 L69 363 L71 372 L64 371 L65 387 L62 392 L59 397 L51 400 L49 403 L52 407 L44 411 L46 417 L43 418 L44 423 L46 430 L53 432 L59 436 L61 439 L67 439 L72 437 L70 444 L72 450 L70 454 L71 459 L76 461 L77 464 L75 469 L73 475 L75 481 L97 473 L101 464 L104 465 L108 464 L110 461 L113 460 L121 457 L118 442 L118 437 L121 434 L128 424 L132 424 L154 410 L161 399 L166 401 L179 399 L182 401 L180 405 L188 421 L193 426 L214 431 L220 430 L228 425 L234 425 L238 422 L241 422 L245 427 L249 427 L254 431 L258 429 L283 440 L291 456 L301 480 L301 476 L306 476 L321 468 L325 469 L328 467 L329 461 L334 461 L347 451 L354 450 L358 447 L361 443 L362 438 L366 428 L362 419 L364 416 L366 411 L371 409 L373 401 L377 398 L373 396 L368 390 L359 390 L355 388 L351 388 L332 378 L326 380 L324 366 L325 363 L330 359 L338 360 L342 357 L333 350 L334 346 L327 338 L325 326 L323 324 L326 307 L324 297 L329 288 L337 286 L351 279 L356 278 L360 275 L367 272 L373 266 L385 266 L386 257 L383 252 L378 249 L372 242 L369 241 L362 233 L358 233 L351 226 L331 215 L329 209 L323 208 L321 206 L316 203 L303 201 L295 203 L295 206 L292 208 L287 207 L271 196 L269 186 L266 181 L262 169 L247 157 L244 148 L244 143 L238 114 L227 109 L217 99 L212 98 L209 95 L201 93 L142 60 L121 56 L120 49 L113 53 L95 39 L53 19 L44 48 L28 85 L28 91 L14 130 Z';
+// Centro da cidade de Leiria na mesma projeção.
+const leiria = { x: 46.9, y: 66.1 };
+---
+<figure class="mapa">
+  <div class="mapa__box" role="img" aria-label={_('map.label')}>
+    <svg aria-hidden="true" viewBox="0 0 400 500"><path d={contorno}></path></svg>
+    <span class="mapa__cidade" style={`left:${leiria.x}%;top:${leiria.y}%`} aria-hidden="true"><i></i>Leiria</span>
+    {pontos.map((p) => (
+      <a
+        class:list={['mapa__pt', { 'mapa__pt--esq': p.mapa.lado === 'esquerda' }]}
+        style={`left:${p.mapa.x}%;top:${p.mapa.y}%`}
+        href={hrefDe(p.slug)}
+        tabindex="-1"
+        aria-hidden="true"
+      >
+        <b>{p.n}</b><span>{p.nomeCurto}</span>
+      </a>
+    ))}
+  </div>
+  <figcaption>{_('map.credit')}</figcaption>
+</figure>
+
+<style>
+  .mapa { margin: 0; width: 100%; max-width: 500px; }
+  .mapa__box { position: relative; width: 100%; aspect-ratio: 4 / 5; }
+  .mapa__box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mapa__box path { fill: var(--night-2); stroke: var(--teal); stroke-opacity: .45; stroke-width: 1.5; stroke-linejoin: round; }
+  .mapa__pt { position: absolute; display: flex; align-items: center; gap: 5px; transform: translate(-11px, -11px); text-decoration: none; }
+  .mapa__pt--esq { flex-direction: row-reverse; transform: translate(calc(-100% + 11px), -11px); }
+  .mapa__pt b { width: 22px; height: 22px; border-radius: 50%; background: var(--teal-on-night); color: var(--night); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
+  .mapa__pt span { font-size: 12px; font-weight: 500; color: #cfe3e6; white-space: nowrap; }
+  .mapa__pt:hover b { background: #fff; }
+  .mapa__pt:hover span { color: #fff; }
+  .mapa__cidade { position: absolute; display: flex; flex-direction: row-reverse; align-items: center; gap: 6px; transform: translate(calc(-100% + 6px), -50%); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--on-night); }
+  .mapa__cidade i { width: 8px; height: 8px; border: 2px solid var(--on-night); transform: rotate(45deg); }
+  figcaption { margin-top: 16px; font-size: 13px; color: var(--on-night-muted); }
+  @media (max-width: 420px) { .mapa__pt span { font-size: 11px; } }
+</style>

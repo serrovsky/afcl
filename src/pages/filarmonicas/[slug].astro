@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import V from '../../views/Filarmonica.astro';
+export async function getStaticPaths() {
+  return (await getCollection('filarmonicas')).map((e) => ({ params: { slug: e.data.slug } }));
+}
+---
+<V lang="pt" slug={Astro.params.slug} />

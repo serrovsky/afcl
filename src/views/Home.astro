@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import EventoCartao from '../components/EventoCartao.astro';
+import MapaConcelho from '../components/MapaConcelho.astro';
+import LogoTile from '../components/LogoTile.astro';
+import assoc from '../../conteudo/associacao.json';
+import { anoDe, eventos, filarmonicas, logoDe, valencias, dataEvento } from '../lib/dados';
+import { pick, t, url, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const _ = t(lang);
+const fils = await filarmonicas();
+const evs = await eventos();
+const vals = await valencias();
+const proximo = evs[0];
+const pd = proximo ? dataEvento(proximo, lang) : null;
+const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
+---
+<Base lang={lang} description={pick(assoc.apresentacao, lang)} active="inicio">
+  <section class="hero">
+    <div class="wrap split hero__row">
+      <div>
+        <p class="kicker">{_('site.full')}</p>
+        <h1 class="h1">{pick(assoc.lema, lang)}</h1>
+        <div class="staff hero__staff" aria-hidden="true"></div>
+        <p class="lead">{pick(assoc.apresentacao, lang)}</p>
+        <div class="btns">
+          <a class="btn btn--primary" href={url(lang, '/agenda')}>{_('home.cta.agenda')}</a>
+          <a class="btn btn--ghost" href="#filarmonicas">{_('home.cta.filarmonicas')}</a>
+        </div>
+      </div>
+      <div class="hero__art">
+        <div class="panel hero__panel" aria-hidden="true">
+          <ul class="hero__logos">
+            {fils.map((f) => <li><LogoTile src={logoDe(f)} alt="" size={64} mono /></li>)}
+          </ul>
+        </div>
+        {proximo && pd && (
+          <a class="hero__next" href={url(lang, `/agenda/${proximo.slug}`)}>
+            <span class="kicker">{_('home.next')}</span>
+            <span class="hero__next-t">{pick(proximo.titulo, lang)}</span>
+            <span class="hero__next-m">
+              {proximo.organizador} · {pd.confirmada ? `${pd.longa}, ${pd.hora}` : `${pd.longa} (${_('event.tbc').toLowerCase()})`}
+              {proximo.local && ` · ${proximo.local}`}
+            </span>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="nums" aria-label={_('home.numbers')}>
+    <div class="wrap nums__grid">
+      {assoc.numeros.map((n) => (
+        <div>
+          <div class="nums__v">{n.valor}</div>
+          <div class="nums__l">{lang === 'en' ? n.en : n.pt}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {evs.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="kicker">{_('home.events.kicker')}</p>
+            <h2 class="h2">{_('home.events.title')}</h2>
+          </div>
+          <a class="link-arrow" href={url(lang, '/agenda')}>{_('home.events.all')} →</a>
+        </div>
+        <div class="grid-auto">
+          {evs.slice(0, 3).map((e) => <EventoCartao lang={lang} e={e} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section id="filarmonicas" class="section on-night">
+    <div class="wrap">
+      <p class="kicker">{_('home.fil.kicker')}</p>
+      <h2 class="h2">{_('home.fil.title')}</h2>
+      <p class="lead fil__lead">{_('home.fil.lead')}</p>
+      <div class="split fil__row">
+        <div class="fil__map">
+          <MapaConcelho lang={lang} pontos={fils} hrefDe={hrefFil} />
+        </div>
+        <ol class="fil__list">
+          {fils.map((f) => (
+            <li>
+              <a href={hrefFil(f.slug)}>
+                <span class="fil__logo">
+                  <LogoTile src={logoDe(f)} alt="" size={60} mono />
+                  <b aria-hidden="true">{f.n}</b>
+                </span>
+                <span class="fil__txt">
+                  <span class="fil__name">{f.nome}</span>
+                  <span class="fil__meta">{f.localidade} · {_('fil.founded')} {anoDe(f)}</span>
+                </span>
+                <span class="fil__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="learn">
+    <div class="wrap learn__row">
+      <div>
+        <h2 class="h2 learn__t">{_('home.learn.title')}</h2>
+        <p>{_('home.learn.text')}</p>
+      </div>
+      <a class="btn btn--dark" href="#filarmonicas">{_('home.learn.cta')}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">{_('home.val.kicker')}</p>
+      <h2 class="h2">{_('home.val.title')}</h2>
+      <p class="lead val__lead">{_('home.val.lead')}</p>
+      <div class="grid-auto">
+        {vals.map((v) => (
+          <a class="val" href={url(lang, `/valencias/${v.slug}`)}>
+            <span class="panel val__panel" aria-hidden="true"><span>{pick(v.nome, lang)}</span></span>
+            <span class="kicker val__k">{pick(v.kicker, lang)}</span>
+            <span class="val__t">{pick(v.nome, lang)}</span>
+            <span class="val__r">{pick(v.resumo, lang)}</span>
+            <span class="val__m">{_('val.more')} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(40px, 6vw, 96px) clamp(48px, 6vw, 88px); }
+  .hero__row { align-items: center; }
+  .hero__staff { margin: 32px 0; }
+  .hero .lead { margin-bottom: 36px; }
+  .hero__art { position: relative; }
+  .hero__panel { aspect-ratio: 5 / 4; display: flex; align-items: flex-start; justify-content: center; padding: clamp(24px, 4vw, 44px) 24px; }
+  .hero__logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 14px; justify-content: center; }
+  .hero__next { position: absolute; left: 20px; right: 20px; bottom: 20px; max-width: 400px; display: block; padding: 22px 24px; background: var(--surface); border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: 0 12px 32px rgba(15,42,48,.18); }
+  .hero__next .kicker { margin-bottom: 8px; font-size: 12px; }
+  .hero__next-t { display: block; font-family: var(--f-display); font-size: 24px; line-height: 1.2; }
+  .hero__next-m { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  @media (max-width: 520px) {
+    .hero__logos { grid-template-columns: repeat(4, auto); gap: 8px; margin-bottom: 0; }
+    .hero__logos :global(.tile) { --s: 48px !important; --i: 35px !important; }
+    .hero__panel { aspect-ratio: auto; padding: 24px 16px; }
+    .hero__next { position: static; margin-top: -8px; max-width: none; }
+  }
+
+  .nums { background: var(--surface); border-block: 1px solid var(--line); }
+  .nums__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 32px 24px; padding-block: 40px; }
+  .nums__v { font-family: var(--f-display); font-size: clamp(40px, 5vw, 52px); line-height: 1; color: var(--teal-text); }
+  .nums__l { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
+
+  .fil__lead { margin: 20px 0 48px; }
+  .fil__row { align-items: flex-start; }
+  .fil__map { flex: 1 1 380px; max-width: 500px; }
+  .fil__list { flex: 1 1 520px; list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(234,244,245,.16); }
+  .fil__list li { border-bottom: 1px solid rgba(234,244,245,.16); }
+  .fil__list a { display: flex; align-items: center; gap: 18px; padding: 16px 0; text-decoration: none; color: #fff; }
+  .fil__list a:hover .fil__name { text-decoration: underline; text-decoration-color: var(--teal-on-night); }
+  .fil__logo { position: relative; flex: none; }
+  .fil__logo b { position: absolute; right: -4px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%; background: var(--teal-on-night); color: var(--night); border: 2px solid var(--night); font-size: 11px; display: flex; align-items: center; justify-content: center; }
+  .fil__txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .fil__name { font-family: var(--f-display); font-size: 19px; line-height: 1.3; }
+  .fil__meta { margin-top: 4px; font-size: 14px; color: var(--on-night-muted); }
+  .fil__arrow { color: var(--teal-on-night); font-size: 18px; }
+
+  .learn { background: var(--teal-tint); }
+  .learn__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding-block: clamp(48px, 6vw, 80px); }
+  .learn__row > div { flex: 1 1 520px; }
+  .learn__t { font-size: clamp(30px, 3.2vw, 42px); }
+  .learn p { margin: 16px 0 0; max-width: 36em; font-size: 18px; color: var(--ink-2); }
+
+  .val__lead { margin: 20px 0 48px; }
+  .val { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+  .val__panel { aspect-ratio: 16 / 10; display: flex; align-items: flex-end; padding: 20px; }
+  .val__panel span { font-family: var(--f-display); font-size: 28px; line-height: 1.1; color: #fff; max-width: 10em; }
+  .val__k { margin: 20px 0 0; }
+  .val__t { margin-top: 8px; font-family: var(--f-display); font-size: 26px; line-height: 1.2; }
+  .val__r { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .val__m { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--teal-text); }
+  .val:hover .val__t { color: var(--teal-text); }
+</style>

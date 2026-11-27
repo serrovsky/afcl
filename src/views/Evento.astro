@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import { dataEvento, eventos } from '../lib/dados';
+import { pick, t, url, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const _ = t(lang);
+const e = (await eventos({ incluirPassados: true })).find((x) => x.slug === slug)!;
+const d = dataEvento(e, lang);
+const titulo = pick(e.titulo, lang);
+const descricao = pick(e.descricao, lang);
+const soPt = lang === 'en' && !e.descricao.en;
+const site = Astro.site ?? new URL('https://afcleiria.pt');
+const pagina = new URL(url(lang, `/agenda/${e.slug}`), site).href;
+const lugar = [e.local, e.morada].filter(Boolean).join(', ');
+const mapa = lugar ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lugar)}` : null;
+
+const utc = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const fimIso = e.inicio ? (e.fim ?? new Date(new Date(e.inicio).getTime() + 2 * 3600e3).toISOString()) : null;
+const google = e.inicio && fimIso
+  ? `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${utc(e.inicio)}/${utc(fimIso)}&location=${encodeURIComponent(lugar)}&details=${encodeURIComponent(pagina)}`
+  : null;
+const outlook = e.inicio && fimIso
+  ? `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(titulo)}&startdt=${encodeURIComponent(e.inicio)}&enddt=${encodeURIComponent(fimIso)}&location=${encodeURIComponent(lugar)}&body=${encodeURIComponent(pagina)}`
+  : null;
+
+const jsonLd = e.inicio
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'MusicEvent',
+      name: titulo,
+      startDate: e.inicio,
+      endDate: e.fim ?? undefined,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: e.local ?? e.morada, address: e.morada ?? undefined },
+      description: descricao,
+      organizer: { '@type': 'Organization', name: e.organizador, url: site.href },
+      offers: e.link ? { '@type': 'Offer', url: e.link } : undefined,
+    }
+  : undefined;
+const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmonica'), festival: _('agenda.type.festival') }[e.tipo];
+---
+<Base lang={lang} title={titulo} description={descricao.slice(0, 160)} active="agenda" jsonLd={jsonLd}>
+  <div class="wrap crumb"><a href={url(lang, '/agenda')}>← {_('event.back')}</a></div>
+  <section class="ev">
+    <div class="wrap ev__row">
+      <div class="panel poster" aria-hidden="true">
+        <span class="kicker">{e.organizador}</span>
+        <span class="poster__t">{titulo}</span>
+      </div>
+      <div class="ev__main">
+        <div class="chips">
+          <span class="chip">{tipo}</span>
+          {!d.confirmada && <span class="chip chip--warn">{_('event.tbc')}</span>}
+        </div>
+        <h1 class="h1 ev__h">{titulo}</h1>
+        <p class="ev__org">{e.organizador}</p>
+
+        <dl class="when">
+          <div><dt>{_('event.when')}</dt><dd>{d.confirmada ? <>{d.longa}<br />{d.hora}</> : <>{d.longa}<br />{_('event.tbc')}</>}</dd></div>
+          {lugar && <div><dt>{_('event.where')}</dt><dd>{e.local && <>{e.local}<br /></>}{e.morada}</dd></div>}
+          {e.preco && <div><dt>{_('event.price')}</dt><dd>{e.preco}</dd></div>}
+        </dl>
+
+        <div class="btns actions">
+          {e.link && <a class="btn btn--primary" href={e.link} rel="noopener">{_('event.tickets')} ↗</a>}
+          {e.inicio && (
+            <details class="cal">
+              <summary class="btn btn--ghost">{_('event.calendar')} ▾</summary>
+              <ul>
+                {google && <li><a href={google} rel="noopener">Google Calendar</a></li>}
+                <li><a href={`/agenda/${e.slug}.ics`} download>Apple / iCal (.ics)</a></li>
+                {outlook && <li><a href={outlook} rel="noopener">Outlook</a></li>}
+              </ul>
+            </details>
+          )}
+        </div>
+
+        <div class="share">
+          <span>{_('event.share')}</span>
+          <a href={`https://wa.me/?text=${encodeURIComponent(`${titulo} — ${pagina}`)}`} rel="noopener">WhatsApp</a>
+          <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pagina)}`} rel="noopener">Facebook</a>
+          <button type="button" data-copiar={pagina} data-ok={_('event.copied')}>{_('event.copy')}</button>
+        </div>
+
+        <h2 class="h3 about">{_('event.about')}</h2>
+        {soPt && <p class="notice">{_('pt.only')}</p>}
+        <div class="prose" lang={soPt ? 'pt-PT' : undefined}><p>{descricao}</p></div>
+        {mapa && <p><a class="link-arrow" href={mapa} rel="noopener">{_('event.map')} ↗</a></p>}
+        <p class="org"><strong>{_('event.organizer')}</strong> · {e.organizador}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copiar ?? location.href);
+        b.textContent = `${b.dataset.ok} ✓`;
+      } catch { /* sem permissão: não faz nada */ }
+    });
+  });
+</script>
+
+<style>
+  .crumb { padding-top: 24px; }
+  .crumb a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; text-decoration: none; }
+  .ev { padding-block: 24px var(--section); }
+  .ev__row { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: flex-start; }
+  .poster { flex: 1 1 340px; max-width: 460px; aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: space-between; padding: 32px; background-position: 0 70%; }
+  .poster__t { font-family: var(--f-display); font-size: clamp(32px, 4vw, 44px); line-height: 1.05; color: #fff; }
+  .poster .kicker { color: var(--teal-on-night); }
+  .ev__main { flex: 1 1 520px; min-width: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ev__h { margin-top: 20px; font-size: clamp(36px, 4.6vw, 62px); }
+  .ev__org { margin: 16px 0 0; font-size: 19px; color: var(--muted); }
+  .when { margin: 36px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid var(--line); }
+  .when > div { padding: 20px 20px 20px 0; border-bottom: 1px solid var(--line); }
+  .when dt { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .when dd { margin: 8px 0 0; font-size: 17px; }
+  .actions { margin-top: 32px; align-items: flex-start; }
+  .cal { position: relative; }
+  .cal summary { list-style: none; }
+  .cal summary::-webkit-details-marker { display: none; }
+  .cal ul { position: absolute; z-index: 3; top: 58px; left: 0; min-width: 220px; list-style: none; margin: 0; padding: 6px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(15,42,48,.14); }
+  .cal a { display: flex; align-items: center; min-height: 44px; padding: 0 18px; color: var(--ink); text-decoration: none; }
+  .cal a:hover { background: var(--teal-tint); }
+  .share { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .share a, .share button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); text-decoration: none; font: 500 14px var(--f-body); cursor: pointer; }
+  .about { margin: 48px 0 16px; }
+  .notice { margin-bottom: 16px; }
+  .org { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
+</style>

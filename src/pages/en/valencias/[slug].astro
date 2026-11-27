@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import V from '../../../views/Valencia.astro';
+export async function getStaticPaths() {
+  return (await getCollection('valencias')).filter((e) => e.data.publicado).map((e) => ({ params: { slug: e.data.slug } }));
+}
+---
+<V lang="en" slug={Astro.params.slug} />

@@ -1,0 +1,82 @@
+---
+import assoc from '../../conteudo/associacao.json';
+import { t, url, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const _ = t(lang);
+const ano = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="ftr__support">
+    <div class="wrap ftr__support-row">
+      <span class="ftr__label">{_('footer.support')}</span>
+      <ul>
+        {assoc.apoios.map((a) => (
+          <li><a href={a.url} rel="noopener">{a.nome}</a></li>
+        ))}
+      </ul>
+      <a class="link-arrow" href={url(lang, '/apoios')}>{_('nav.apoios')} →</a>
+    </div>
+  </div>
+  <div class="on-night">
+    <div class="wrap ftr__main">
+      <div>
+        <div class="ftr__mark">AFCL</div>
+        <p class="ftr__name">{_('site.full')}</p>
+        <div class="staff staff--sm" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h2 class="ftr__h">{_('footer.contacts')}</h2>
+        <ul class="ftr__list">
+          {assoc.morada && <li>{assoc.morada}</li>}
+          {assoc.email && <li><a href={`mailto:${assoc.email}`}>{assoc.email}</a></li>}
+          {assoc.telefone && <li>{assoc.telefone}</li>}
+          <li><a href={url(lang, '/contactos')}>{_('nav.contactos')} →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ftr__h">{_('footer.nav')}</h2>
+        <ul class="ftr__list">
+          <li><a href={url(lang, '/associacao')}>{_('nav.associacao')}</a></li>
+          <li><a href={url(lang, '/filarmonicas')}>{_('nav.filarmonicas')}</a></li>
+          <li><a href={url(lang, '/valencias')}>{_('nav.valencias')}</a></li>
+          <li><a href={url(lang, '/agenda')}>{_('nav.agenda')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ftr__h">{_('footer.follow')}</h2>
+        <div class="ftr__social">
+          <a href={assoc.redes.facebook} aria-label="Facebook" rel="noopener">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+          <a href={assoc.redes.instagram} aria-label="Instagram" rel="noopener">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap ftr__bottom">
+      <span>© {ano} AFCL · NIF {assoc.nif}</span>
+      <a href={url(lang, '/privacidade')}>{_('nav.privacidade')}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr__support { background: var(--surface); border-top: 1px solid var(--line); }
+  .ftr__support-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding-block: 28px; }
+  .ftr__label { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .ftr__support ul { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 0; padding: 0; flex: 1 1 auto; }
+  .ftr__support ul a { font-family: var(--f-display); font-size: 20px; color: var(--ink); text-decoration: none; }
+  .ftr__main { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; padding-block: 64px 40px; }
+  .ftr__mark { font-family: var(--f-mark); font-weight: 700; font-size: 32px; color: #fff; letter-spacing: .02em; }
+  .ftr__name { margin: 10px 0 20px; font-size: 15px; line-height: 1.55; color: var(--on-night-soft); max-width: 18em; }
+  .ftr__h { margin: 0 0 14px; font-family: var(--f-body); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-on-night); }
+  .ftr__list { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 2.1; }
+  .ftr__list a, .ftr__bottom a { color: var(--on-night); text-decoration: none; }
+  .ftr__list a:hover, .ftr__bottom a:hover { text-decoration: underline; color: #fff; }
+  .ftr__social { display: flex; gap: 12px; }
+  .ftr__social a { width: 44px; height: 44px; border: 1px solid rgba(234,244,245,.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--on-night); }
+  .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 24px 32px; border-top: 1px solid rgba(234,244,245,.16); font-size: 13px; color: var(--on-night-muted); }
+</style>

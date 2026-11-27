@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoTile from '../components/LogoTile.astro';
+import assoc from '../../conteudo/associacao.json';
+import { anoDe, filarmonicas, logoDe, rotuloRede } from '../lib/dados';
+import { t, url, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  pagina: 'associacao' | 'contactos' | 'apoios' | 'privacidade';
+}
+const { lang, pagina } = Astro.props;
+const _ = t(lang);
+const fils = await filarmonicas();
+const historia = lang === 'en' ? assoc.historia.en : assoc.historia.pt;
+const titulos = {
+  associacao: _('assoc.title'),
+  contactos: _('contact.title'),
+  apoios: _('support.title'),
+  privacidade: _('nav.privacidade'),
+};
+const descricoes = {
+  associacao: historia[0],
+  contactos: _('contact.lead'),
+  apoios: _('support.lead'),
+  privacidade: lang === 'en' ? 'How the AFCL website handles your data.' : 'Como o site da AFCL trata os seus dados.',
+};
+const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : undefined;
+---
+<Base lang={lang} title={pagina === 'associacao' ? _('nav.associacao') : titulos[pagina]} description={descricoes[pagina]} active={active}>
+  {pagina === 'associacao' && (
+    <>
+      <section class="section">
+        <div class="wrap split">
+          <div>
+            <p class="kicker">{_('assoc.kicker')}</p>
+            <h1 class="h1">{titulos.associacao}</h1>
+            <div class="staff gap" aria-hidden="true"></div>
+          </div>
+          <div class="prose">{historia.map((p) => <p>{p}</p>)}</div>
+        </div>
+      </section>
+      <section class="section on-night">
+        <div class="wrap">
+          <h2 class="h2">{_('assoc.members')}</h2>
+          <ul class="members">
+            {fils.map((f) => (
+              <li>
+                <a href={url(lang, `/filarmonicas/${f.slug}`)}>
+                  <LogoTile src={logoDe(f)} alt="" size={52} mono />
+                  <span><b>{f.nomeCurto}</b><small>{anoDe(f)}</small></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section class="section">
+        <div class="wrap">
+          <h2 class="h2">{_('assoc.bodies')}</h2>
+          <p class="lead gap-sm">{_('assoc.bodies.pending')}</p>
+          <p class="nif">NIF {assoc.nif}</p>
+        </div>
+      </section>
+    </>
+  )}
+
+  {pagina === 'contactos' && (
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">{_('nav.contactos')}</p>
+        <h1 class="h1">{titulos.contactos}</h1>
+        <p class="lead gap-sm">{_('contact.lead')}</p>
+        <div class="split gap-lg">
+          <div class="box">
+            <h2 class="h3">{_('contact.assoc')}</h2>
+            <p class="small">{_('site.full')}</p>
+            <ul class="plain">
+              {assoc.morada && <li>{assoc.morada}</li>}
+              {assoc.email && <li><a href={`mailto:${assoc.email}`}>{assoc.email}</a></li>}
+              {assoc.telefone && <li>{assoc.telefone}</li>}
+              <li><a href={assoc.redes.facebook} rel="noopener">Facebook ↗</a></li>
+              <li><a href={assoc.redes.instagram} rel="noopener">Instagram ↗</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="h3">{_('contact.bands')}</h2>
+            <ul class="contacts">
+              {fils.map((f) => (
+                <li>
+                  <a class="contacts__name" href={url(lang, `/filarmonicas/${f.slug}`)}>{f.nomeCurto}</a>
+                  <span class="contacts__v">
+                    {f.email && <a href={`mailto:${f.email}`}>{f.email}</a>}
+                    {f.telefone && <span>{f.telefone}</span>}
+                    {!f.email && !f.telefone && Object.entries(f.redes).slice(0, 1).map(([r, u]) => <a href={u} rel="noopener">{rotuloRede[r] ?? r} ↗</a>)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {pagina === 'apoios' && (
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">{_('nav.apoios')}</p>
+        <h1 class="h1">{titulos.apoios}</h1>
+        <p class="lead gap-sm">{_('support.lead')}</p>
+        <ul class="supporters">
+          {assoc.apoios.map((a) => <li><a href={a.url} rel="noopener">{a.nome} ↗</a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {pagina === 'privacidade' && (
+    <section class="section">
+      <div class="wrap narrow">
+        <h1 class="h1">{titulos.privacidade}</h1>
+        {lang === 'en' ? (
+          <div class="prose gap-sm">
+            <p>This website does not use cookies and does not collect personal data through forms.</p>
+            <p>Visits are counted with Cloudflare Web Analytics, which does not use cookies or identify visitors. Fonts are served from this website, with no requests to third parties.</p>
+            <p>Links to social networks, maps and calendars take you to external services, which have their own privacy policies.</p>
+            <p>Questions about this policy or requests to correct content: contact AFCL through the details on the contact page.</p>
+          </div>
+        ) : (
+          <div class="prose gap-sm">
+            <p>Este site não usa cookies e não recolhe dados pessoais através de formulários.</p>
+            <p>As visitas são contadas com o Cloudflare Web Analytics, que não usa cookies nem identifica os visitantes. Os tipos de letra são servidos pelo próprio site, sem pedidos a terceiros.</p>
+            <p>As ligações para redes sociais, mapas e calendários levam a serviços externos, com as suas próprias políticas de privacidade.</p>
+            <p>Dúvidas sobre esta política ou pedidos de correção de conteúdos: contacte a AFCL através dos dados da página de contactos.</p>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .gap { margin-top: 32px; }
+  .gap-sm { margin-top: 20px; }
+  .gap-lg { margin-top: 56px; }
+  .narrow { max-width: 760px; }
+  .members { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .members a { display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid rgba(234,244,245,.16); border-radius: var(--radius); color: #fff; text-decoration: none; }
+  .members a:hover { border-color: var(--teal-on-night); }
+  .members span { display: flex; flex-direction: column; }
+  .members b { font-family: var(--f-display); font-weight: 500; font-size: 19px; }
+  .members small { color: var(--on-night-muted); }
+  .nif { color: var(--muted); font-size: 15px; }
+  .box { padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); align-self: flex-start; }
+  .small { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  .plain { list-style: none; margin: 16px 0 0; padding: 0; line-height: 2.2; }
+  .contacts { list-style: none; margin: 16px 0 0; padding: 0; }
+  .contacts li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .contacts__name { font-family: var(--f-display); font-size: 19px; color: var(--ink); text-decoration: none; }
+  .contacts__v { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .supporters { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .supporters a { display: flex; align-items: center; min-height: 120px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-family: var(--f-display); font-size: 24px; color: var(--ink); text-decoration: none; }
+</style>

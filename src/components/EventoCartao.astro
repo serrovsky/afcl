@@ -1,0 +1,36 @@
+---
+import { dataEvento, type Evento } from '../lib/dados';
+import { pick, t, url, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; e: Evento }
+const { lang, e } = Astro.props;
+const _ = t(lang);
+const d = dataEvento(e, lang);
+const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmonica'), festival: _('agenda.type.festival') }[e.tipo];
+---
+<a class="ev" href={url(lang, `/agenda/${e.slug}`)}>
+  <div class="ev__date">
+    <span class="ev__d">{d.dia}</span>
+    <span class="ev__m">{d.mes}</span>
+    <span class="ev__y">{d.ano}</span>
+  </div>
+  <div class="ev__body">
+    <span class="chip">{tipo}</span>
+    {!d.confirmada && <span class="chip chip--warn">{_('event.tbc')}</span>}
+    <span class="ev__t">{pick(e.titulo, lang)}</span>
+    <span class="ev__o">{e.organizador}</span>
+    {(e.local || e.morada) && <span class="ev__o">{[e.local, e.morada].filter(Boolean).join(', ')}</span>}
+  </div>
+</a>
+
+<style>
+  .ev { display: flex; gap: 20px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); height: 100%; }
+  .ev:hover { border-color: var(--teal); color: var(--ink); }
+  .ev__date { flex: 0 0 64px; text-align: center; padding-top: 4px; display: flex; flex-direction: column; }
+  .ev__d { font-family: var(--f-display); font-size: 34px; line-height: 1; color: var(--teal-text); }
+  .ev__m { margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .ev__y { font-size: 13px; color: var(--muted); }
+  .ev__body { min-width: 0; border-left: 1px solid var(--line); padding-left: 20px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+  .ev__t { flex-basis: 100%; margin-top: 4px; font-family: var(--f-display); font-size: 22px; line-height: 1.25; }
+  .ev__o { flex-basis: 100%; font-size: 15px; line-height: 1.5; color: var(--muted); }
+</style>

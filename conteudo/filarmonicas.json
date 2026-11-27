@@ -52,7 +52,13 @@
         "https://filarmonicamr.pt/direcao",
         "https://filarmonicamr.pt/escola-musica",
         "https://filarmonicamr.pt/contactos"
-      ]
+      ],
+      "mapa": {
+        "x": 39.7,
+        "y": 23.6,
+        "lado": "esquerda"
+      },
+      "logo": "monteredondo-cor.png"
     },
     {
       "slug": "pousos",
@@ -111,7 +117,13 @@
         "https://samp.pt/premios/",
         "https://samp.pt/corpos-sociais/",
         "https://samp.pt/contactos/"
-      ]
+      ],
+      "mapa": {
+        "x": 54.8,
+        "y": 66.7,
+        "lado": "direita"
+      },
+      "logo": "pousos.png"
     },
     {
       "slug": "maceira",
@@ -187,7 +199,13 @@
       "fontes": [
         "https://sfmaceirense.pt/historia (via api.sfmaceirense.pt, atualizado 2026-11-15)",
         "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-filarmonica-maceirense-4/ (2012)"
-      ]
+      ],
+      "mapa": {
+        "x": 23.4,
+        "y": 82.7,
+        "lado": "direita"
+      },
+      "logo": "maceira.png"
     },
     {
       "slug": "marrazes",
@@ -231,7 +249,13 @@
         "https://fstmarrazes.wordpress.com/orgaos-sociais/",
         "https://fstmarrazes.wordpress.com/escola-de-musica/",
         "https://fstmarrazes.wordpress.com/contacto/"
-      ]
+      ],
+      "mapa": {
+        "x": 47.3,
+        "y": 60.8,
+        "lado": "esquerda"
+      },
+      "logo": "marrazes.png"
     },
     {
       "slug": "cortes",
@@ -292,7 +316,13 @@
       ],
       "fontes": [
         "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-artistica-musical-cortesense/"
-      ]
+      ],
+      "mapa": {
+        "x": 52.9,
+        "y": 78.1,
+        "lado": "esquerda"
+      },
+      "logo": "cortes.png"
     },
     {
       "slug": "chas",
@@ -365,7 +395,13 @@
         "https://filarchas.pt/corpos-sociais/",
         "https://filarchas.pt/sobre-a-escola/",
         "https://filarchas.pt/contactos/"
-      ]
+      ],
+      "mapa": {
+        "x": 45.0,
+        "y": 53.6,
+        "lado": "esquerda"
+      },
+      "logo": "chas.png"
     },
     {
       "slug": "arrabal",
@@ -424,7 +460,13 @@
       ],
       "fontes": [
         "https://www.arrabal.pt/coletividade-detalhe.php?slug=sociedade-artistica-musical-20-de-julho-de-santa-margarida-do-arrabal"
-      ]
+      ],
+      "mapa": {
+        "x": 69.5,
+        "y": 80.6,
+        "lado": "direita"
+      },
+      "logo": "arrabal.png"
     },
     {
       "slug": "bidoeira",
@@ -479,7 +521,13 @@
         "https://filarmonicabidoeira.wordpress.com/maestro/",
         "https://filarmonicabidoeira.wordpress.com/direccao/",
         "https://filarmonicabidoeira.wordpress.com/contactos/"
-      ]
+      ],
+      "mapa": {
+        "x": 62.7,
+        "y": 37.9,
+        "lado": "direita"
+      },
+      "logo": "bidoeira.png"
     },
     {
       "slug": "caranguejeira",
@@ -549,7 +597,13 @@
         "https://filarmonicacaranguejeira.weebly.com/historial.html (PDF)",
         "https://filarmonicacaranguejeira.weebly.com/oacutergatildeos-sociais.html",
         "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-filarmonica-sao-cristovao-da-caranguejeira/ (c. 2014)"
-      ]
+      ],
+      "mapa": {
+        "x": 73.6,
+        "y": 66.1,
+        "lado": "direita"
+      },
+      "logo": "caranguejeira.png"
     },
     {
       "slug": "soutocico",
@@ -592,7 +646,13 @@
       ],
       "fontes": [
         "https://www.arrabal.pt/coletividade-detalhe.php?slug=sociedade-filarmonica-senhor-dos-aflitos-do-soutocico"
-      ]
+      ],
+      "mapa": {
+        "x": 63.6,
+        "y": 75.6,
+        "lado": "direita"
+      },
+      "logo": "soutocico.png"
     },
     {
       "slug": "bajouca",
@@ -641,7 +701,13 @@
       "fontes": [
         "https://www.freguesiadabajouca.pt/edificios/instituicoes-associacoes/3 (atualizado 2025-12-08)",
         "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-artistica-e-musical-de-bajouca/ (2006)"
-      ]
+      ],
+      "mapa": {
+        "x": 52.3,
+        "y": 22.4,
+        "lado": "direita"
+      },
+      "logo": "bajouca.png"
     }
   ]
 }

@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoTile from '../components/LogoTile.astro';
+import MapaConcelho from '../components/MapaConcelho.astro';
+import { anoDe, filarmonicas, logoDe } from '../lib/dados';
+import { t, url, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const _ = t(lang);
+const fils = await filarmonicas();
+const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
+---
+<Base lang={lang} title={_('nav.filarmonicas')} description={_('fil.index.lead')} active="filarmonicas">
+  <section class="section on-night">
+    <div class="wrap split intro">
+      <div>
+        <p class="kicker">{_('nav.filarmonicas')}</p>
+        <h1 class="h1">{_('home.fil.title')}</h1>
+        <p class="lead">{_('fil.index.lead')}</p>
+      </div>
+      <div class="intro__map"><MapaConcelho lang={lang} pontos={fils} hrefDe={hrefFil} /></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <ol class="cards">
+        {fils.map((f) => (
+          <li>
+            <a class="card" href={hrefFil(f.slug)}>
+              <LogoTile src={logoDe(f)} alt="" size={72} />
+              <span class="card__n" aria-hidden="true">{String(f.n).padStart(2, '0')}</span>
+              <span class="card__name">{f.nome}</span>
+              <span class="card__meta">{f.localidade} · {_('fil.founded')} {anoDe(f)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { align-items: center; }
+  .intro .lead { margin-top: 24px; }
+  .intro__map { display: flex; justify-content: center; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+  .card { position: relative; display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--teal); }
+  .card :global(.tile) { box-shadow: 0 0 0 1px var(--line); }
+  .card__n { position: absolute; top: 24px; right: 24px; font-family: var(--f-display); font-size: 22px; color: var(--teal-text); }
+  .card__name { margin-top: 10px; font-family: var(--f-display); font-size: 22px; line-height: 1.25; }
+  .card__meta { font-size: 15px; color: var(--muted); }
+</style>

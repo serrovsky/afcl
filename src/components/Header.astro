@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-afcl.png';
+import { switchLang, t, url, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  active?: string;
+}
+const { lang, active } = Astro.props;
+const _ = t(lang);
+const items = [
+  { id: 'associacao', href: url(lang, '/associacao'), label: _('nav.associacao') },
+  { id: 'filarmonicas', href: url(lang, '/filarmonicas'), label: _('nav.filarmonicas') },
+  { id: 'valencias', href: url(lang, '/valencias'), label: _('nav.valencias') },
+  { id: 'agenda', href: url(lang, '/agenda'), label: _('nav.agenda') },
+  { id: 'contactos', href: url(lang, '/contactos'), label: _('nav.contactos') },
+];
+const here = Astro.url.pathname;
+---
+<header class="hdr">
+  <div class="wrap hdr__row">
+    <a class="brand" href={url(lang, '/')} aria-label={`AFCL — ${_('nav.home')}`}>
+      <span class="brand__mark"><Image src={logo} alt="" width={46} /></span>
+      <span class="brand__text">
+        <span class="brand__name">AFCL</span>
+        <span class="brand__sub">{_('site.short')}</span>
+      </span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-principal">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <span>Menu</span>
+    </button>
+    <nav id="nav-principal" class="nav" aria-label={_('nav.main')}>
+      <ul>
+        {items.map((it) => (
+          <li>
+            <a href={it.href} aria-current={active === it.id ? 'page' : undefined}>{it.label}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="lang" role="group" aria-label={_('lang.label')}>
+        <a href={switchLang(here, 'pt')} lang="pt-PT" aria-current={lang === 'pt' ? 'true' : undefined}>PT</a>
+        <a href={switchLang(here, 'en')} lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('nav-principal');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+</script>
+
+<style>
+  .hdr { background: var(--surface); border-bottom: 1px solid var(--line); position: relative; z-index: 10; }
+  .hdr__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px clamp(12px, 3vw, 32px); padding-block: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 44px; }
+  .brand__mark { width: 46px; height: 34px; overflow: hidden; flex: none; }
+  .brand__text { display: flex; flex-direction: column; }
+  .brand__name { font-family: var(--f-mark); font-weight: 700; font-size: 22px; line-height: 1; letter-spacing: .02em; color: #4a4a4a; }
+  .brand__sub { margin-top: 3px; font-size: 11px; line-height: 1.2; color: var(--muted); }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+  .nav ul { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+  .nav ul a:hover { color: var(--teal-text); }
+  .nav ul a[aria-current='page'] { color: var(--teal-text); font-weight: 600; border-bottom-color: var(--teal); }
+  .lang { display: inline-flex; border: 1px solid #c9d2d0; border-radius: 3px; overflow: hidden; }
+  .lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 36px; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .lang a[aria-current='true'] { background: var(--ink); color: #fff; }
+  .menu-btn { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 3px; background: transparent; color: var(--ink); font: 600 15px var(--f-body); cursor: pointer; }
+
+  @media (max-width: 960px) {
+    :global(.js) .menu-btn { display: inline-flex; }
+    :global(.js) .nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; padding: 8px 0 12px; }
+    :global(.js) .nav.is-open { display: flex; }
+    :global(.js) .nav ul { flex-direction: column; }
+    :global(.js) .nav ul a { width: 100%; border-bottom: 1px solid var(--line); padding: 0 4px; }
+    :global(.js) .nav ul a[aria-current='page'] { border-bottom-color: var(--teal); }
+    .lang { align-self: flex-start; margin-top: 12px; }
+  }
+</style>

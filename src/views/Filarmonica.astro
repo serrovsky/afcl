@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoTile from '../components/LogoTile.astro';
+import EventoLinha from '../components/EventoLinha.astro';
+import { anoDe, eventos, filarmonicas, logoDe, rotuloRede } from '../lib/dados';
+import { t, url, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const _ = t(lang);
+const fils = await filarmonicas();
+const i = fils.findIndex((f) => f.slug === slug);
+const f = fils[i];
+const prev = fils[(i - 1 + fils.length) % fils.length];
+const next = fils[(i + 1) % fils.length];
+const evs = (await eventos()).filter((e) => e.filarmonica === slug);
+const ano = anoDe(f);
+const ficha = [
+  { k: _('fil.foundation'), v: ano },
+  { k: _('fil.place'), v: f.localidade },
+  { k: _('fil.conductor'), v: f.maestro },
+  { k: _('fil.president'), v: f.presidente },
+  { k: _('fil.musicians'), v: f.musicos },
+].filter((r) => r.v);
+const redes = Object.entries(f.redes);
+const descricao = f.historia ? f.historia.split('. ').slice(0, 2).join('. ') + '.' : `${f.nome}, ${f.localidade} (${ano}).`;
+const paragrafos = (f.historia ?? '').split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/).reduce<string[]>((acc, frase, k) => {
+  // agrupa as frases em parágrafos de 2
+  if (k % 2 === 0) acc.push(frase); else acc[acc.length - 1] += ' ' + frase;
+  return acc;
+}, []);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicGroup',
+  name: f.nome,
+  foundingDate: f.fundacao,
+  location: { '@type': 'Place', name: f.localidade, address: f.sede ?? undefined },
+  url: f.site ?? undefined,
+  sameAs: redes.map(([, u]) => u),
+  memberOf: { '@type': 'Organization', name: 'AFCL — Associação das Filarmónicas do Concelho de Leiria' },
+};
+---
+<Base lang={lang} title={f.nomeCurto} description={descricao} active="filarmonicas" jsonLd={jsonLd}>
+  <section class="on-night top">
+    <div class="wrap">
+      <nav aria-label="breadcrumb"><a class="back" href={url(lang, '/filarmonicas')}>← {_('fil.back')}</a></nav>
+      <div class="top__row">
+        <div class="top__main">
+          <LogoTile src={logoDe(f)} alt={`Logótipo — ${f.nome}`} size={120} />
+          <div class="top__year">
+            <span class="top__y">{ano}</span>
+            {f.n === 1 && <span class="top__tag">{_('fil.oldest')}</span>}
+          </div>
+          <h1 class="h1 top__h">{f.nome}</h1>
+          <p class="top__place">{f.localidade} · Leiria</p>
+        </div>
+        <div class="btns">
+          {(f.email || f.telefone) && <a class="btn btn--light" href="#contactos-filarmonica">{_('fil.contact.cta')}</a>}
+          {evs.length > 0 && <a class="btn btn--ghost" href="#agenda-filarmonica">{_('fil.events')}</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap body">
+      <div class="body__main">
+        {lang === 'en' && <p class="notice">{_('pt.only')}</p>}
+        <h2 class="h2 sec">{_('fil.history')}</h2>
+        {paragrafos.length > 0 ? (
+          <div class="prose" lang="pt-PT">{paragrafos.map((p) => <p>{p}</p>)}</div>
+        ) : (
+          <p class="notice">{_('fil.pending')}</p>
+        )}
+
+        {f.marcos.length > 0 && (
+          <>
+            <h3 class="h3 sec">{_('fil.milestones')}</h3>
+            <ol class="timeline" lang="pt-PT">
+              {f.marcos.map((m) => <li><span class="ano">{m.ano}</span><span>{m.texto}</span></li>)}
+            </ol>
+          </>
+        )}
+
+        {f.outrasFormacoes.length > 0 && (
+          <>
+            <h3 class="h3 sec">{_('fil.ensembles')}</h3>
+            <ul class="tags" lang="pt-PT">{f.outrasFormacoes.map((o) => <li>{o}</li>)}</ul>
+          </>
+        )}
+
+        <div id="agenda-filarmonica">
+          <h3 class="h3 sec">{_('fil.events')}</h3>
+          {evs.length > 0 ? evs.map((e) => <EventoLinha lang={lang} e={e} />) : (
+            <p class="empty">{_('fil.events.none')} <a href={url(lang, '/agenda')}>{_('home.events.all')} →</a></p>
+          )}
+        </div>
+      </div>
+
+      <aside class="card" aria-label={_('fil.facts')}>
+        <div class="staff staff--sm" aria-hidden="true"></div>
+        <h2 class="card__h">{_('fil.facts')}</h2>
+        <dl class="facts">
+          {ficha.map((r) => <div><dt>{r.k}</dt><dd>{r.v}</dd></div>)}
+        </dl>
+
+        <div id="contactos-filarmonica" class="card__block">
+          <h3 class="card__sub">{_('fil.contacts')}</h3>
+          <ul class="contact">
+            {f.sede && <li>{f.sede}</li>}
+            {f.email && <li><a href={`mailto:${f.email}`}>{f.email}</a></li>}
+            {f.telefone && <li><a href={`tel:+351${f.telefone.replace(/\s/g, '')}`}>{f.telefone}</a></li>}
+          </ul>
+          <ul class="links">
+            {f.site && <li><a href={f.site} rel="noopener">{new URL(f.site).hostname.replace('www.', '')} ↗</a></li>}
+            {redes.map(([rede, u]) => <li><a href={u} rel="noopener">{rotuloRede[rede] ?? rede} ↗</a></li>)}
+          </ul>
+        </div>
+
+        {f.escola && (
+          <div class="school">
+            <h3 class="school__h">{_('fil.school')}</h3>
+            <p lang="pt-PT">{f.escola}</p>
+            {(f.emailEscola || f.telefoneEscola) && (
+              <p class="school__c">
+                {_('fil.school.contact')}:{' '}
+                {f.emailEscola && <a href={`mailto:${f.emailEscola}`}>{f.emailEscola}</a>}
+                {f.emailEscola && f.telefoneEscola && ' · '}
+                {f.telefoneEscola}
+              </p>
+            )}
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label={_('fil.back')}>
+    <div class="wrap pager__row">
+      <a href={url(lang, `/filarmonicas/${prev.slug}`)}><span>← {_('fil.prev')}</span><b>{prev.nome}</b></a>
+      <a class="pager__next" href={url(lang, `/filarmonicas/${next.slug}`)}><span>{_('fil.next')} →</span><b>{next.nome}</b></a>
+    </div>
+  </nav>
+</Base>
+
+<style>
+  .top { padding-block: 24px clamp(48px, 6vw, 80px); }
+  .back { color: var(--teal-on-night); text-decoration: none; font-size: 14px; display: inline-flex; min-height: 44px; align-items: center; }
+  .top__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; margin-top: clamp(16px, 3vw, 40px); }
+  .top__main { flex: 1 1 560px; min-width: 0; }
+  .top__year { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; margin-top: 32px; }
+  .top__y { font-family: var(--f-display); font-size: clamp(64px, 9vw, 120px); line-height: .9; color: var(--teal-on-night); }
+  .top__tag { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--on-night-soft); }
+  .top__h { margin-top: 24px; font-size: clamp(34px, 4.2vw, 56px); }
+  .top__place { margin: 16px 0 0; font-size: 18px; color: var(--on-night-soft); }
+
+  .body { display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 88px); align-items: flex-start; }
+  .body__main { flex: 999 1 560px; min-width: 0; }
+  .sec { margin: 48px 0 16px; }
+  .body__main > .sec:first-child, .body__main > .notice + .sec { margin-top: 0; }
+  .notice { margin-bottom: 24px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .tags li { padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 15px; }
+  .empty { padding: 28px 24px; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--ink-2); }
+
+  .card { flex: 1 1 320px; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+  .card__h { margin: 20px 0 8px; font-size: 24px; }
+  .card__block { margin-top: 28px; }
+  .card__sub { font-family: var(--f-body); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-text); margin-bottom: 12px; }
+  .contact, .links { list-style: none; margin: 0; padding: 0; }
+  .contact li { line-height: 1.8; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 12px; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+  .school { margin-top: 24px; padding: 20px; background: var(--teal-tint); border-radius: var(--radius); }
+  .school__h { font-size: 20px; }
+  .school p { margin: 8px 0 0; font-size: 15px; color: var(--ink-2); }
+  .school__c { overflow-wrap: anywhere; }
+
+  .pager { background: var(--surface); border-top: 1px solid var(--line); }
+  .pager__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 24px; }
+  .pager a { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); max-width: 46%; }
+  .pager span { font-size: 13px; color: var(--muted); }
+  .pager b { font-family: var(--f-display); font-weight: 500; font-size: 20px; }
+  .pager__next { text-align: right; margin-left: auto; }
+  @media (max-width: 600px) { .pager a { max-width: 100%; } .pager__next { text-align: left; margin-left: 0; } }
+</style>

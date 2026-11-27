@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/roboto-slab/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { switchLang, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description: string;
+  active?: 'inicio' | 'associacao' | 'filarmonicas' | 'valencias' | 'agenda' | 'contactos';
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { lang, title, description, active, image = '/og-default.png', jsonLd } = Astro.props;
+const _ = t(lang);
+const fullTitle = title ? `${title} · AFCL` : `AFCL — ${_('site.full')}`;
+const site = Astro.site ?? new URL('https://afcleiria.pt');
+const canonical = new URL(Astro.url.pathname, site).href;
+const altPt = new URL(switchLang(Astro.url.pathname, 'pt'), site).href;
+const altEn = new URL(switchLang(Astro.url.pathname, 'en'), site).href;
+const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+---
+<!doctype html>
+<html lang={lang === 'pt' ? 'pt-PT' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pt-PT" href={altPt} />
+    <link rel="alternate" hreflang="en" href={altEn} />
+    <link rel="alternate" hreflang="x-default" href={altPt} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/calendar" title={_('agenda.ics')} href="/agenda.ics" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AFCL" />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_PT' : 'en_GB'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, site).href} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0f2a30" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">{_('nav.skip')}</a>
+    <Header lang={lang} active={active} />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    {beacon && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: beacon })}
+      ></script>
+    )}
+  </body>
+</html>
