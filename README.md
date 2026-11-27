@@ -6,14 +6,29 @@ Feito com [Astro](https://astro.build) como site estático: não precisa de serv
 
 ## Desenvolvimento
 
+Requer **Node 22.23.4 ou superior** (há um `.nvmrc`: com o nvm basta `nvm use`).
+
 ```sh
-npm install
-npm run dev       # http://localhost:4321
-npm run build     # gera o site em dist/
-npm run preview   # serve dist/ localmente
+npm install       # só da primeira vez
+npm run dev       # abre http://localhost:4321 e recarrega a cada alteração
 ```
 
-Requer Node 22 ou superior.
+Outros comandos:
+
+```sh
+npm run build     # gera o site final em dist/
+npm run preview   # serve dist/ localmente, tal como ficará publicado
+```
+
+A versão em inglês está em http://localhost:4321/en/.
+
+O `npm run dev` deixa o servidor a correr em segundo plano. Para o gerir:
+
+```sh
+npx astro dev status   # está a correr?
+npx astro dev logs     # ver os registos
+npx astro dev stop     # parar
+```
 
 ## Onde está o conteúdo
 
