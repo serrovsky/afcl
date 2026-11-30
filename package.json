@@ -7,7 +7,9 @@
     "dev": "astro dev --open",
     "build": "astro build",
     "preview": "astro preview --open",
-    "start": "astro dev --open"
+    "start": "astro dev --open",
+    "deploy:preview": "PUBLIC_NOINDEX=true astro build && npx --yes wrangler@4 deploy",
+    "deploy": "astro build && npx --yes wrangler@4 deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",

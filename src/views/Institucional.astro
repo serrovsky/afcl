@@ -7,7 +7,7 @@ import { t, url, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
-  pagina: 'associacao' | 'contactos' | 'apoios' | 'privacidade';
+  pagina: 'associacao' | 'contactos' | 'apoios' | 'privacidade' | 'acessibilidade';
 }
 const { lang, pagina } = Astro.props;
 const _ = t(lang);
@@ -19,12 +19,15 @@ const titulos = {
   contactos: _('contact.title'),
   apoios: _('support.title'),
   privacidade: _('nav.privacidade'),
+  acessibilidade: lang === 'en' ? 'Accessibility statement' : 'Declaração de acessibilidade',
 };
+const estatisticas = Boolean(import.meta.env.PUBLIC_CF_BEACON_TOKEN);
 const descricoes = {
   associacao: historia[0],
   contactos: _('contact.lead'),
   apoios: _('support.lead'),
   privacidade: lang === 'en' ? 'How the AFCL website handles your data.' : 'Como o site da AFCL trata os seus dados.',
+  acessibilidade: lang === 'en' ? 'How the AFCL website is made accessible to everyone.' : 'Como o site da AFCL é tornado acessível a todas as pessoas.',
 };
 const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : undefined;
 ---
@@ -130,21 +133,80 @@ const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : unde
     </section>
   )}
 
+  {pagina === 'acessibilidade' && (
+    <section class="section">
+      <div class="wrap narrow">
+        <h1 class="h1">{titulos.acessibilidade}</h1>
+        {lang === 'en' ? (
+          <div class="prose gap-sm">
+            <p>AFCL wants everyone to be able to use this website, including people who use screen readers, keyboard navigation, magnification or voice control.</p>
+            <h2 class="h3 sub">Standard</h2>
+            <p>The website aims to meet the <a href="https://www.w3.org/TR/WCAG21/">Web Content Accessibility Guidelines (WCAG) 2.1</a>, level AA. In an automated test with Lighthouse, every page tested scored 100 out of 100 for accessibility.</p>
+            <h2 class="h3 sub">What we have done</h2>
+            <ul class="list">
+              <li>Text and buttons with enough colour contrast; content readable at 200% zoom and on mobile phones.</li>
+              <li>The whole site can be used with the keyboard, with a visible focus indicator and a “Skip to content” link.</li>
+              <li>Headings, lists, landmarks and labels that screen readers understand; images described or marked as decorative.</li>
+              <li>Animations respect the “reduce motion” setting, and the moving text can be paused.</li>
+              <li>Events can be added to a calendar, and the programme is available as an iCal feed.</li>
+              <li>No cookies or pop-ups, and nothing flashes more than three times per second.</li>
+            </ul>
+            <h2 class="h3 sub">Known limitations</h2>
+            <ul class="list">
+              <li>Some band histories and event descriptions are only available in Portuguese.</li>
+              <li>Some logos and event posters contain text inside the image; the essential information is always repeated in the page text.</li>
+            </ul>
+            <h2 class="h3 sub">Feedback</h2>
+            <p>If you find a barrier on this website, please tell us{assoc.email && <> at <a href={`mailto:${assoc.email}`}>{assoc.email}</a></>}. We will try to fix it.</p>
+          </div>
+        ) : (
+          <div class="prose gap-sm">
+            <p>A AFCL quer que todas as pessoas possam usar este site, incluindo quem usa leitores de ecrã, navegação por teclado, ampliação ou controlo por voz.</p>
+            <h2 class="h3 sub">Norma</h2>
+            <p>O site procura cumprir as <a href="https://www.w3.org/TR/WCAG21/">Diretrizes de Acessibilidade para o Conteúdo da Web (WCAG) 2.1</a>, nível AA. Num teste automático com o Lighthouse, todas as páginas testadas obtiveram 100 em 100 em acessibilidade.</p>
+            <h2 class="h3 sub">O que fizemos</h2>
+            <ul class="list">
+              <li>Texto e botões com contraste de cor suficiente; conteúdo legível com ampliação a 200% e no telemóvel.</li>
+              <li>Todo o site pode ser usado só com o teclado, com indicação visível do foco e uma ligação «Saltar para o conteúdo».</li>
+              <li>Títulos, listas, regiões e etiquetas que os leitores de ecrã interpretam; imagens descritas ou marcadas como decorativas.</li>
+              <li>As animações respeitam a opção «reduzir movimento» do sistema, e o texto animado pode ser pausado.</li>
+              <li>Os eventos podem ser adicionados ao calendário, e a agenda está disponível em formato iCal.</li>
+              <li>Sem cookies nem janelas que se sobrepõem, e nada pisca mais de três vezes por segundo.</li>
+            </ul>
+            <h2 class="h3 sub">Limitações conhecidas</h2>
+            <ul class="list">
+              <li>Alguns logótipos e cartazes têm texto dentro da imagem; a informação essencial está sempre repetida no texto da página.</li>
+              <li>Na versão em inglês, algumas histórias e descrições de eventos só existem em português.</li>
+            </ul>
+            <h2 class="h3 sub">Contacto</h2>
+            <p>Se encontrar alguma barreira neste site, diga-nos{assoc.email && <> através de <a href={`mailto:${assoc.email}`}>{assoc.email}</a></>}. Faremos por a corrigir.</p>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
   {pagina === 'privacidade' && (
     <section class="section">
       <div class="wrap narrow">
         <h1 class="h1">{titulos.privacidade}</h1>
         {lang === 'en' ? (
           <div class="prose gap-sm">
-            <p>This website does not use cookies and does not collect personal data through forms.</p>
-            <p>Visits are counted with Cloudflare Web Analytics, which does not use cookies or identify visitors. Fonts are served from this website, with no requests to third parties.</p>
+            <p>This website does not use cookies and does not collect personal data through forms. That is why there is no cookie notice.</p>
+            {estatisticas
+              ? <p>Visits are counted with Cloudflare Web Analytics, which does not use cookies or identify visitors.</p>
+              : <p>No visitor statistics are collected.</p>}
+            <p>Fonts and images are served from this website, with no requests to third parties.</p>
             <p>Links to social networks, maps and calendars take you to external services, which have their own privacy policies.</p>
             <p>Questions about this policy or requests to correct content: contact AFCL through the details on the contact page.</p>
           </div>
         ) : (
           <div class="prose gap-sm">
-            <p>Este site não usa cookies e não recolhe dados pessoais através de formulários.</p>
-            <p>As visitas são contadas com o Cloudflare Web Analytics, que não usa cookies nem identifica os visitantes. Os tipos de letra são servidos pelo próprio site, sem pedidos a terceiros.</p>
+            <p>Este site não usa cookies e não recolhe dados pessoais através de formulários. Por isso não apresenta aviso de cookies.</p>
+            {estatisticas
+              ? <p>As visitas são contadas com o Cloudflare Web Analytics, que não usa cookies nem identifica os visitantes.</p>
+              : <p>O site não recolhe estatísticas de visitas.</p>}
+            <p>Os tipos de letra e as imagens são servidos pelo próprio site, sem pedidos a terceiros.</p>
             <p>As ligações para redes sociais, mapas e calendários levam a serviços externos, com as suas próprias políticas de privacidade.</p>
             <p>Dúvidas sobre esta política ou pedidos de correção de conteúdos: contacte a AFCL através dos dados da página de contactos.</p>
           </div>
@@ -159,6 +221,9 @@ const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : unde
   .gap-sm { margin-top: 20px; }
   .gap-lg { margin-top: 56px; }
   .narrow { max-width: 760px; }
+  .sub { margin: 36px 0 12px; }
+  .list { padding-left: 1.2em; color: var(--ink-2); line-height: 1.7; }
+  .list li { margin-bottom: 8px; }
   .members { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
   .members a { display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid rgba(234,244,245,.16); border-radius: var(--radius); color: #fff; text-decoration: none; }
   .members a:hover { border-color: var(--teal-on-night); }

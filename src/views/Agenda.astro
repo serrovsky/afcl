@@ -64,6 +64,7 @@ const tipos = [
               {g.itens.map((e) => <EventoLinha lang={lang} e={e} />)}
             </div>
           ))}
+          <p class="visually-hidden" id="agenda-estado" role="status" aria-live="polite" data-modelo={_('agenda.count')}></p>
           <div class="empty" id="agenda-vazia" hidden>
             <p>{_('agenda.empty')}</p>
             <button type="button" class="btn btn--ghost" id="agenda-limpar">{_('agenda.reset')}</button>
@@ -99,6 +100,8 @@ const tipos = [
     }
     for (const g of grupos) g.hidden = !g.querySelector('[data-tipo]:not([hidden])');
     if (vazio) vazio.hidden = visiveis > 0;
+    const estado = document.getElementById('agenda-estado');
+    if (estado) estado.textContent = (estado.dataset.modelo ?? '{n}').replace('{n}', String(visiveis));
   }
   for (const b of botoes) {
     b.addEventListener('click', () => {

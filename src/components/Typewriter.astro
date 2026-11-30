@@ -5,12 +5,18 @@
  */
 interface Props {
   frases: string[];
+  pausar: string;
+  retomar: string;
 }
-const { frases } = Astro.props;
+const { frases, pausar, retomar } = Astro.props;
 ---
 <span class="tw" data-frases={JSON.stringify(frases)}>
   <span class="visually-hidden">{frases[0]}</span>
   <span class="tw__txt" aria-hidden="true">{frases[0]}</span><span class="tw__caret" aria-hidden="true"></span>
+  <button type="button" class="tw__btn" aria-label={pausar} data-pausar={pausar} data-retomar={retomar} hidden>
+    <svg class="tw__ico-pausa" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" fill="currentColor"></rect><rect x="7" y="1" width="3" height="10" fill="currentColor"></rect></svg>
+    <svg class="tw__ico-play" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z" fill="currentColor"></path></svg>
+  </button>
 </span>
 
 <script>
@@ -25,6 +31,21 @@ const { frases } = Astro.props;
     if (!txt || frases.length < 2 || reduzido) return;
     el.classList.add('tw--on');
 
+    // Pausar/retomar: conteúdo que muda sozinho tem de poder ser parado (WCAG 2.2.2).
+    let pausado = false;
+    let retomarAgora: (() => void) | null = null;
+    const btn = el.querySelector<HTMLButtonElement>('.tw__btn');
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        pausado = !pausado;
+        el.classList.toggle('tw--pausado', pausado);
+        btn.setAttribute('aria-label', (pausado ? btn.dataset.retomar : btn.dataset.pausar) ?? '');
+        if (!pausado && retomarAgora) { retomarAgora(); retomarAgora = null; }
+      });
+    }
+    const emPausa = () => new Promise<void>((r) => { if (!pausado) r(); else retomarAgora = r; });
+
     let i = 0;
     const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
     const visivel = () => new Promise<void>((r) => {
@@ -36,6 +57,7 @@ const { frases } = Astro.props;
       await espera(PAUSA);
       for (;;) {
         await visivel();
+        await emPausa();
         const atual = frases[i];
         for (let n = atual.length; n >= 0; n--) { txt.textContent = atual.slice(0, n); await espera(APAGAR); }
         i = (i + 1) % frases.length;
@@ -55,4 +77,11 @@ const { frases } = Astro.props;
     background: currentColor; animation: tw-pisca 1s steps(1) infinite;
   }
   @keyframes tw-pisca { 50% { opacity: 0; } }
+  .tw--pausado .tw__caret { animation: none; opacity: 0; }
+  .tw__btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: 6px; vertical-align: middle; border: 1px solid rgba(234,244,245,.35); border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+  .tw__btn[hidden] { display: none; }
+  .tw__btn:hover { border-color: currentColor; }
+  .tw__ico-play { display: none; }
+  .tw--pausado .tw__ico-play { display: block; }
+  .tw--pausado .tw__ico-pausa { display: none; }
 </style>

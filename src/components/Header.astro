@@ -20,7 +20,7 @@ const here = Astro.url.pathname;
 ---
 <header class="hdr">
   <div class="wrap hdr__row">
-    <a class="brand" href={url(lang, '/')} aria-label={`AFCL — ${_('nav.home')}`}>
+    <a class="brand" href={url(lang, '/')}>
       <span class="brand__mark"><Image src={logo} alt="" width={116} /></span>
       <span class="brand__text">
         <span class="brand__name">AFCL</span>
@@ -50,10 +50,17 @@ const here = Astro.url.pathname;
 <script>
   const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
   const nav = document.getElementById('nav-principal');
-  btn?.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    nav?.classList.toggle('is-open', !open);
+  const definir = (aberto: boolean) => {
+    btn?.setAttribute('aria-expanded', String(aberto));
+    nav?.classList.toggle('is-open', aberto);
+  };
+  btn?.addEventListener('click', () => definir(btn.getAttribute('aria-expanded') !== 'true'));
+  // Escape fecha o menu e devolve o foco ao botão.
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') {
+      definir(false);
+      btn.focus();
+    }
   });
 </script>
 

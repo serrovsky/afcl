@@ -58,7 +58,7 @@ const ano = new Date().getFullYear();
     </div>
     <div class="wrap ftr__bottom">
       <span>© {ano} AFCL · NIF {assoc.nif}</span>
-      <a href={url(lang, '/privacidade')}>{_('nav.privacidade')}</a>
+      <span class="ftr__legal"><a href={url(lang, '/privacidade')}>{_('nav.privacidade')}</a> · <a href={url(lang, '/acessibilidade')}>{_('nav.acessibilidade')}</a></span>
     </div>
   </div>
 </footer>

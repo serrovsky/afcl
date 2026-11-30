@@ -23,7 +23,7 @@ const frases = lang === 'en'
       <div>
         <p class="kicker">{_('nav.filarmonicas')}</p>
         <h1 class="h1">{_('home.fil.title')}</h1>
-        <p class="lead">{_('fil.index.lead.pre')}<Typewriter frases={frases} />{_('fil.index.lead.post')}</p>
+        <p class="lead">{_('fil.index.lead.pre')}<Typewriter frases={frases} pausar={_('a11y.pause')} retomar={_('a11y.play')} />{_('fil.index.lead.post')}</p>
         <div class="fact-wrap"><Curiosidade lang={lang} /></div>
       </div>
       <div class="intro__map"><MapaConcelho lang={lang} pontos={fils} hrefDe={hrefFil} /></div>

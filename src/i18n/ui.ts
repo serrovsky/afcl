@@ -5,12 +5,18 @@ export type Lang = (typeof langs)[number];
 export function url(lang: Lang, path = '/'): string {
   const p = path.startsWith('/') ? path : `/${path}`;
   if (lang === 'pt') return p;
-  return p === '/' ? '/en/' : `/en${p}`;
+  return p === '/' ? '/en' : `/en${p}`;
+}
+
+/** Caminho limpo: sem .html, sem /index e sem barra final (exceto a raiz). */
+export function limpar(pathname: string): string {
+  const p = pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
+  return p === '' || p === '/index' ? '/' : p;
 }
 
 /** Caminho equivalente na outra língua (os slugs são iguais nas duas). */
 export function switchLang(pathname: string, to: Lang): string {
-  const bare = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+  const bare = limpar(pathname).replace(/^\/en(?=\/|$)/, '') || '/';
   return url(to, bare);
 }
 
@@ -93,6 +99,10 @@ export const ui = {
     'agenda.type': 'Tipo de evento',
     'agenda.all': 'Todos',
     'agenda.allBands': 'Todas',
+    'agenda.count': '{n} eventos visíveis',
+    'a11y.pause': 'Pausar animação',
+    'a11y.play': 'Retomar animação',
+    'nav.acessibilidade': 'Acessibilidade',
     'agenda.type.afcl': 'AFCL e valências',
     'agenda.type.filarmonica': 'Filarmónicas',
     'agenda.type.festival': 'Festivais',
@@ -216,6 +226,10 @@ export const ui = {
     'agenda.type': 'Event type',
     'agenda.all': 'All',
     'agenda.allBands': 'All',
+    'agenda.count': '{n} events shown',
+    'a11y.pause': 'Pause animation',
+    'a11y.play': 'Resume animation',
+    'nav.acessibilidade': 'Accessibility',
     'agenda.type.afcl': 'AFCL projects',
     'agenda.type.filarmonica': 'Bands',
     'agenda.type.festival': 'Festivals',

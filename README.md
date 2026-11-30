@@ -80,11 +80,18 @@ As alterações ficam nos ficheiros locais e aparecem logo no site em http://loc
 
 ## Publicação
 
-Pensado para o Cloudflare Pages:
+O site está no Cloudflare, como Worker com ficheiros estáticos (configuração em `wrangler.jsonc`).
 
-- comando de compilação: `npm run build`
-- pasta de saída: `dist`
-- variável opcional `PUBLIC_CF_BEACON_TOKEN` para ativar o Cloudflare Web Analytics (sem cookies)
+- **Pré-visualização:** https://afcl.serrovsky.workers.dev — com `noindex`, fora dos motores de pesquisa.
+- **Publicar uma nova versão:** `npm run deploy:preview` (compila com `PUBLIC_NOINDEX=true` e envia). Precisa de sessão no Cloudflare: `npx wrangler login`.
+- **No lançamento:** ligar o domínio afcleiria.pt em *Workers & Pages → afcl → Settings → Domains & Routes* e passar a publicar com `npm run deploy` (sem `noindex`).
+
+Variáveis de compilação:
+
+- `PUBLIC_NOINDEX=true` — marca as páginas como `noindex` (pré-visualização)
+- `PUBLIC_CF_BEACON_TOKEN` — ativa o Cloudflare Web Analytics (sem cookies)
+
+A compilação gera `pagina.html` em vez de `pagina/index.html` (`build.format: 'file'`), para o Cloudflare servir `/agenda` diretamente, sem redirecionar.
 
 ## Próximos passos
 
