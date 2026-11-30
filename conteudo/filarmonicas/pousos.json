@@ -61,5 +61,6 @@
     "y": 66.7,
     "lado": "direita"
   },
-  "logo": "pousos.png"
+  "logo": "pousos.png",
+  "logoMono": "pousos.png"
 }

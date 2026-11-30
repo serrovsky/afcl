@@ -42,6 +42,8 @@ const filarmonicas = defineCollection({
     fontes: lista(z.string()),
     mapa: z.object({ x: z.coerce.number(), y: z.coerce.number(), lado: z.enum(['esquerda', 'direita']) }),
     logo: z.string(),
+    /** Versão a preto e branco, usada na página inicial (opcional). */
+    logoMono: opcional,
   }),
 });
 

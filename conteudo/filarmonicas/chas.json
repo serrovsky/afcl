@@ -75,5 +75,6 @@
     "y": 53.6,
     "lado": "esquerda"
   },
-  "logo": "chas.png"
+  "logo": "chas.png",
+  "logoMono": "chas.png"
 }

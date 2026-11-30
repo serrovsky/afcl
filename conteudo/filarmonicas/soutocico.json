@@ -45,5 +45,6 @@
     "y": 75.6,
     "lado": "direita"
   },
-  "logo": "soutocico.png"
+  "logo": "soutocico.png",
+  "logoMono": "soutocico.png"
 }

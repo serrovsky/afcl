@@ -72,5 +72,6 @@
     "y": 66.1,
     "lado": "direita"
   },
-  "logo": "caranguejeira.png"
+  "logo": "caranguejeira.png",
+  "logoMono": "caranguejeira.png"
 }

@@ -6,7 +6,7 @@ import MapaConcelho from '../components/MapaConcelho.astro';
 import LogoTile from '../components/LogoTile.astro';
 import Curiosidade from '../components/Curiosidade.astro';
 import assoc from '../../conteudo/associacao.json';
-import { anoDe, eventos, filarmonicas, logoDe, valencias, dataEvento, logoValencia } from '../lib/dados';
+import { anoDe, eventos, filarmonicas, logoMonoDe, valencias, dataEvento, logoValencia } from '../lib/dados';
 import { pick, t, url, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -35,7 +35,7 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
       <div class="hero__art">
         <div class="panel hero__panel" aria-hidden="true">
           <ul class="hero__logos">
-            {fils.map((f) => <li><LogoTile src={logoDe(f)} alt="" size={64} mono /></li>)}
+            {fils.map((f) => <li><LogoTile src={logoMonoDe(f)} alt="" size={64} mono /></li>)}
           </ul>
         </div>
         {proximo && pd && (
@@ -85,17 +85,17 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
       <p class="kicker">{_('home.fil.kicker')}</p>
       <h2 class="h2">{_('home.fil.title')}</h2>
       <p class="lead fil__lead">{_('home.fil.lead')}</p>
-      <Curiosidade lang={lang} />
       <div class="split fil__row">
         <div class="fil__map">
           <MapaConcelho lang={lang} pontos={fils} hrefDe={hrefFil} />
+          <div class="fil__fact"><Curiosidade lang={lang} /></div>
         </div>
         <ol class="fil__list">
           {fils.map((f) => (
             <li>
               <a href={hrefFil(f.slug)}>
                 <span class="fil__logo">
-                  <LogoTile src={logoDe(f)} alt="" size={60} mono />
+                  <LogoTile src={logoMonoDe(f)} alt="" size={60} mono />
                   <b aria-hidden="true">{f.n}</b>
                 </span>
                 <span class="fil__txt">
@@ -149,8 +149,8 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
   .hero__staff { margin: 32px 0; }
   .hero .lead { margin-bottom: 36px; }
   .hero__art { position: relative; }
-  .hero__panel { aspect-ratio: 5 / 4; display: flex; align-items: flex-start; justify-content: center; padding: clamp(24px, 4vw, 44px) 24px; }
-  .hero__logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 14px; justify-content: center; }
+  .hero__panel { aspect-ratio: 5 / 4; display: flex; align-items: flex-start; justify-content: center; padding: clamp(18px, 2.4vw, 28px) 24px; }
+  .hero__logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 10px; justify-content: center; }
   .hero__next { position: absolute; left: 20px; right: 20px; bottom: 20px; max-width: 400px; display: block; padding: 22px 24px; background: var(--surface); border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: 0 12px 32px rgba(15,42,48,.18); }
   .hero__next .kicker { margin-bottom: 8px; font-size: 12px; }
   .hero__next-t { display: block; font-family: var(--f-display); font-size: 24px; line-height: 1.2; }
@@ -169,7 +169,9 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
 
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
 
-  .fil__lead { margin: 20px 0 28px; }
+  .fil__lead { margin: 20px 0 48px; }
+  .fil__fact { margin-top: 28px; }
+  .fil__fact :global(.fact) { margin: 0; }
   .fil__row { align-items: flex-start; }
   .fil__map { flex: 1 1 380px; max-width: 500px; }
   .fil__list { flex: 1 1 520px; list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(234,244,245,.16); }

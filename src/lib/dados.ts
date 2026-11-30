@@ -28,6 +28,12 @@ export function instante(iso: string): Date {
   return new Date(comoUtc.getTime() - (lisboaComoUtc - comoUtc.getTime()));
 }
 
+/** Logótipo a preto e branco (página inicial); se não houver, o logótipo normal. */
+export function logoMonoDe(f: Filarmonica): ImageMetadata {
+  const img = f.logoMono ? logos[`/conteudo/logos/${nomeFicheiro(f.logoMono)}`] : undefined;
+  return img ?? logoDe(f);
+}
+
 export function logoDe(f: Filarmonica): ImageMetadata {
   const img = logos[`/conteudo/logos/${nomeFicheiro(f.logo)}`];
   if (!img) {

@@ -55,5 +55,6 @@
     "y": 23.6,
     "lado": "esquerda"
   },
-  "logo": "monteredondo-cor.png"
+  "logo": "monteredondo-cor.png",
+  "logoMono": "monteredondo.png"
 }

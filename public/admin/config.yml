@@ -181,6 +181,13 @@ collections:
         widget: image
         media_folder: /conteudo/logos
         public_folder: ''
+      - name: logoMono
+        label: Logótipo a preto e branco (página inicial)
+        hint: 'Versão usada na lista e no painel da página inicial. Se ficar vazio, usa-se o logótipo normal, em tons de cinzento.'
+        widget: image
+        media_folder: /conteudo/logos
+        public_folder: ''
+        required: false
       - name: mapa
         label: Posição no mapa
         hint: 'Percentagens a partir do canto superior esquerdo do mapa.'

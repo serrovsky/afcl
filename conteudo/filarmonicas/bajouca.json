@@ -51,5 +51,6 @@
     "y": 22.4,
     "lado": "direita"
   },
-  "logo": "bajouca.png"
+  "logo": "bajouca.png",
+  "logoMono": "bajouca.png"
 }

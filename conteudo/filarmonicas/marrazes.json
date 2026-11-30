@@ -46,5 +46,6 @@
     "y": 60.8,
     "lado": "esquerda"
   },
-  "logo": "marrazes.png"
+  "logo": "marrazes.png",
+  "logoMono": "marrazes.png"
 }

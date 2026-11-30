@@ -63,5 +63,6 @@
     "y": 78.1,
     "lado": "esquerda"
   },
-  "logo": "cortes.png"
+  "logo": "cortes.png",
+  "logoMono": "cortes.png"
 }
