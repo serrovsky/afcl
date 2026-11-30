@@ -92,4 +92,10 @@ const here = Astro.url.pathname;
     :global(.js) .nav ul a[aria-current='page'] { border-bottom-color: var(--teal); }
     .lang { align-self: flex-start; margin-top: 12px; }
   }
+  @media (max-width: 420px) {
+    .brand { gap: 10px; }
+    .brand__mark { width: 46px; height: 34px; }
+    .brand__mark :global(img) { width: 46px; }
+    .brand__sub { font-size: 11px; max-width: 12em; }
+  }
 </style>

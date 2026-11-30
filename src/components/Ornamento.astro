@@ -1,0 +1,11 @@
+---
+/** Divisor decorativo: linha · lira · linha. */
+import Lira from './Lira.astro';
+---
+<div class="orn" aria-hidden="true"><span></span><Lira class="orn__lira" /><span></span></div>
+
+<style>
+  .orn { display: flex; align-items: center; gap: 20px; color: var(--teal); }
+  .orn span { flex: 1 1 0; height: 1px; background: var(--line-strong); }
+  .orn :global(.orn__lira) { flex: none; width: 44px; height: auto; }
+</style>

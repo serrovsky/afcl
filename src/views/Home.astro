@@ -5,6 +5,8 @@ import EventoCartao from '../components/EventoCartao.astro';
 import MapaConcelho from '../components/MapaConcelho.astro';
 import LogoTile from '../components/LogoTile.astro';
 import Curiosidade from '../components/Curiosidade.astro';
+import Lira from '../components/Lira.astro';
+import Ornamento from '../components/Ornamento.astro';
 import assoc from '../../conteudo/associacao.json';
 import { anoDe, eventos, filarmonicas, logoMonoDe, valencias, dataEvento, logoValencia } from '../lib/dados';
 import { pick, t, url, type Lang } from '../i18n/ui';
@@ -53,6 +55,8 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
   </section>
 
   <section class="nums" aria-label={_('home.numbers')}>
+    <Lira parte="voluta" class="nums__vol nums__vol--e" />
+    <Lira parte="voluta" class="nums__vol nums__vol--d" />
     <div class="wrap nums__grid">
       {assoc.numeros.map((n) => (
         <div>
@@ -68,7 +72,7 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="kicker">{_('home.events.kicker')}</p>
+            <p class="kicker kicker--lira"><Lira class="kl" />{_('home.events.kicker')}</p>
             <h2 class="h2">{_('home.events.title')}</h2>
           </div>
           <a class="link-arrow" href={url(lang, '/agenda')}>{_('home.events.all')} →</a>
@@ -82,7 +86,7 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
 
   <section id="filarmonicas" class="section on-night">
     <div class="wrap">
-      <p class="kicker">{_('home.fil.kicker')}</p>
+      <p class="kicker kicker--lira"><Lira class="kl" />{_('home.fil.kicker')}</p>
       <h2 class="h2">{_('home.fil.title')}</h2>
       <p class="lead fil__lead">{_('home.fil.lead')}</p>
       <div class="split fil__row">
@@ -123,7 +127,7 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
 
   <section class="section">
     <div class="wrap">
-      <p class="kicker">{_('home.val.kicker')}</p>
+      <p class="kicker kicker--lira"><Lira class="kl" />{_('home.val.kicker')}</p>
       <h2 class="h2">{_('home.val.title')}</h2>
       <p class="lead val__lead">{_('home.val.lead')}</p>
       <div class="grid-auto">
@@ -139,6 +143,7 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
           </a>
         ))}
       </div>
+      <Ornamento />
     </div>
   </section>
 </Base>
@@ -166,6 +171,19 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
   .nums__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 32px 24px; padding-block: 40px; }
   .nums__v { font-family: var(--f-display); font-size: clamp(40px, 5vw, 52px); line-height: 1; color: var(--teal-text); }
   .nums__l { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+
+  .kicker--lira { display: flex; align-items: center; gap: 10px; }
+  .kicker--lira :global(.kl) { flex: none; width: 30px; height: auto; margin-block: -6px; color: var(--teal); }
+  .on-night .kicker--lira :global(.kl) { color: var(--teal-on-night); }
+
+  .nums { position: relative; overflow: hidden; }
+  .nums__grid { position: relative; }
+  .nums :global(.nums__vol) { position: absolute; top: 50%; width: clamp(72px, 9vw, 128px); height: auto; color: var(--teal); opacity: .22; pointer-events: none; }
+  .nums :global(.nums__vol--e) { left: clamp(-28px, -1.5vw, -12px); transform: translateY(-50%); }
+  .nums :global(.nums__vol--d) { right: clamp(-28px, -1.5vw, -12px); transform: translateY(-50%) scaleX(-1); }
+  @media (max-width: 720px) { .nums :global(.nums__vol) { display: none; } }
+
+  .val__lead + .grid-auto + :global(.orn) { margin-top: clamp(56px, 7vw, 88px); }
 
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
 
