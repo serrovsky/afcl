@@ -41,6 +41,7 @@ Todo o conteúdo editável vive em `conteudo/`, num ficheiro JSON por entrada. O
 | `conteudo/valencias/` | Projetos da AFCL. `publicado: false` esconde uma valência do site |
 | `conteudo/associacao.json` | Dados institucionais, órgãos sociais, números da página inicial, apoios e redes sociais |
 | `conteudo/logos/` | Logótipos das filarmónicas; `conteudo/logos/valencias/` os das valências |
+| `conteudo/cartazes/` | Cartazes dos eventos (também usados como imagem de partilha) |
 
 Os textos fixos da interface (menus, botões, etiquetas) estão em `src/i18n/ui.ts`, em PT e EN. Quando um conteúdo não tem versão inglesa, a página em inglês mostra o texto português com um aviso.
 

@@ -11,6 +11,10 @@
     "pt": "Onze filarmónicas, mais de 400 músicos e uma associação que as une. A AFCL leva a música filarmónica do concelho de Leiria mais longe — da Banda Sinfónica ao FilarFest.",
     "en": "Eleven community bands, more than 400 musicians and one association that brings them together. AFCL takes the band music of Leiria further — from the Symphonic Band to FilarFest."
   },
+  "curiosidade": {
+    "pt": "Com 11 filarmónicas, oito delas com mais de 100 anos, Leiria é apontado como o concelho com mais bandas filarmónicas do país.",
+    "en": "With 11 community bands, eight of them over a hundred years old, Leiria is said to be the municipality with the most philharmonic bands in Portugal."
+  },
   "historia": {
     "pt": [
       "A Associação das Filarmónicas do Concelho de Leiria nasceu em 1961, com a Sociedade Artística Musical 20 de Julho de Santa Margarida do Arrabal entre as suas fundadoras. Reúne hoje as 11 filarmónicas do concelho, a mais antiga das quais fundada em 1872.",
@@ -23,10 +27,10 @@
       "The association is registered in the municipal PRO Leiria programme and receives regular support from the Municipality of Leiria."
     ]
   },
-  "orgaosSociais": null,
-  "morada": "Rua de Tomar, 29\nPiso -1, Sala -1.1\n2410-184 Leiria",
+  "orgaosSociais": [],
+  "morada": "Centro Associativo Municipal de Leiria\nRua de Tomar, 29\nPiso -1, Sala -1.1\n2410-184 Leiria",
   "email": "direcao@afcleiria.pt",
-  "telefone": null,
+  "telefone": "",
   "redes": {
     "facebook": "https://www.facebook.com/afcleiria",
     "instagram": "https://www.instagram.com/afcleiria"
@@ -62,6 +66,7 @@
   ],
   "fontes": [
     "https://www.arrabal.pt/coletividade-detalhe.php?slug=sociedade-artistica-musical-20-de-julho-de-santa-margarida-do-arrabal",
-    "Atas da Câmara Municipal de Leiria (registo PRO Leiria n.º 132/2012)"
+    "Atas da Câmara Municipal de Leiria (registo PRO Leiria n.º 132/2012)",
+    "https://www.antenalivre.pt/musica/leiria-assume-1-de-esperanca-de-ser-cidade-criativa-da-unesco-da-musica"
   ]
 }

@@ -1,11 +1,13 @@
 ---
-import { dataEvento, type Evento } from '../lib/dados';
+import { Image } from 'astro:assets';
+import { cartazDe, dataEvento, type Evento } from '../lib/dados';
 import { pick, t, url, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang; e: Evento }
 const { lang, e } = Astro.props;
 const _ = t(lang);
 const d = dataEvento(e, lang);
+const cartaz = cartazDe(e);
 const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmonica'), festival: _('agenda.type.festival') }[e.tipo];
 ---
 <a class="row" href={url(lang, `/agenda/${e.slug}`)} data-tipo={e.tipo} data-filarmonica={e.filarmonica ?? 'afcl'}>
@@ -23,7 +25,7 @@ const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmon
     {(e.local || e.morada) && <span>{[e.local, e.morada].filter(Boolean).join(', ')}</span>}
     {e.preco && <strong>{e.preco}</strong>}
   </div>
-  <span class="row__arrow" aria-hidden="true">→</span>
+  {cartaz ? <Image class="row__thumb" src={cartaz} alt="" width={120} /> : <span class="row__arrow" aria-hidden="true">→</span>}
 </a>
 
 <style>
@@ -36,5 +38,6 @@ const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmon
   .row__t { font-family: var(--f-display); font-size: 24px; line-height: 1.25; }
   .row__o { font-size: 15px; color: var(--muted); }
   .row__meta { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; font-size: 15px; color: var(--ink-2); }
+  .row__thumb { width: 60px; height: 80px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); }
   .row__arrow { font-size: 20px; color: var(--teal-text); }
 </style>

@@ -47,9 +47,9 @@ const tipos = [
           <div class="sel">
             <label for="filtro-filarmonica">{_('nav.filarmonicas')}</label>
             <select id="filtro-filarmonica">
-              <option value="todas">{_('agenda.all')}</option>
+              <option value="todas">{_('agenda.allBands')}</option>
               <option value="afcl">AFCL</option>
-              {fils.map((f) => <option value={f.slug}>{f.nomeCurto}</option>)}
+              {[...fils].sort((a, b) => a.nomeCurto.localeCompare(b.nomeCurto, 'pt')).map((f) => <option value={f.slug}>{f.nomeCurto}</option>)}
             </select>
           </div>
         </div>

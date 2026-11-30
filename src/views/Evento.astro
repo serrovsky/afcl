@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { dataEvento, eventos, instante, realizado } from '../lib/dados';
+import { Image, getImage } from 'astro:assets';
+import { cartazDe, dataEvento, eventos, instante, realizado } from '../lib/dados';
 import { pick, t, url, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang; slug: string }
@@ -9,6 +10,9 @@ const _ = t(lang);
 const e = (await eventos({ incluirPassados: true })).find((x) => x.slug === slug)!;
 const d = dataEvento(e, lang);
 const passado = realizado(e);
+const cartaz = cartazDe(e);
+// Imagem de partilha (WhatsApp, Facebook): o cartaz, em JPG.
+const og = cartaz ? (await getImage({ src: cartaz, width: 1200, format: 'jpg' })).src : undefined;
 const titulo = pick(e.titulo, lang);
 const descricao = pick(e.descricao, lang);
 const soPt = lang === 'en' && !e.descricao.en;
@@ -37,20 +41,27 @@ const jsonLd = e.inicio && !passado
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: { '@type': 'Place', name: e.local ?? e.morada, address: e.morada ?? undefined },
       description: descricao,
+      image: og ? new URL(og, site).href : undefined,
       organizer: { '@type': 'Organization', name: e.organizador, url: site.href },
       offers: e.link ? { '@type': 'Offer', url: e.link } : undefined,
     }
   : undefined;
 const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmonica'), festival: _('agenda.type.festival') }[e.tipo];
 ---
-<Base lang={lang} title={titulo} description={descricao.slice(0, 160)} active="agenda" jsonLd={jsonLd}>
+<Base lang={lang} title={titulo} description={descricao.slice(0, 160)} active="agenda" jsonLd={jsonLd} image={og}>
   <div class="wrap crumb"><a href={url(lang, '/agenda')}>← {_('event.back')}</a></div>
   <section class="ev">
     <div class="wrap ev__row">
-      <div class="panel poster" aria-hidden="true">
-        <span class="kicker">{e.organizador}</span>
-        <span class="poster__t">{titulo}</span>
-      </div>
+      {cartaz ? (
+        <a class="cartaz" href={cartaz.src} target="_blank" rel="noopener">
+          <Image src={cartaz} alt={`Cartaz — ${titulo}`} width={920} loading="eager" fetchpriority="high" />
+        </a>
+      ) : (
+        <div class="panel poster" aria-hidden="true">
+          <span class="kicker">{e.organizador}</span>
+          <span class="poster__t">{titulo}</span>
+        </div>
+      )}
       <div class="ev__main">
         <div class="chips">
           <span class="chip">{tipo}</span>
@@ -116,6 +127,8 @@ const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmon
   .ev { padding-block: 24px var(--section); }
   .ev__row { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: flex-start; }
   .poster { flex: 1 1 340px; max-width: 460px; aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: space-between; padding: 32px; background-position: 0 70%; }
+  .cartaz { flex: 1 1 340px; max-width: 460px; display: block; }
+  .cartaz img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 12px 32px rgba(15,42,48,.16); }
   .poster__t { font-family: var(--f-display); font-size: clamp(32px, 4vw, 44px); line-height: 1.05; color: #fff; }
   .poster .kicker { color: var(--teal-on-night); }
   .ev__main { flex: 1 1 520px; min-width: 0; }

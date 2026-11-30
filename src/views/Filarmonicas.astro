@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import LogoTile from '../components/LogoTile.astro';
 import MapaConcelho from '../components/MapaConcelho.astro';
 import Typewriter from '../components/Typewriter.astro';
+import Curiosidade from '../components/Curiosidade.astro';
 import { anoDe, filarmonicas, logoDe } from '../lib/dados';
 import { t, url, type Lang } from '../i18n/ui';
 
@@ -23,6 +24,7 @@ const frases = lang === 'en'
         <p class="kicker">{_('nav.filarmonicas')}</p>
         <h1 class="h1">{_('home.fil.title')}</h1>
         <p class="lead">{_('fil.index.lead.pre')}<Typewriter frases={frases} />{_('fil.index.lead.post')}</p>
+        <div class="fact-wrap"><Curiosidade lang={lang} /></div>
       </div>
       <div class="intro__map"><MapaConcelho lang={lang} pontos={fils} hrefDe={hrefFil} /></div>
     </div>
@@ -48,6 +50,8 @@ const frases = lang === 'en'
 <style>
   .intro { align-items: center; }
   .intro .lead { margin-top: 24px; }
+  .fact-wrap { margin-top: 28px; }
+  .fact-wrap :global(.fact) { margin-bottom: 0; }
   .intro__map { display: flex; justify-content: center; }
   .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 24px; }
   .card { position: relative; display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); }

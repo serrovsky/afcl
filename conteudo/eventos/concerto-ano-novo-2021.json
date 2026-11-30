@@ -9,17 +9,18 @@
   "valencia": "banda-sinfonica",
   "filarmonica": null,
   "inicio": "2021-01-03T11:00:00+00:00",
-  "fim": null,
+  "fim": "",
   "data": "2021-01-03",
   "mes": "2021-01",
   "local": "Teatro José Lúcio da Silva",
   "morada": "Leiria",
-  "preco": null,
-  "link": null,
+  "preco": "",
+  "link": "",
   "descricao": {
     "pt": "Concerto da nona temporada da Banda Sinfónica da AFCL, com cerca de 50 músicos, direção artística dos maestros Jorge Dias e Rolando Ferreira (Filarmónicas da Caranguejeira e das Chãs) e o maestro e compositor Jorge Salgueiro como convidado, com obras da sua autoria. Incluiu a estreia de uma homenagem multimédia aos filarmónicos: «A metamorfose de Orfeu», de João Gaspar, com escultura interativa de Abílio Febra e filme de Tiago Gomes. Lotação limitada a 358 lugares devido à Covid-19, esgotada.",
     "en": ""
   },
+  "cartaz": "concerto-ano-novo-2021.jpg",
   "fontes": [
     "https://web.archive.org/web/20201224165623/https://www.teatrojlsilva.pt/evento/concerto-ano-novo/"
   ]

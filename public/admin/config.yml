@@ -110,6 +110,13 @@ collections:
         fields:
           - { name: pt, label: Português, widget: text }
           - { name: en, label: Inglês, widget: text, required: false }
+      - name: cartaz
+        label: Cartaz
+        hint: 'JPG ou PNG, de preferência vertical e com pelo menos 1200 px. Dê ao ficheiro o nome do evento (ex.: concerto-ano-novo-2027.jpg). Também é a imagem que aparece quando se partilha o evento.'
+        widget: image
+        media_folder: /conteudo/cartazes
+        public_folder: ''
+        required: false
       - name: fontes
         label: Fontes (links)
         widget: list
@@ -306,6 +313,14 @@ collections:
             fields:
               - { name: pt, label: Português, widget: text }
               - { name: en, label: Inglês, widget: text }
+          - name: curiosidade
+            label: Curiosidade («Sabia que…»)
+            hint: 'Aparece em destaque na página inicial e na página Filarmónicas. Deixe vazio para esconder.'
+            widget: object
+            required: false
+            fields:
+              - { name: pt, label: Português, widget: text, required: false }
+              - { name: en, label: Inglês, widget: text, required: false }
           - name: historia
             label: História (página A Associação)
             widget: object

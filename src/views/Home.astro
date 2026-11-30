@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import EventoCartao from '../components/EventoCartao.astro';
 import MapaConcelho from '../components/MapaConcelho.astro';
 import LogoTile from '../components/LogoTile.astro';
+import Curiosidade from '../components/Curiosidade.astro';
 import assoc from '../../conteudo/associacao.json';
 import { anoDe, eventos, filarmonicas, logoDe, valencias, dataEvento, logoValencia } from '../lib/dados';
 import { pick, t, url, type Lang } from '../i18n/ui';
@@ -84,6 +85,7 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
       <p class="kicker">{_('home.fil.kicker')}</p>
       <h2 class="h2">{_('home.fil.title')}</h2>
       <p class="lead fil__lead">{_('home.fil.lead')}</p>
+      <Curiosidade lang={lang} />
       <div class="split fil__row">
         <div class="fil__map">
           <MapaConcelho lang={lang} pontos={fils} hrefDe={hrefFil} />
@@ -167,7 +169,7 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
 
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
 
-  .fil__lead { margin: 20px 0 48px; }
+  .fil__lead { margin: 20px 0 28px; }
   .fil__row { align-items: flex-start; }
   .fil__map { flex: 1 1 380px; max-width: 500px; }
   .fil__list { flex: 1 1 520px; list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(234,244,245,.16); }

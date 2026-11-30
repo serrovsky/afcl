@@ -9,17 +9,18 @@
   "valencia": "ensemble-de-sopros",
   "filarmonica": null,
   "inicio": "2024-12-22T17:00:00+00:00",
-  "fim": null,
+  "fim": "",
   "data": "2024-12-22",
   "mes": "2024-12",
   "local": "Teatro José Lúcio da Silva",
   "morada": "Leiria",
-  "preco": null,
-  "link": null,
+  "preco": "",
+  "link": "",
   "descricao": {
     "pt": "Concerto de homenagem ao maestro e compositor Jean-Sébastien Béreau no ano dos seus 90 anos, promovido pelas duas instituições a que esteve ligado, o Orfeão de Leiria e a AFCL, com música inspirada nos valores da Liberdade. Participaram alunos do Orfeão de Leiria, a Banda Sinfónica e o Ensemble de Sopros da AFCL, dirigidos por antigos alunos de Béreau. Entrada livre.",
     "en": ""
   },
+  "cartaz": "sopros-celebracao.jpeg",
   "fontes": [
     "https://web.archive.org/web/20241206045425/https://www.teatrojlsilva.pt/evento/sopros-em-celebracao/"
   ]

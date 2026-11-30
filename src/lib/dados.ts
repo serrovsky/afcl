@@ -43,6 +43,15 @@ export function logoValencia(v: Valencia): ImageMetadata | null {
   return v.logo ? logosValencias[`/conteudo/logos/valencias/${nomeFicheiro(v.logo)}`] ?? null : null;
 }
 
+const cartazes = import.meta.glob<ImageMetadata>('/conteudo/cartazes/*.{png,jpg,jpeg,webp,avif}', { eager: true, import: 'default' });
+
+export function cartazDe(e: Evento): ImageMetadata | null {
+  if (!e.cartaz) return null;
+  const img = cartazes[`/conteudo/cartazes/${nomeFicheiro(e.cartaz)}`];
+  if (!img) console.warn(`[conteúdo] Cartaz não encontrado para «${e.slug}»: conteudo/cartazes/${nomeFicheiro(e.cartaz)}.`);
+  return img ?? null;
+}
+
 export const anoDe = (f: Filarmonica) => f.fundacao.slice(0, 4);
 
 /** As filarmónicas por ordem de fundação, numeradas (o número liga a lista ao mapa). */

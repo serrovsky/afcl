@@ -84,6 +84,8 @@ const eventos = defineCollection({
       preco: opcional,
       link: opcional,
       descricao: texto,
+      /** Ficheiro em conteudo/cartazes/ (opcional). */
+      cartaz: opcional,
       fontes: lista(z.string()),
     })
     .refine((e) => e.inicio || e.data || (e.mes && /^\d{4}-\d{2}$/.test(e.mes)), {

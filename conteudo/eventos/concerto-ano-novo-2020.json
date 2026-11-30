@@ -9,17 +9,18 @@
   "valencia": "banda-sinfonica",
   "filarmonica": null,
   "inicio": "2020-01-04T21:30:00+00:00",
-  "fim": null,
+  "fim": "",
   "data": "2020-01-04",
   "mes": "2020-01",
   "local": "Teatro José Lúcio da Silva",
   "morada": "Leiria",
-  "preco": null,
-  "link": null,
+  "preco": "",
+  "link": "",
   "descricao": {
     "pt": "Concerto da oitava temporada da Banda Sinfónica da AFCL, com direção artística a cargo das Bandas Filarmónicas da Bidoeira e da Bajouca. Maestro convidado: Darío Sotelo (Brasil), com obras de referência do outro lado do Atlântico.",
     "en": ""
   },
+  "cartaz": "concerto-ano-novo-2020.jpeg",
   "fontes": [
     "https://web.archive.org/web/20191209052424/https://www.teatrojlsilva.pt/evento/concerto-de-ano-novo-3/"
   ]

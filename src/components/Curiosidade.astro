@@ -1,0 +1,24 @@
+---
+import assoc from '../../conteudo/associacao.json';
+import { pick, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const _ = t(lang);
+const c = (assoc as { curiosidade?: { pt: string; en?: string } }).curiosidade;
+---
+{c?.pt && (
+  <aside class="fact">
+    <span class="fact__icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"></path></svg>
+    </span>
+    <p><strong>{_('fact.label')}</strong> {pick(c, lang)}</p>
+  </aside>
+)}
+
+<style>
+  .fact { display: flex; align-items: flex-start; gap: 14px; max-width: 40em; margin: 0 0 48px; padding: 18px 22px; border: 1px solid rgba(92,202,216,.35); border-radius: var(--radius); background: rgba(92,202,216,.08); }
+  .fact__icon { flex: none; color: var(--teal-on-night); margin-top: 1px; }
+  .fact p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--on-night); }
+  .fact strong { color: var(--teal-on-night); font-weight: 600; margin-right: 4px; }
+</style>

@@ -8,17 +8,18 @@
   "organizador": "AFCL — as 11 filarmónicas do concelho",
   "valencia": "filarfest",
   "filarmonica": null,
-  "inicio": null,
-  "fim": null,
+  "inicio": "2027-04-25T14:00",
+  "fim": "",
+  "data": "",
   "mes": "2027-04",
-  "local": null,
+  "local": "",
   "morada": "Leiria",
-  "preco": null,
-  "link": null,
+  "preco": "",
+  "link": "",
   "descricao": {
     "pt": "O festival filarmónico do concelho de Leiria. A 1.ª edição, a 26 de abril de 2025 no Largo do Papa, integrada na Festa do Povo, juntou as 11 filarmónicas e mais de 600 músicos.",
     "en": "The philharmonic band festival of the municipality of Leiria. Its first edition, on 26 April 2025 at Largo do Papa, brought together all 11 bands and more than 600 musicians."
   },
-  "data": null,
+  "cartaz": "",
   "fontes": []
 }

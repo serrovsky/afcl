@@ -9,17 +9,18 @@
   "valencia": "banda-sinfonica",
   "filarmonica": null,
   "inicio": "2023-01-08T17:00:00+00:00",
-  "fim": null,
+  "fim": "",
   "data": "2023-01-08",
   "mes": "2023-01",
   "local": "Teatro José Lúcio da Silva",
   "morada": "Leiria",
-  "preco": null,
-  "link": null,
+  "preco": "",
+  "link": "",
   "descricao": {
     "pt": "Concerto que abriu a programação de 2023 do Teatro José Lúcio da Silva. O maestro suíço Felix Hauswirth, convidado pela AFCL para orientar o estágio da Banda Sinfónica, dirigiu várias dezenas de jovens músicos das filarmónicas de Leiria. Dirigiram também os maestros Paulo Clemente (Filarmónica dos Marrazes) e Simão Francisco (SAMP).",
     "en": ""
   },
+  "cartaz": "concerto-ano-novo-2023.jpeg",
   "fontes": [
     "https://www.regiaodeleiria.pt/2023/01/um-maestro-suico-e-muito-talento-de-leiria-no-primeiro-concerto-de-2023-no-teatro-jose-lucio-da-silva/"
   ]
