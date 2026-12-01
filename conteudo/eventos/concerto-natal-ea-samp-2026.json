@@ -1,0 +1,25 @@
+{
+  "slug": "concerto-natal-ea-samp-2026",
+  "titulo": {
+    "pt": "Concerto de Natal EA SAMP",
+    "en": "EA SAMP Christmas Concert"
+  },
+  "tipo": "filarmonica",
+  "organizador": "Sociedade Artística Musical dos Pousos (SAMP)",
+  "valencia": null,
+  "filarmonica": "pousos",
+  "inicio": "2026-12-19T11:00",
+  "fim": "",
+  "data": "",
+  "mes": "2026-12",
+  "local": "Igreja Paroquial dos Pousos",
+  "morada": "Pousos, Leiria",
+  "preco": "",
+  "link": "",
+  "descricao": {
+    "pt": "Concerto de Natal da SAMP, a encerrar o programa das comemorações dos 153 anos.",
+    "en": "SAMP's Christmas concert, closing the 153rd anniversary programme."
+  },
+  "cartaz": "aniversario-samp-153-2026.jpg",
+  "fontes": []
+}

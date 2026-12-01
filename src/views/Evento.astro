@@ -102,8 +102,8 @@ const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmon
         <div class="prose" lang={soPt ? 'pt-PT' : undefined}><p>{descricao}</p></div>
         {mapa && <p><a class="link-arrow" href={mapa} rel="noopener">{_('event.map')} ↗</a></p>}
         <p class="org"><strong>{_('event.organizer')}</strong> · {e.organizador}</p>
-        {e.fontes.length > 0 && (
-          <p class="src">{_('event.sources')}: {e.fontes.map((f, k) => <>{k > 0 && ' · '}<a href={f} rel="noopener">{new URL(f).hostname.replace('www.', '')}</a></>)}</p>
+        {e.fontes.some((f) => /^https?:\/\//.test(f)) && (
+          <p class="src">{_('event.sources')}: {e.fontes.filter((f) => /^https?:\/\//.test(f)).map((f, k) => <>{k > 0 && ' · '}<a href={f} rel="noopener">{new URL(f).hostname.replace('www.', '')}</a></>)}</p>
         )}
       </div>
     </div>
