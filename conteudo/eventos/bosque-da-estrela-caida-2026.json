@@ -1,0 +1,27 @@
+{
+  "slug": "bosque-da-estrela-caida-2026",
+  "titulo": {
+    "pt": "Bosque da Estrela Caída — Concerto de Natal",
+    "en": "Bosque da Estrela Caída — Christmas Concert"
+  },
+  "tipo": "filarmonica",
+  "organizador": "Sociedade Filarmónica Maceirense",
+  "valencia": null,
+  "filarmonica": "maceira",
+  "inicio": "2026-12-19T21:34",
+  "fim": "",
+  "data": "",
+  "mes": "2026-12",
+  "local": "Casa da Música de Maceira — Auditório da Filarmónica",
+  "morada": "Maceira, Leiria",
+  "preco": "10 €",
+  "link": "https://bilheteira.sfmaceirense.pt/event/bosque-da-estrela-caida",
+  "descricao": {
+    "pt": "Concerto de Natal da Philarmónica Maceirense: «histórias que ganham vida através da música», num espetáculo inspirado no livro «Histórias do Mocho», de Nuno Costa. Bilhetes a 10 € («10 estrelas»), com lugar marcado, à venda na bilheteira online da Sociedade Filarmónica Maceirense (pagamento por MB WAY).",
+    "en": "Christmas concert by the Philarmónica Maceirense: “stories that come to life through music”, a show inspired by the book “Histórias do Mocho” by Nuno Costa. Tickets €10, with assigned seating, on sale at the Sociedade Filarmónica Maceirense online box office (payment by MB WAY)."
+  },
+  "cartaz": "bosque-da-estrela-caida-2026.jpg",
+  "fontes": [
+    "https://bilheteira.sfmaceirense.pt/event/bosque-da-estrela-caida"
+  ]
+}
