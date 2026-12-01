@@ -51,6 +51,16 @@ const logo = logoValencia(v);
         <h2 class="h2 sec">{_('val.project')}</h2>
         {soPt && <p class="notice">{_('pt.only')}</p>}
         <div class="prose" lang={soPt ? 'pt-PT' : undefined}>{corpo.map((p) => <p>{p}</p>)}</div>
+        {v.links.length > 0 && (
+          <>
+            <h3 class="h3 vlinks-h">{_('val.links')}</h3>
+            <ul class="vlinks">
+              {v.links.map((l) => (
+                <li><a href={l.url} rel="noopener">{pick(l.titulo, lang)} <span aria-hidden="true">↗</span><span class="host">{new URL(l.url).hostname.replace(/^www\./, '')}</span></a></li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
       {v.marcos.length > 0 && (
         <div>
@@ -92,6 +102,11 @@ const logo = logoValencia(v);
 </Base>
 
 <style>
+  .vlinks-h { margin: 40px 0 16px; }
+  .vlinks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .vlinks a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 44px; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); font-weight: 600; text-decoration: none; }
+  .vlinks a:hover { border-color: currentColor; }
+  .vlinks .host { font-weight: 400; font-size: 14px; color: var(--muted); }
   .top { padding-block: 24px clamp(48px, 6vw, 80px); }
   .back { text-decoration: none; font-size: 14px; display: inline-flex; min-height: 44px; align-items: center; }
   .top__row { margin-top: clamp(24px, 4vw, 56px); align-items: flex-end; }

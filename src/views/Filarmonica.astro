@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import LogoTile from '../components/LogoTile.astro';
 import EventoLinha from '../components/EventoLinha.astro';
-import { anoDe, eventos, filarmonicas, logoDe, rotuloRede } from '../lib/dados';
+import { anoDe, eventos, filarmonicas, fotosDe, logoDe, rotuloRede } from '../lib/dados';
 import { t, url, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang; slug: string }
@@ -15,6 +16,7 @@ const prev = fils[(i - 1 + fils.length) % fils.length];
 const next = fils[(i + 1) % fils.length];
 const evs = (await eventos()).filter((e) => e.filarmonica === slug);
 const ano = anoDe(f);
+const galeria = fotosDe(f);
 const ficha = [
   { k: _('fil.foundation'), v: ano },
   { k: _('fil.place'), v: f.localidade },
@@ -23,12 +25,17 @@ const ficha = [
   { k: _('fil.musicians'), v: f.musicos },
 ].filter((r) => r.v);
 const redes = Object.entries(f.redes);
-const descricao = f.historia ? f.historia.split('. ').slice(0, 2).join('. ') + '.' : `${f.nome}, ${f.localidade} (${ano}).`;
-const paragrafos = (f.historia ?? '').split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/).reduce<string[]>((acc, frase, k) => {
-  // agrupa as frases em parágrafos de 2
-  if (k % 2 === 0) acc.push(frase); else acc[acc.length - 1] += ' ' + frase;
-  return acc;
-}, []);
+const intro = f.historia?.split(/\n\s*\n/)[0].trim();
+const descricao = !intro
+  ? `${f.nome}, ${f.localidade} (${ano}).`
+  : intro.length <= 160 ? intro : intro.slice(0, 157).replace(/[\s,;:]+\S*$/, '') + '…';
+// Linhas em branco separam parágrafos; um texto sem elas é agrupado de 2 em 2 frases.
+const paragrafos = /\n\s*\n/.test(f.historia ?? '')
+  ? f.historia!.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+  : (f.historia ?? '').split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/).reduce<string[]>((acc, frase, k) => {
+      if (k % 2 === 0) acc.push(frase); else acc[acc.length - 1] += ' ' + frase;
+      return acc;
+    }, []);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'MusicGroup',
@@ -79,6 +86,22 @@ const jsonLd = {
             <ol class="timeline" lang="pt-PT">
               {f.marcos.map((m) => <li><span class="ano">{m.ano}</span><span>{m.texto}</span></li>)}
             </ol>
+          </>
+        )}
+
+        {galeria.length > 0 && (
+          <>
+            <h3 class="h3 sec">{_('fil.photos')}</h3>
+            <div class="gallery">
+              {galeria.map((g, k) => (
+                <figure class:list={['gallery__item', { 'gallery__item--wide': k === galeria.length - 1 && galeria.length % 2 === 1 }]}>
+                  <a href={g.img.src} target="_blank" rel="noopener" aria-label={`${g.alt} (${_('fil.photos.open')})`}>
+                    <Image src={g.img} alt={g.alt} widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 720px" loading="lazy" />
+                  </a>
+                  {g.legenda && <figcaption lang="pt-PT">{g.legenda}</figcaption>}
+                </figure>
+              ))}
+            </div>
           </>
         )}
 
@@ -161,6 +184,15 @@ const jsonLd = {
   .notice { margin-bottom: 24px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
   .tags li { padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 15px; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gallery__item { margin: 0; }
+  .gallery__item--wide { grid-column: 1 / -1; }
+  .gallery a { display: block; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .3s ease; }
+  .gallery a:hover img { transform: scale(1.02); }
+  .gallery figcaption { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  @media (max-width: 520px) { .gallery { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } }
   .empty { padding: 28px 24px; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--ink-2); }
 
   .card { flex: 1 1 320px; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }

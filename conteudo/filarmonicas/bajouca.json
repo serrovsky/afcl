@@ -4,11 +4,11 @@
   "nomeCurto": "Bajouca",
   "localidade": "Bajouca",
   "fundacao": "2003-04-15",
-  "historia": "A Sociedade Artística e Musical da Bajouca nasceu da escola de música criada em 1996 na A.B.A.D. – Associação Bajouquense para o Desenvolvimento. A partir de 1999 o ensino evoluiu para uma orquestra ligeira e depois para uma orquestra filarmónica, apresentada oficialmente a 27 de outubro de 2002 como Orquestra Filarmónica de Santo Aleixo. A SAMB foi constituída a 15 de abril de 2003, com o objetivo de desenvolver a orquestra, formar músicos e promover a cultura musical na Bajouca.",
+  "historia": "A 27 de outubro de 2002 foi apresentada oficialmente a Orquestra Filarmónica de Santo Aleixo, que contava então com 18 músicos da escola de música que havia sido criada alguns anos antes. Alguns meses mais tarde, a 15 de abril de 2003, foi fundada uma associação denominada Sociedade Artística e Musical da Bajouca (SAMB), cujo objeto social é desenvolver uma Orquestra Filarmónica e a formação de músicos para a mesma, bem como a promoção de atividades artísticas e a criação de um espaço de descoberta e desenvolvimento de aptidões musicais.\n\nDesde então, a SAMB tem vindo a desenvolver a formação de músicos, e a sua escola conta atualmente com cerca de 40 alunos. As disciplinas são lecionadas por 9 professores e monitores, que têm vindo a desenvolver atividades no sentido de fomentar a cultura musical junto dos habitantes da Bajouca.\n\nAo longo dos anos, a Orquestra Filarmónica tem vindo a organizar e a participar em diversos Encontros de Bandas e Estágios, tendo já organizado cursos de direção ministrados pelo maestro e compositor Carlos Marques e pelo maestro Luís Clemente.\n\nAtualmente, a Orquestra Filarmónica de Santo Aleixo é composta por 30 elementos formados na sua escola de música e é dirigida pelo maestro César Ramos.",
   "marcos": [
     {
       "ano": "1996",
-      "texto": "Escola de música na A.B.A.D., com 3 professores."
+      "texto": "Escola de música na A.B.A.D. – Associação Bajouquense para o Desenvolvimento."
     },
     {
       "ano": "1999",
@@ -16,33 +16,35 @@
     },
     {
       "ano": "2002",
-      "texto": "Apresentação da Orquestra Filarmónica de Santo Aleixo (27 de outubro)."
+      "texto": "Apresentação da Orquestra Filarmónica de Santo Aleixo, com 18 músicos (27 de outubro)."
     },
     {
       "ano": "2003",
       "texto": "Constituição da SAMB (15 de abril)."
+    },
+    {
+      "ano": "2004",
+      "texto": "Torna-se sócia da AFCL."
     }
   ],
-  "maestro": "Nelson Arneiro Caetano (diretor artístico e fundador)",
-  "presidente": null,
-  "musicos": "30 (dados de 2006)",
-  "escola": "Escola de música com mais de 85 alunos e 6 professores (dados de 2006).",
+  "maestro": "César Ramos",
+  "presidente": "Rui Pedrosa",
+  "musicos": "30",
+  "escola": "Escola de música com cerca de 40 alunos, 9 professores e monitores.",
   "outrasFormacoes": [
     "Orquestra Filarmónica de Santo Aleixo (OFSA)"
   ],
   "sede": "Rua das Acácias, n.º 1, Marinha do Engenho, 2425-195 Bajouca",
   "email": "samb-ofsa@hotmail.com",
-  "telefone": "244 684 730",
+  "telefone": null,
   "site": "http://www.samb-ofsa.blogspot.com",
   "redes": {
     "facebook": "https://www.facebook.com/samb.ofsa/"
   },
-  "confirmar": [
-    "presidente",
-    "maestro, músicos e alunos (fonte de 2006)",
-    "telefone ainda ativo"
-  ],
+  "confirmar": [],
   "fontes": [
+    "Ficha de dados preenchida pela AFCL (1 de dezembro de 2026)",
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://www.freguesiadabajouca.pt/edificios/instituicoes-associacoes/3 (atualizado 2025-12-08)",
     "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-artistica-e-musical-de-bajouca/ (2006)"
   ],
@@ -52,5 +54,22 @@
     "lado": "direita"
   },
   "logo": "bajouca.png",
-  "logoMono": "bajouca.png"
+  "logoMono": "bajouca.png",
+  "fotos": [
+    {
+      "ficheiro": "bajouca-1.jpg",
+      "alt": "Jovens músicos em concerto ao ar livre",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "bajouca-2.jpg",
+      "alt": "A orquestra em desfile",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "bajouca-3.jpg",
+      "alt": "A orquestra num relvado",
+      "legenda": ""
+    }
+  ]
 }

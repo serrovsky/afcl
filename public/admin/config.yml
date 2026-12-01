@@ -188,6 +188,20 @@ collections:
         media_folder: /conteudo/logos
         public_folder: ''
         required: false
+      - name: fotos
+        label: Fotografias
+        hint: 'Aparecem na página da filarmónica, por esta ordem. JPG com 1600 a 2000 px no lado maior.'
+        widget: list
+        required: false
+        summary: '{{fields.alt}}'
+        fields:
+          - name: ficheiro
+            label: Fotografia
+            widget: image
+            media_folder: /conteudo/fotos
+            public_folder: ''
+          - { name: alt, label: Descrição (para quem não vê a imagem), widget: string, required: false }
+          - { name: legenda, label: Legenda visível (ex.: A banda em 1967), widget: string, required: false }
       - name: mapa
         label: Posição no mapa
         hint: 'Percentagens a partir do canto superior esquerdo do mapa.'
@@ -289,6 +303,20 @@ collections:
           - { name: ano, label: Ano, widget: string }
           - { name: pt, label: Texto (PT), widget: string }
           - { name: en, label: Texto (EN), widget: string }
+      - name: links
+        label: Ver e ouvir (links)
+        hint: 'Vídeos ou gravações. Aparecem como links (o site não incorpora vídeos, para não usar cookies).'
+        widget: list
+        required: false
+        summary: '{{fields.titulo.pt}}'
+        fields:
+          - name: titulo
+            label: Texto do link
+            widget: object
+            fields:
+              - { name: pt, label: Português, widget: string }
+              - { name: en, label: Inglês, widget: string, required: false }
+          - { name: url, label: Endereço, widget: string }
       - name: fontes
         label: Fontes (links)
         widget: list

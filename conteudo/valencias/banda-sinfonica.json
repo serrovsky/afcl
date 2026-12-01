@@ -7,28 +7,32 @@
     "en": "AFCL Symphonic Band"
   },
   "kicker": {
-    "pt": "Desde 2013",
-    "en": "Since 2013"
+    "pt": "Desde 2012",
+    "en": "Since 2012"
   },
   "resumo": {
-    "pt": "Músicos das 11 filarmónicas, selecionados por audição. Todos os anos abre a temporada com o Concerto de Ano Novo.",
-    "en": "Musicians from the 11 bands, selected by audition. Every year it opens the season with the New Year's Concert."
+    "pt": "A formação de excelência da AFCL: músicos das 11 filarmónicas, dirigidos por maestros de renome. Todos os anos abre a temporada com o Concerto de Ano Novo.",
+    "en": "AFCL's flagship ensemble: musicians from the 11 bands, led by renowned conductors. Every year it opens the season with the New Year's Concert."
   },
   "corpo": {
     "pt": [
-      "A Banda Sinfónica da AFCL estreou-se a 5 de janeiro de 2013, no Teatro José Lúcio da Silva, com cerca de 50 músicos escolhidos por audição entre as 11 filarmónicas do concelho. A primeira direção artística coube a Alberto Roque e Paulo Salgado, com Jean-Sébastien Béreau como maestro convidado.",
-      "A direção artística é rotativa entre as filarmónicas, e o Concerto de Ano Novo tornou-se a sua tradição. Em 2026, cerca de 100 músicos subiram ao palco sob a direção de Nuno Mendes e Nuno Pinheiro, com José Alberto Pina como maestro convidado."
+      "A Banda Sinfónica da AFCL é uma formação de excelência criada em 2012, que se estreou a 5 de janeiro de 2013, no Teatro José Lúcio da Silva, durante o tradicional Concerto de Ano Novo. É constituída por músicos das 11 filarmónicas do concelho — normalmente os mais experientes ou em formação avançada — e é dirigida por maestros de renome nacional e internacional.",
+      "Os seus principais objetivos são elevar o nível artístico dos músicos filarmónicos, explorar repertório sinfónico de maior exigência técnica e artística, promover a música para sopros e percussão a nível regional, nacional e internacional e servir como plataforma de intercâmbio e valorização cultural entre as bandas do concelho.",
+      "Na estreia, cerca de 50 músicos escolhidos por audição tocaram sob a direção artística de Alberto Roque e Paulo Salgado, com Jean-Sébastien Béreau como maestro convidado. A direção artística é rotativa entre as filarmónicas: em 2026, cerca de 100 músicos subiram ao palco sob a direção de Nuno Mendes e Nuno Pinheiro, com José Alberto Pina como maestro convidado.",
+      "Para além dos concertos de Ano Novo, a Banda Sinfónica participa em projetos educativos, festivais de música e colaborações com solistas e cantores."
     ],
     "en": [
-      "The AFCL Symphonic Band made its debut on 5 January 2013 at Teatro José Lúcio da Silva, with around 50 musicians chosen by audition from the 11 bands of the municipality. Its first artistic directors were Alberto Roque and Paulo Salgado, with Jean-Sébastien Béreau as guest conductor.",
-      "Artistic direction rotates between the bands, and the New Year's Concert has become its tradition. In 2026 around 100 musicians performed under Nuno Mendes and Nuno Pinheiro, with José Alberto Pina as guest conductor."
+      "The AFCL Symphonic Band is a flagship ensemble created in 2012, which made its debut on 5 January 2013 at Teatro José Lúcio da Silva, at the traditional New Year's Concert. It brings together musicians from the municipality's 11 bands — usually the most experienced or those in advanced training — and is led by renowned Portuguese and international conductors.",
+      "Its main goals are to raise the artistic level of band musicians, to explore technically and artistically demanding symphonic repertoire, to promote music for winds and percussion regionally, nationally and internationally, and to serve as a platform for exchange and cultural enrichment between the municipality's bands.",
+      "At its debut, around 50 musicians chosen by audition played under artistic directors Alberto Roque and Paulo Salgado, with Jean-Sébastien Béreau as guest conductor. Artistic direction rotates between the bands: in 2026 around 100 musicians performed under Nuno Mendes and Nuno Pinheiro, with José Alberto Pina as guest conductor.",
+      "Besides the New Year's Concerts, the Symphonic Band takes part in educational projects, music festivals and collaborations with soloists and singers."
     ]
   },
   "factos": [
     {
-      "valor": "2013",
-      "pt": "estreia, a 5 de janeiro, no Teatro José Lúcio da Silva",
-      "en": "debut, on 5 January, at Teatro José Lúcio da Silva"
+      "valor": "2012",
+      "pt": "criação; estreia a 5 de janeiro de 2013",
+      "en": "founded; debut on 5 January 2013"
     },
     {
       "valor": "11",
@@ -41,8 +45,25 @@
       "en": "musicians at the 2026 New Year's Concert"
     }
   ],
-  "marcos": [],
+  "marcos": [
+    {
+      "ano": "2012",
+      "pt": "Criação da Banda Sinfónica da AFCL.",
+      "en": "The AFCL Symphonic Band is created."
+    },
+    {
+      "ano": "2013",
+      "pt": "Estreia no Concerto de Ano Novo, no Teatro José Lúcio da Silva (5 de janeiro).",
+      "en": "Debut at the New Year's Concert, Teatro José Lúcio da Silva (5 January)."
+    },
+    {
+      "ano": "2026",
+      "pt": "Concerto de Ano Novo com cerca de 100 músicos.",
+      "en": "New Year's Concert with around 100 musicians."
+    }
+  ],
   "fontes": [
+    "Resumo «Associação das Filarmónicas do Concelho de Leiria» (PDF, dezembro de 2026)",
     "https://www.regiaodeleiria.pt/2013/01/",
     "https://www.viralagenda.com/pt/events/1726252"
   ],

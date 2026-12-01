@@ -7,35 +7,61 @@
     "en": "AFCL Wind Ensemble"
   },
   "kicker": {
-    "pt": "Música de câmara",
-    "en": "Chamber music"
+    "pt": "Desde 2020",
+    "en": "Since 2020"
   },
   "resumo": {
-    "pt": "Solistas selecionados das filarmónicas do concelho, num formato de câmara.",
-    "en": "Selected soloists from the municipality's bands, in a chamber format."
+    "pt": "Músicos profissionais das bandas do concelho, dedicados ao repertório para sopros e à coleção «Cadernos Filarmónicos».",
+    "en": "Professional musicians from the municipality's bands, devoted to wind repertoire and the «Cadernos Filarmónicos» series."
   },
   "corpo": {
     "pt": [
-      "O Ensemble de Sopros reúne músicos selecionados das filarmónicas do concelho. Atuou na Fundação Calouste Gulbenkian em outubro de 2021, sob a direção de Alberto Roque, e encerrou o II Festival Leiria Cidade Criativa da Música, a 9 de dezembro de 2023, dirigido por Tiago Alves."
+      "Criado em 2020, o Ensemble de Sopros da AFCL reúne músicos profissionais selecionados das várias bandas do concelho, com o intuito de valorizar o repertório para sopros, promover a formação contínua de músicos e divulgar o património filarmónico da região.",
+      "Entre os projetos de maior destaque está a coleção «Cadernos Filarmónicos», que homenageia e divulga o repertório de compositores relevantes para a música de sopros: Ludwig van Beethoven (2020), Alfred Reed (2021), Serge Lancen (2022), Marcos Romão dos Reis Júnior (2023) e Fernando Lopes-Graça (2024). A direção artística deste projeto esteve a cargo do maestro Alberto Roque, pedagogo respeitado no panorama nacional da música para sopros.",
+      "Além das gravações, o ensemble participa em concertos didáticos e festivais e colabora em iniciativas da Cidade Criativa da Música – Leiria, reforçando a ligação entre as bandas filarmónicas e a comunidade. Destaca-se a atuação em 2021 no Grande Auditório da Fundação Calouste Gulbenkian, integrada no Festival Jovens Músicos, e o encerramento do II Festival Leiria Cidade Criativa da Música, a 9 de dezembro de 2023, dirigido por Tiago Alves."
     ],
     "en": [
-      "The Wind Ensemble brings together selected musicians from the municipality's bands. It performed at the Calouste Gulbenkian Foundation in October 2021 under Alberto Roque, and closed the 2nd Leiria Creative City of Music Festival on 9 December 2023, conducted by Tiago Alves."
+      "Created in 2020, the AFCL Wind Ensemble brings together professional musicians selected from the municipality's bands, to champion wind repertoire, promote musicians' ongoing training and share the region's band heritage.",
+      "Its flagship project is the «Cadernos Filarmónicos» series, which honours and promotes composers who matter to wind music: Ludwig van Beethoven (2020), Alfred Reed (2021), Serge Lancen (2022), Marcos Romão dos Reis Júnior (2023) and Fernando Lopes-Graça (2024). Artistic direction was by conductor Alberto Roque, a respected teacher in Portuguese wind music.",
+      "Besides its recordings, the ensemble gives educational concerts, plays at festivals and works with Leiria Creative City of Music, strengthening the link between the bands and the community. Highlights include its 2021 performance in the Grand Auditorium of the Calouste Gulbenkian Foundation, as part of the Young Musicians Festival, and closing the 2nd Leiria Creative City of Music Festival on 9 December 2023, conducted by Tiago Alves."
     ]
   },
-  "factos": [],
+  "factos": [
+    {
+      "valor": "2020",
+      "pt": "criação do ensemble",
+      "en": "ensemble founded"
+    },
+    {
+      "valor": "5",
+      "pt": "Cadernos Filarmónicos gravados (2020–2024)",
+      "en": "Cadernos Filarmónicos recorded (2020–2024)"
+    }
+  ],
   "marcos": [
     {
+      "ano": "2020",
+      "pt": "Criação do ensemble e primeiro Caderno Filarmónico, dedicado a Beethoven.",
+      "en": "The ensemble is created; first Caderno Filarmónico, devoted to Beethoven."
+    },
+    {
       "ano": "2021",
-      "pt": "Concerto na Fundação Calouste Gulbenkian, dirigido por Alberto Roque.",
-      "en": "Concert at the Calouste Gulbenkian Foundation, conducted by Alberto Roque."
+      "pt": "Grande Auditório da Fundação Calouste Gulbenkian, no Festival Jovens Músicos, dirigido por Alberto Roque.",
+      "en": "Grand Auditorium of the Calouste Gulbenkian Foundation, at the Young Musicians Festival, conducted by Alberto Roque."
     },
     {
       "ano": "2023",
       "pt": "Encerra o II Festival Leiria Cidade Criativa da Música, dirigido por Tiago Alves.",
       "en": "Closes the 2nd Leiria Creative City of Music Festival, conducted by Tiago Alves."
+    },
+    {
+      "ano": "2024",
+      "pt": "Caderno Filarmónico dedicado a Fernando Lopes-Graça.",
+      "en": "Caderno Filarmónico devoted to Fernando Lopes-Graça."
     }
   ],
   "fontes": [
+    "Resumo «Associação das Filarmónicas do Concelho de Leiria» (PDF, dezembro de 2026)",
     "https://www.regiaodeleiria.pt/2021/10/",
     "https://leiriagenda.cm-leiria.pt"
   ],

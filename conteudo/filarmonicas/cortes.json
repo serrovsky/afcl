@@ -3,44 +3,40 @@
   "nome": "Sociedade Artística e Musical Cortesense",
   "nomeCurto": "Cortes",
   "localidade": "Cortes",
-  "fundacao": "1881-01-31",
-  "historia": "Criada por escritura a 31 de janeiro de 1881 com o nome de Phylarmonica de Nossa Senhora da Gaiola das Cortes, depois de ensaios de solfejo iniciados em outubro de 1879 com o mestre António João Quinta. Na primeira ata constam 33 executantes, e o primeiro instrumental foi comprado no Porto com dinheiro emprestado pelo Visconde de S. Sebastião. Passou a Sociedade Filarmónica Cortesense em 1940 e à designação atual em 1950. Integra elementos femininos desde 1981 e atuou na Expo 98, na Madeira e nos Açores.",
+  "fundacao": "1878",
+  "historia": "A Filarmónica das Cortes iniciou as suas atividades em 1878, tendo sido feita a escritura pública da sua constituição em 31 de janeiro de 1881 com o nome de Phylarmonica de Nossa Senhora da Gaiola, denominação que veio a ser alterada em 1958 para Sociedade Artística e Musical Cortesense, designação que ainda hoje vigora.\n\nDurante a sua existência são muitos os momentos e atuações dignos de registo, desde a receção ao rei D. Manuel II em Leiria, a inauguração da rede elétrica na freguesia, diversas reportagens radiofónicas e televisivas, como foi o caso das comemorações do centenário, a participação na Expo 98, assim como diversos intercâmbios por todo o país, inclusivamente Madeira e Açores, e também noutros países, como Espanha e Itália.\n\nA qualidade dos músicos permitiu, por diversas vezes, serem premiados nos festivais em que participaram. Ao longo da sua existência muitas foram as atividades desenvolvidas, mas aquela que maior relevância tem está relacionada com a formação humana e musical que ao longo da sua história sempre promoveu.\n\nA juventude sempre encontrou nesta instituição um espaço de convívio e formação. Ainda que apenas alguns se tenham profissionalizado na atividade musical, muitos foram aqueles que beberam dos valores da instituição, tendo tal facto tido reflexo positivo nas suas vidas.\n\nO empenho de todas as pessoas envolvidas neste projeto foi várias vezes reconhecido, nomeadamente através da Câmara Municipal de Leiria, com o Galardão Municipal e ainda com a Medalha de Arte e Cultura. A Região de Turismo de Leiria atribuiu a Medalha de Prata e, desde 1992, a Sociedade Artística e Musical Cortesense é reconhecida como Instituição Coletiva de Utilidade Pública.\n\nNeste momento, a instituição é composta pelo grupo coral com mais de 30 coralistas, a escola de música com cerca de 50 alunos e a filarmónica com aproximadamente 45 músicos. Desde 2025, a direção artística está a cargo da maestrina Joana Costa.",
   "marcos": [
     {
-      "ano": "1879",
-      "texto": "Primeiros ensaios de solfejo (outubro)."
+      "ano": "1878",
+      "texto": "Início da atividade."
     },
     {
       "ano": "1881",
-      "texto": "Escritura de constituição (31 de janeiro)."
+      "texto": "Escritura de constituição como Phylarmonica de Nossa Senhora da Gaiola (31 de janeiro)."
     },
     {
-      "ano": "1930",
-      "texto": "Vence o festival de filarmónicas dos Bombeiros Municipais de Leiria."
-    },
-    {
-      "ano": "1950",
+      "ano": "1958",
       "texto": "Adota a designação Sociedade Artística e Musical Cortesense."
     },
     {
-      "ano": "1976",
-      "texto": "Reformula-se como Orquestra Filarmónica de Cortes, com coro misto."
+      "ano": "1992",
+      "texto": "Instituição Coletiva de Utilidade Pública."
     },
     {
       "ano": "1998",
       "texto": "Atua na Expo 98."
     },
     {
-      "ano": "2002",
-      "texto": "Apresenta o primeiro CD (26 de maio)."
+      "ano": "2025",
+      "texto": "A maestrina Joana Costa assume a direção artística."
     }
   ],
-  "maestro": null,
-  "presidente": null,
-  "musicos": null,
-  "escola": null,
+  "maestro": "Joana Costa (desde 2025)",
+  "presidente": "Luis Ramos",
+  "musicos": "cerca de 45",
+  "escola": "Escola de música com cerca de 50 alunos.",
   "outrasFormacoes": [
-    "Coro misto (1976)"
+    "Grupo coral (mais de 30 coralistas)"
   ],
   "sede": "Edifício Quinta da Cerca – Cortes, 2410-847 Leiria",
   "email": "filarmonicadecortes@gmail.com",
@@ -50,12 +46,11 @@
     "facebook": "https://www.facebook.com/filarmonicadascortes"
   },
   "confirmar": [
-    "data de fundação a usar (1878 tradição / 1879 ensaios / 1881 escritura)",
-    "maestro e direção atuais",
-    "escola de música",
-    "fonte de 2006 — dados podem estar desatualizados"
+    "ano da designação atual: 1958 (resumo) vs 1950 (fonte de 2006)"
   ],
   "fontes": [
+    "Ficha de dados preenchida pela AFCL (1 de dezembro de 2026)",
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-artistica-musical-cortesense/"
   ],
   "mapa": {
@@ -64,5 +59,22 @@
     "lado": "esquerda"
   },
   "logo": "cortes.png",
-  "logoMono": "cortes.png"
+  "logoMono": "cortes.png",
+  "fotos": [
+    {
+      "ficheiro": "cortes-1.jpg",
+      "alt": "Fotografia antiga da filarmónica, a preto e branco",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "cortes-2.jpg",
+      "alt": "Os músicos com os instrumentos, a preto e branco",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "cortes-3.jpg",
+      "alt": "A filarmónica atual, ao ar livre",
+      "legenda": ""
+    }
+  ]
 }

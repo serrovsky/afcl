@@ -16,12 +16,12 @@
   },
   "corpo": {
     "pt": [
-      "Os Cadernos Filarmónicos são uma coleção editada pela AFCL que reúne partituras e gravações de repertório para sopros, interpretadas por músicos profissionais das 11 filarmónicas do concelho.",
-      "O primeiro número, lançado a 2 de outubro de 2020 no Teatro José Lúcio da Silva, foi dedicado aos 250 anos do nascimento de Beethoven, com obras selecionadas pela musicóloga Ana Lúcia Carvalho e um CD gravado por 30 músicos sob a direção de Alberto Roque. Seguiram-se volumes dedicados a Alfred Reed, Serge Lancen, Marcos Romão Júnior e Fernando Lopes-Graça."
+      "Os Cadernos Filarmónicos são a coleção do Ensemble de Sopros da AFCL que homenageia e divulga o repertório de compositores relevantes para a música de sopros, com partituras e gravações interpretadas por músicos profissionais das filarmónicas do concelho. A direção artística esteve a cargo do maestro Alberto Roque.",
+      "O primeiro número, lançado a 2 de outubro de 2020 no Teatro José Lúcio da Silva, foi dedicado aos 250 anos do nascimento de Beethoven, com obras selecionadas pela musicóloga Ana Lúcia Carvalho e um CD gravado por 30 músicos sob a direção de Alberto Roque. Seguiram-se volumes dedicados a Alfred Reed, Serge Lancen, Marcos Romão dos Reis Júnior e Fernando Lopes-Graça."
     ],
     "en": [
-      "Cadernos Filarmónicos is a series published by AFCL that brings together scores and recordings of wind repertoire, performed by professional musicians from the municipality's 11 bands.",
-      "The first issue, launched on 2 October 2020 at Teatro José Lúcio da Silva, marked Beethoven's 250th anniversary, with works selected by musicologist Ana Lúcia Carvalho and a CD recorded by 30 musicians conducted by Alberto Roque. Later volumes were dedicated to Alfred Reed, Serge Lancen, Marcos Romão Júnior and Fernando Lopes-Graça."
+      "Cadernos Filarmónicos is the AFCL Wind Ensemble's series honouring and promoting composers who matter to wind music, with scores and recordings performed by professional musicians from the municipality's bands. Artistic direction was by conductor Alberto Roque.",
+      "The first issue, launched on 2 October 2020 at Teatro José Lúcio da Silva, marked Beethoven's 250th anniversary, with works selected by musicologist Ana Lúcia Carvalho and a CD recorded by 30 musicians conducted by Alberto Roque. Later volumes were dedicated to Alfred Reed, Serge Lancen, Marcos Romão dos Reis Júnior and Fernando Lopes-Graça."
     ]
   },
   "factos": [],
@@ -43,8 +43,8 @@
     },
     {
       "ano": "2023",
-      "pt": "N.º 4 — Marcos Romão Júnior.",
-      "en": "No. 4 — Marcos Romão Júnior."
+      "pt": "N.º 4 — Marcos Romão dos Reis Júnior.",
+      "en": "No. 4 — Marcos Romão dos Reis Júnior."
     },
     {
       "ano": "2024",
@@ -53,8 +53,18 @@
     }
   ],
   "fontes": [
+    "Resumo «Associação das Filarmónicas do Concelho de Leiria» (PDF, dezembro de 2026)",
     "https://www.regiaodeleiria.pt/2020/10/filarmonicas-de-leiria-lancam-caderno-original-com-obras-de-beethoven-para-sopros/",
     "https://www.regiaodeleiria.pt/2022/09/ensemble-de-sopros-de-leiria-interpreta-serge-lancen-nas-chas/"
   ],
-  "logo": null
+  "logo": null,
+  "links": [
+    {
+      "titulo": {
+        "pt": "Ver no YouTube",
+        "en": "Watch on YouTube"
+      },
+      "url": "https://www.youtube.com/watch?v=Tcwi-gHvMJg&t=354s"
+    }
+  ]
 }

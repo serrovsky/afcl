@@ -1,14 +1,22 @@
 {
   "slug": "monte-redondo",
-  "nome": "Sociedade Filarmónica de Monte Redondo",
+  "nome": "Filarmónica de Monte Redondo Senhora da Piedade",
   "nomeCurto": "Monte Redondo",
   "localidade": "Monte Redondo",
   "fundacao": "1872",
-  "historia": "A mais antiga filarmónica do concelho de Leiria. Nasceu de um grupo de rapazes que tocava pelas ruas no Carnaval; num desses Carnavais, o Padre Pedrosa sugeriu a criação de uma filarmónica. A Família Costa forneceu os instrumentos e o fardamento, contratou o maestro Stophels e cedeu as instalações para os ensaios.",
+  "historia": "A Filarmónica de Monte Redondo Senhora da Piedade foi fundada em 1872 e, de acordo com os dados disponíveis, é a banda mais antiga do concelho de Leiria.\n\nNa sua génese terá estado o pároco José Pedrosa Gaspar, que apoiou um grupo de jovens que, na altura do Carnaval, se juntava para tocar de casa em casa, à população.\n\nA família Pereira da Costa, oriunda de Monte Redondo, apoiou a formação da Filarmónica Senhora da Piedade, financiando a compra de instrumentos, fardamento e outros pertences, cedendo ainda a sua casa para os ensaios, tendo contratado o maestro José Stoffel Júnior.\n\nEm 1933, esta instituição musical transformou-se numa associação formal, com uma matriz institucional interna, encimada pelos corpos sociais e pelos seus associados.\n\nDesde 1974, a Filarmónica deu azo a novas realizações e contratação de músicos, formação de executantes e aumento do número de instrumentos.\n\nNas últimas décadas, para além das celebrações religiosas, continua a ter participação em diversas sessões promovidas pela sociedade civil, localmente e a nível regional, em concertos, e na sua participação nacional e internacional.\n\nAtualmente a Banda é constituída por 35 jovens músicos executantes, muitos deles com formação musical adquirida na Escola de Música da Filarmónica.\n\nÉ uma Filarmónica dinâmica, resiliente e com projetos diferenciados, que a tornam única.",
   "marcos": [
     {
       "ano": "1872",
-      "texto": "Fundação, com o apoio da Família Costa e a regência do maestro Stophels."
+      "texto": "Fundação, com o apoio da família Pereira da Costa e a regência do maestro José Stoffel Júnior."
+    },
+    {
+      "ano": "1933",
+      "texto": "Constitui-se como associação formal."
+    },
+    {
+      "ano": "1974",
+      "texto": "Nova fase: contratação de músicos, formação de executantes e mais instrumentos."
     },
     {
       "ano": "1986",
@@ -25,7 +33,7 @@
   ],
   "maestro": "Gualdino Branco",
   "presidente": "Jorge Manuel da Silva Rodrigues",
-  "musicos": null,
+  "musicos": "35",
   "escola": "Academia de Artes (Escola de Música e Escola de Dança). Secretaria aos sábados, 9h–12h e 14h–17h.",
   "outrasFormacoes": [],
   "sede": "R. Luís Pereira da Costa 14, 2425-617 Monte Redondo",
@@ -39,11 +47,11 @@
     "tiktok": "https://www.tiktok.com/@filarmonicamr"
   },
   "confirmar": [
-    "maestro atual (a página não diz 'atual')",
-    "número de músicos",
     "ano exato da escola"
   ],
   "fontes": [
+    "Ficha de dados preenchida pela AFCL (1 de dezembro de 2026)",
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://filarmonicamr.pt/historia",
     "https://filarmonicamr.pt/maestros",
     "https://filarmonicamr.pt/direcao",
@@ -56,5 +64,22 @@
     "lado": "esquerda"
   },
   "logo": "monteredondo-cor.png",
-  "logoMono": "monteredondo.png"
+  "logoMono": "monteredondo.png",
+  "fotos": [
+    {
+      "ficheiro": "monte-redondo-1.jpg",
+      "alt": "A banda em desfile, a preto e branco",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "monte-redondo-2.jpg",
+      "alt": "A banda atual, com os instrumentos",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "monte-redondo-3.jpg",
+      "alt": "A banda numa atuação ao ar livre",
+      "legenda": ""
+    }
+  ]
 }

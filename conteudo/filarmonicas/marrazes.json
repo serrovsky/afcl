@@ -4,11 +4,23 @@
   "nomeCurto": "Marrazes",
   "localidade": "Marrazes",
   "fundacao": "1880-09-28",
-  "historia": "Constituída por escritura pública a 28 de setembro de 1880, em Leiria, por um grupo de homens com posses e influência local. O primeiro presidente foi o pároco, Rev. Pe. Manuel da Silva, e o primeiro diretor e gerente Joaquim Soares de Cêa Simões. Nos primeiros anos coexistiu com a Filarmónica União Gandarense, acabando por prevalecer. Um dos primeiros maestros, José Stoffel Júnior, será provavelmente o autor do hino.",
+  "historia": "A Filarmónica de S. Tiago de Marrazes foi fundada a 28 de setembro de 1880, pelas mãos de um grupo de homens ilustres e de haveres, bairristas, de peso e influência local, nomeadamente o Rev. Padre Manuel da Silva, seu primeiro presidente e pároco da freguesia na altura, e um rico proprietário, empreendedor e amante de música, o Senhor Joaquim Soares de Cêa Simões, seu primeiro diretor.\n\nSediada na localidade de Marrazes, concelho de Leiria, esta Instituição conta já com mais de 140 anos ao serviço da população e da cultura em geral, contribuindo de forma relevante para a divulgação e identidade cultural e formação pela arte musical, em particular. Aposta na formação musical de jovens (e menos jovens), com uma Escola de Música com cerca de 60 alunos e 15 professores, e também a levar a música a quem a solicite através da sua Banda, composta por cerca de 40 executantes, com idades compreendidas entre os 10 e os 80 anos. Presentemente tem cerca de 260 sócios.\n\nSendo uma instituição de cultura, a sua atividade desenvolve-se maioritariamente nessa área, de onde se destaca a participação em diversas festividades religiosas locais (e algumas a nível nacional), bem como em intercâmbios com outras instituições congéneres.\n\nDo já vasto historial desta Instituição destaca-se: a presença há mais de cem anos na Romaria do Senhor dos Milagres, Leiria; a presença assídua nas Festas de Nossa Senhora da Missão, em Marrazes, bem como o retomar das Festas em honra de S. Tiago, também em Marrazes; a celebração anual do aniversário da Instituição, que contou em 2021 com a presença do músico David Fonseca; o intercâmbio cultural nos Açores e Madeira; em julho de 2018, a convite de um maestro argentino (que tinha sido recebido pela Filarmónica de S. Tiago de Marrazes em 2016), a participação no 25.º Aniversário da Banda Filarmónica da cidade de Pozo del Molle, em Córdoba, Argentina; e a presença em variados concertos e eventos promovidos pela autarquia local e pela Associação de Filarmónicas do Concelho de Leiria (desfile de bandas filarmónicas, abertura da Feira de Leiria, hastear da bandeira em cerimónias protocolares, concertos de verão, entre muitos outros).\n\nMas nem só de música vive esta Instituição. Tem marcado presença assídua em vários eventos locais, de onde se destaca a participação na Praça da Gastronomia, da Feira de Leiria, e na Feira Medieval, com tasquinhas a promover a gastronomia local, e a participação na Feira Social, a convite da União das Freguesias de Marrazes e Barosa. Promove frequentemente alguns eventos para angariação de fundos, como o Festival da Sopa, Pernil no espeto, entre outros.",
   "marcos": [
     {
       "ano": "1880",
-      "texto": "Fundação por escritura pública (28 de setembro)."
+      "texto": "Fundação (28 de setembro), com o Pe. Manuel da Silva como primeiro presidente."
+    },
+    {
+      "ano": "2016",
+      "texto": "Recebe em Marrazes um maestro argentino."
+    },
+    {
+      "ano": "2018",
+      "texto": "25.º aniversário da Banda Filarmónica de Pozo del Molle, Córdoba, Argentina (julho)."
+    },
+    {
+      "ano": "2021",
+      "texto": "Aniversário com a presença do músico David Fonseca."
     },
     {
       "ano": "2026",
@@ -18,8 +30,8 @@
   "maestro": "Luís Casalinho",
   "contramestre": "Rui Miguel Aldeia Silva",
   "presidente": "António Luís Ferreira Ferrinho",
-  "musicos": "36 (dos 15 aos 72 anos)",
-  "escola": "Escola de música com inscrições abertas para crianças a partir dos 6 anos; 37 alunos e 15 professores.",
+  "musicos": "cerca de 40 (dos 10 aos 80 anos)",
+  "escola": "Escola de música com cerca de 60 alunos e 15 professores; inscrições abertas a partir dos 6 anos.",
   "outrasFormacoes": [],
   "sede": "R. Joaquim Soares Cêa Simões, 13, 2415-690 Leiria",
   "email": "fstmarrazes@gmail.com",
@@ -31,10 +43,11 @@
     "facebook": "https://www.facebook.com/Banda-Filarm%C3%B3nica-de-S%C3%A3o-Tiago-de-Marrazes-225647127481344/"
   },
   "confirmar": [
-    "número de músicos (36 vs. 'cerca de quarenta')",
+    "número de músicos e alunos: resumo de 2024 (cerca de 40 / 60) vs site (36 / 37)",
     "mandato da direção"
   ],
   "fontes": [
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://fstmarrazes.wordpress.com/a-historia/",
     "https://fstmarrazes.wordpress.com/os-musicos-e-o-maestro/",
     "https://fstmarrazes.wordpress.com/orgaos-sociais/",
@@ -47,5 +60,22 @@
     "lado": "esquerda"
   },
   "logo": "marrazes.png",
-  "logoMono": "marrazes.png"
+  "logoMono": "marrazes.png",
+  "fotos": [
+    {
+      "ficheiro": "marrazes-1.jpg",
+      "alt": "A banda em frente a uma capela",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "marrazes-2.jpg",
+      "alt": "A banda em concerto, em palco",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "marrazes-3.jpg",
+      "alt": "Fotografia antiga da banda, emoldurada",
+      "legenda": ""
+    }
+  ]
 }

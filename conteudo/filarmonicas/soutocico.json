@@ -3,28 +3,37 @@
   "nome": "Sociedade Filarmónica Senhor dos Aflitos do Soutocico",
   "nomeCurto": "Soutocico",
   "localidade": "Soutocico, Arrabal",
-  "fundacao": "1946",
-  "historia": "Fundada em 1946 por iniciativa de 14 soutocicenses, com o apoio da população, estreou-se em agosto desse ano na Festa do Senhor dos Aflitos, sob a regência do maestro fundador Afonso Dinis Vieira. Nas primeiras décadas atuou em festas e romarias por todo o país e, nos anos 60, atravessou uma crise que levou a uma paragem entre 1966 e 1967. Em 1984 criou a escola de música, de onde nasceu uma Orquestra Juvenil com êxitos nacionais e internacionais, mais tarde integrada na banda.",
+  "fundacao": "1946-06-20",
+  "historia": "A Sociedade Filarmónica Senhor dos Aflitos do Soutocico foi fundada em 20 de junho de 1946, tendo atuado pela primeira vez no dia 5 de agosto do mesmo ano na festa em honra do Senhor dos Aflitos no Soutocico, sob a regência do maestro fundador Afonso Dinis Vieira. Durante as duas primeiras décadas desenvolveu a sua atividade nos moldes normais para uma coletividade como esta, ou seja, atuando um pouco por todo o país em festas e romarias.\n\nEntretanto, nos anos 60, passou por uma grave crise de funcionamento devido à guerra colonial e à emigração.\n\nEm 1984, iniciou-se um novo ciclo com a criação da escola de música, que foi e continua a ser fundamental para o regular funcionamento da filarmónica. Iniciando-se com 24 jovens, entre os 8 e 14 anos, rapidamente gerou uma onda de entusiasmo que levou a que o número aumentasse para 37 logo no 2.º ano, o que motivou o aparecimento de uma Orquestra Juvenil. Por iniciativa do então maestro José António Faustino Matias, nasceu essa orquestra, que não só pela sua originalidade como também pelo nível artístico atingiu assinaláveis êxitos a nível nacional e internacional.\n\nAtualmente a filarmónica integra 51 executantes de ambos os sexos, na sua maioria jovens, mantendo-se a funcionar em pleno a escola de música com cerca de 25 alunos, nos diversos graus de ensino, incluindo 9 bebés no projeto “A Magia dos Sons”. O ensino é prestado por professores com habilitação suficiente, sendo que alguns são também executantes da banda.\n\nO atual maestro, Luís Paulo Salgado, é natural de Taveiro – Coimbra. Iniciou a sua carreira musical aos 7 anos de idade na filarmónica de Taveiro e concluiu o curso de Saxofone do Conservatório Nacional de Música de Coimbra em julho de 1997. Licenciado em música pela Escola Superior de Educação de Coimbra, frequenta o mestrado em Direção de Orquestra de Sopros na Universidade de Aveiro e é maestro da Sociedade Filarmónica Senhor dos Aflitos desde 2000.",
   "marcos": [
     {
       "ano": "1946",
-      "texto": "Fundação e estreia na Festa do Senhor dos Aflitos (agosto)."
+      "texto": "Fundação (20 de junho) e estreia na festa do Senhor dos Aflitos (5 de agosto)."
     },
     {
       "ano": "1966",
-      "texto": "Paragem de atividade (até 1967)."
+      "texto": "Paragem de atividade (até 1967), após a crise causada pela guerra colonial e pela emigração."
     },
     {
       "ano": "1984",
-      "texto": "Criação da escola de música, com 24 alunos."
+      "texto": "Criação da escola de música, com 24 jovens."
+    },
+    {
+      "ano": "1985",
+      "texto": "Nasce a Orquestra Juvenil, por iniciativa do maestro José António Faustino Matias."
+    },
+    {
+      "ano": "2000",
+      "texto": "Luís Paulo Salgado assume a direção da banda."
     }
   ],
   "maestro": "Luís Paulo Salgado",
   "presidente": "Sérgio Ferreira",
-  "musicos": "64",
-  "escola": "Escola de música com cerca de 40 alunos.",
+  "musicos": "51",
+  "escola": "Escola de música com cerca de 25 alunos em vários graus, incluindo 9 bebés no projeto «A Magia dos Sons».",
   "outrasFormacoes": [
-    "Orquestra (30 elementos), dirigida por Filipe Faustino"
+    "Orquestra (30 elementos), dirigida por Filipe Faustino",
+    "«A Magia dos Sons» (bebés)"
   ],
   "sede": "Soutocico, 2420-422 Arrabal",
   "email": "filarmonica.soutocico@gmail.com",
@@ -38,6 +47,7 @@
     "morada completa"
   ],
   "fontes": [
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://www.arrabal.pt/coletividade-detalhe.php?slug=sociedade-filarmonica-senhor-dos-aflitos-do-soutocico"
   ],
   "mapa": {
@@ -46,5 +56,22 @@
     "lado": "direita"
   },
   "logo": "soutocico.png",
-  "logoMono": "soutocico.png"
+  "logoMono": "soutocico.png",
+  "fotos": [
+    {
+      "ficheiro": "soutocico-1.jpg",
+      "alt": "Fotografia antiga da filarmónica, a preto e branco",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "soutocico-2.jpg",
+      "alt": "A filarmónica com fardas azuis",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "soutocico-3.jpg",
+      "alt": "A filarmónica em frente à sede",
+      "legenda": ""
+    }
+  ]
 }

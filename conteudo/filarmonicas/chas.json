@@ -1,10 +1,10 @@
 {
   "slug": "chas",
-  "nome": "Filarmónica do Sagrado Coração de Jesus e Maria",
+  "nome": "Filarmónica do Sagrado Coração de Jesus e Maria de Chãs",
   "nomeCurto": "Chãs",
   "localidade": "Chãs, Regueira de Pontes",
   "fundacao": "1896",
-  "historia": "Fundada em 1896 no lugar de Chãs, freguesia de Regueira de Pontes, por António Fonseca e o filho Joaquim Vieira, entre outros. Os primeiros estatutos datam de 23 de abril de 1931, com 39 músicos a assinar a primeira ata. Entre 1994 e 2000, com o maestro Vítor Santos, a banda e a escola foram reestruturadas, com ensino gratuito. Tem mais de 250 obras em repertório, é Instituição de Utilidade Pública desde 2004 e inaugurou em 2008 o auditório e sede.",
+  "historia": "A Filarmónica do Sagrado Coração de Jesus e Maria de Chãs foi fundada em 1896, no lugar de Chãs, freguesia de Regueira de Pontes. Os primeiros estatutos foram assinados em 23 de abril de 1931, onde constavam 39 músicos fundadores, lançando as bases de uma atividade ininterrupta que se mantém até aos nossos dias.\n\nAo longo dos anos merecem referência, entre outros, os Maestros: Vital, Joaquim Vieira, Joaquim Pedro, Manuel Martins, J. Paio, António Cordeiro, Manuel Amado, Gomes, Jorge Lobo, João Manuel Pinto, Jaime Justo, João Pleno, Vítor Santos, Carlos Medinas, Rolando Ferreira, Rubén Leiria e Pedro Henriques (atual maestro).\n\nEm 2004, recebeu o estatuto de Instituição de Utilidade Pública e, em 2017, foi agraciada com o Galardão do Município de Leiria e com a Medalha de Prata da Região de Turismo de Leiria. Está filiada no INATEL com o número 3075.\n\nA sua atividade tem sido permanentemente marcante na vida cultural local, participando anualmente em dezenas de festas, cortejos cívicos e concertos, organizando encontros de bandas e colaborando em intercâmbios com outras filarmónicas, de destacar as deslocações à Ilha da Madeira (1992), Ilha Terceira (2004), França (2006), Suíça (2010), Ilha de São Miguel (2017) e novamente à Ilha da Madeira (2023).\n\nEm 1991 realizou a primeira gravação em cassete na cidade do Porto, em 2004 lançou o seu primeiro CD oficial e, em 2024, gravou o CD Origens – Tradição Sinfónica.\n\nDispõe de auditório próprio — concluído em 2004 e inaugurado em 2008 — com capacidade para 385 lugares (285 na plateia, incluindo 6 para pessoas com mobilidade reduzida, e 100 no balcão).\n\nDesde a década de 1990 funciona ininterruptamente a sua Escola de Música. Oferece aulas de Formação Musical e de todos os instrumentos de banda (Flauta Transversal, Clarinete, Saxofone, Trompete, Trombone, Trompa, Bombardino, Tuba e Percussão), bem como Guitarra Clássica, Guitarra Elétrica, Baixo, Piano, Violino, Canto e Música de Câmara. Dispõe ainda de uma Classe Infantil para os mais novos.\n\nEm setembro de 2022, abriu portas a ND Academy, uma Academia de Artes Cénicas, dedicada ao Teatro Musical, à dança contemporânea e a outras formas de expressão performativa.\n\nHoje, a Filarmónica do Sagrado Coração de Jesus e Maria de Chãs continua o seu percurso sob a direção artística do Maestro Pedro Henriques.",
   "marcos": [
     {
       "ano": "1896",
@@ -12,39 +12,32 @@
     },
     {
       "ano": "1931",
-      "texto": "Primeiros estatutos (23 de abril)."
-    },
-    {
-      "ano": "1991",
-      "texto": "Primeira gravação, em cassete."
-    },
-    {
-      "ano": "1996",
-      "texto": "Centenário e criação da Orquestra de Sopros."
+      "texto": "Primeiros estatutos, com 39 músicos fundadores (23 de abril)."
     },
     {
       "ano": "2004",
-      "texto": "Instituição de Utilidade Pública; primeiro CD."
+      "texto": "Instituição de Utilidade Pública e primeiro CD."
     },
     {
       "ano": "2008",
-      "texto": "Novo edifício-sede e auditório."
-    },
-    {
-      "ano": "2010",
-      "texto": "Concertos em Nyon e Gland, na Suíça."
+      "texto": "Inauguração do auditório, com 385 lugares."
     },
     {
       "ano": "2017",
       "texto": "Galardão do Município de Leiria e Medalha de Prata da Região de Turismo de Leiria."
+    },
+    {
+      "ano": "2024",
+      "texto": "CD «Origens – Tradição Sinfónica»; Pedro Henriques assume a direção artística."
     }
   ],
-  "maestro": "Pedro Henriques (desde novembro de 2024)",
+  "maestro": "Pedro Henriques",
   "presidente": "Hermínia Moteiro Dinis Gaspar",
   "musicos": null,
-  "escola": "Escola de Música de Chãs (e=mc2), direção pedagógica de Juliana Gaspar. A partir dos 3 anos (classe infantil); instrumentos, canto, guitarra elétrica, bateria e combos.",
+  "escola": "Escola de Música de Chãs (e=mc2), em funcionamento desde a década de 1990, com direção pedagógica de Juliana Gaspar: Formação Musical e todos os instrumentos de banda, Guitarra Clássica e Elétrica, Baixo, Piano, Violino, Canto e Música de Câmara; Classe Infantil a partir dos 3 anos.",
   "outrasFormacoes": [
     "Orquestra de Sopros",
+    "ND Academy – Academia de Artes Cénicas (teatro musical e dança)",
     "Classe de canto",
     "Combos"
   ],
@@ -59,11 +52,11 @@
     "youtube": "https://www.youtube.com/@filarchas"
   },
   "confirmar": [
-    "maestro (o historial ainda refere Rolando Ferreira)",
-    "número de músicos",
-    "corpos sociais são de 2023"
+    "número de músicos"
   ],
   "fontes": [
+    "Ficha de dados preenchida pela AFCL (1 de dezembro de 2026)",
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://filarchas.pt/historial/",
     "https://filarchas.pt/maestro/",
     "https://filarchas.pt/corpos-sociais/",
@@ -76,5 +69,22 @@
     "lado": "esquerda"
   },
   "logo": "chas.png",
-  "logoMono": "chas.png"
+  "logoMono": "chas.png",
+  "fotos": [
+    {
+      "ficheiro": "chas-1.jpg",
+      "alt": "Fotografia antiga da filarmónica, a preto e branco",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "chas-2.jpg",
+      "alt": "A filarmónica em frente a um edifício, a preto e branco",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "chas-3.jpg",
+      "alt": "A filarmónica em concerto, em palco",
+      "legenda": ""
+    }
+  ]
 }

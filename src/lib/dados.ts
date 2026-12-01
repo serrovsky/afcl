@@ -58,6 +58,19 @@ export function cartazDe(e: Evento): ImageMetadata | null {
   return img ?? null;
 }
 
+const fotos = import.meta.glob<ImageMetadata>('/conteudo/fotos/*.{png,jpg,jpeg,webp,avif}', { eager: true, import: 'default' });
+
+export function fotosDe(f: Filarmonica) {
+  return f.fotos.flatMap((foto) => {
+    const img = fotos[`/conteudo/fotos/${nomeFicheiro(foto.ficheiro)}`];
+    if (!img) {
+      console.warn(`[conteúdo] Fotografia não encontrada para «${f.nomeCurto}»: conteudo/fotos/${nomeFicheiro(foto.ficheiro)}.`);
+      return [];
+    }
+    return [{ img, alt: foto.alt ?? `${f.nomeCurto} — fotografia`, legenda: foto.legenda }];
+  });
+}
+
 export const anoDe = (f: Filarmonica) => f.fundacao.slice(0, 4);
 
 /** As filarmónicas por ordem de fundação, numeradas (o número liga a lista ao mapa). */

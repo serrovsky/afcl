@@ -44,6 +44,8 @@ const filarmonicas = defineCollection({
     logo: z.string(),
     /** Versão a preto e branco, usada na página inicial (opcional). */
     logoMono: opcional,
+    /** Fotografias em conteudo/fotos/, por ordem de apresentação. */
+    fotos: lista(z.object({ ficheiro: z.string(), alt: opcional, legenda: opcional })),
   }),
 });
 
@@ -60,6 +62,8 @@ const valencias = defineCollection({
     corpo: z.object({ pt: lista(z.string()), en: lista(z.string()) }),
     factos: lista(z.object({ valor: z.string(), pt: z.string(), en: z.string() })),
     marcos: lista(z.object({ ano: z.string(), pt: z.string(), en: z.string() })),
+    /** Links para ver ou ouvir (vídeos, gravações), mostrados na página da valência. */
+    links: lista(z.object({ titulo: texto, url: z.string().url() })),
     fontes: lista(z.string()),
   }),
 });

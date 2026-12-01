@@ -1,0 +1,45 @@
+{
+  "slug": "banda-veterana",
+  "ordem": 4,
+  "publicado": true,
+  "logo": "banda-veterana.png",
+  "nome": {
+    "pt": "Banda Veterana da AFCL",
+    "en": "AFCL Veterans Band"
+  },
+  "kicker": {
+    "pt": "Desde 2019",
+    "en": "Since 2019"
+  },
+  "resumo": {
+    "pt": "Músicos com longa trajetória nas filarmónicas do concelho, a preservar a identidade e o património das bandas.",
+    "en": "Musicians with long careers in the municipality's bands, preserving their identity and heritage."
+  },
+  "corpo": {
+    "pt": [
+      "A Banda Veterana da AFCL, criada em 2019, é composta por músicos com longa trajetória nas bandas filarmónicas do concelho de Leiria. Muitos destes músicos acompanharam várias gerações e continuam a dar o seu contributo à tradição musical, preservando a identidade e o património das bandas.",
+      "A apresentação inaugural da Banda Veterana teve lugar num grande desfile realizado no coração da cidade de Leiria."
+    ],
+    "en": [
+      "The AFCL Veterans Band, created in 2019, brings together musicians with long careers in the bands of the municipality of Leiria. Many of them have played alongside several generations and keep contributing to the musical tradition, preserving the bands' identity and heritage.",
+      "The Veterans Band made its first appearance in a large parade in the heart of Leiria."
+    ]
+  },
+  "factos": [
+    {
+      "valor": "2019",
+      "pt": "criação da banda",
+      "en": "band founded"
+    }
+  ],
+  "marcos": [
+    {
+      "ano": "2019",
+      "pt": "Criação e apresentação num grande desfile no centro de Leiria.",
+      "en": "Founded and presented in a large parade in central Leiria."
+    }
+  ],
+  "fontes": [
+    "Resumo «Associação das Filarmónicas do Concelho de Leiria» (PDF, dezembro de 2026)"
+  ]
+}

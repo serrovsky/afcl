@@ -4,31 +4,19 @@
   "nomeCurto": "Maceira",
   "localidade": "Maceira",
   "fundacao": "1875-03-25",
-  "historia": "Fundada a 25 de março de 1875 pelo Cónego Pereira da Costa, a Sociedade Filarmónica Maceirense mantém atividade ininterrupta até hoje e é a instituição cultural mais antiga da freguesia de Maceira. Ao longo de mais de 150 anos atuou em festas religiosas, desfiles cívicos, concertos e concursos por todo o país, e organiza Cursos de Direção de Banda e, anualmente, o Encontro de Orquestras Juvenis e o Festival de Bandas de Maceira. É Instituição de Utilidade Pública desde 1999, tem vários trabalhos discográficos e atuou nos Açores, em Itália e em França. Em 2025, ano do 150.º aniversário, inaugurou a nova sede, com um auditório para 300 pessoas.",
+  "historia": "A Sociedade Filarmónica Maceirense foi fundada no dia 25 de março de 1875. Mantém a sua atividade ininterrupta até à atualidade, sendo a Instituição Cultural mais antiga da Freguesia de Maceira-Leiria.\n\nFoi-lhe atribuída, pela Câmara Municipal de Leiria, a Medalha de Cobre em Arte & Cultura e é detentora do Galardão do Município pela Ação Cultural e Divulgação da Música. Tem ainda a Medalha de Prata da Região de Turismo de Leiria.\n\nEm 1999 gravou o seu primeiro CD e nesse mesmo ano foi-lhe atribuído o estatuto de Instituição de Utilidade Pública. No ano de 2003 a Banda participou na gravação do CD “As melhores Bandas Filarmónicas da Região de Leiria”.\n\nEm 2006 obteve o 3.º lugar da 2.ª categoria no “1.º Concurso Internacional de Bandas do Ateneu Artístico Vilafranquense”.\n\nEm 2010 realizou um intercâmbio com a Filarmónica do Espírito Santo da Casa do Povo de São Bartolomeu de Regatos – Terceira – Açores, tendo atuado pela primeira vez fora de Portugal Continental.\n\nEm 2011 realizou um novo trabalho discográfico e em 2012 recebeu em Maceira a banda italiana “Banda Giovanile Città di Budrio – The B-Band” e em 2013 atuou pela primeira vez fora de Portugal, tendo efetuado concertos em Budrio, Bagnarola e Bolonha – Itália.\n\nEm 2015 deslocou-se a França (Saint-Lys), onde participou na celebração da geminação entre a Vila de Maceira – Leiria e Saint-Lys – Toulouse.\n\nAtualmente a Sociedade Filarmónica Maceirense, além da “Banda Filarmónica”, constituída por 58 elementos, tem uma “Escola de Música” composta pelos “Pequeninotas” – para bebés/crianças dos 4 meses aos 48 meses – e os “Saltinotas” – para crianças dos 4 aos 9 anos. A partir dos 8 anos os alunos têm acesso gratuito a aulas de “Formação Musical” e “Classes Instrumentais”, divididas por Percussão, Flauta Transversal, Trompete, Saxofone, Clarinete, Trompa, Bombardino, Tuba e Trombone.\n\nAntes de ingressarem na Banda Filarmónica os alunos são integrados na “Orquestra Juvenil da SFM”, de forma a adquirirem experiência em tocar em conjunto. Existe ainda a Brass band “Tocá Música”, que permite que os jovens músicos que já não fazem parte da Orquestra Juvenil e já ingressaram na Banda Filarmónica possam tocar os mais variados géneros musicais.",
   "marcos": [
     {
       "ano": "1875",
-      "texto": "Fundação pelo Cónego Pereira da Costa (25 de março)."
+      "texto": "Fundação (25 de março)."
     },
     {
       "ano": "1999",
       "texto": "Primeiro CD e estatuto de Instituição de Utilidade Pública."
     },
     {
-      "ano": "2003",
-      "texto": "Participa no CD «As melhores Bandas Filarmónicas da Região de Leiria»."
-    },
-    {
-      "ano": "2006",
-      "texto": "3.º lugar da 2.ª categoria no 1.º Concurso Internacional de Bandas do Ateneu Artístico Vilafranquense."
-    },
-    {
       "ano": "2010",
-      "texto": "Intercâmbio na ilha Terceira, Açores — primeira atuação fora do continente."
-    },
-    {
-      "ano": "2011",
-      "texto": "Novo disco, apresentado no Teatro José Lúcio da Silva."
+      "texto": "Intercâmbio na ilha Terceira — primeira atuação fora do continente."
     },
     {
       "ano": "2013",
@@ -43,10 +31,10 @@
       "texto": "150.º aniversário e inauguração da nova sede, com auditório para 300 pessoas."
     }
   ],
-  "maestro": "Élio José Fortunato Fróis",
+  "maestro": "Joel Rodrigues",
   "presidente": "Rui Sampaio",
-  "musicos": "52",
-  "escola": "Escola de Música: Pequeninotas (4 a 48 meses), Saltinotas (4 a 9 anos) e, a partir dos 9 anos, Formação Musical e classes instrumentais gratuitas (percussão, flauta, trompete, saxofone, clarinete, trompa, bombardino, tuba, trombone).",
+  "musicos": "58",
+  "escola": "Escola de Música: Pequeninotas (4 a 48 meses), Saltinotas (4 a 9 anos) e, a partir dos 8 anos, Formação Musical e classes instrumentais gratuitas (percussão, flauta transversal, trompete, saxofone, clarinete, trompa, bombardino, tuba, trombone).",
   "outrasFormacoes": [
     "Orquestra Juvenil da SFM",
     "Brass band «Tocá Música»",
@@ -57,7 +45,7 @@
     "Nova sede com auditório (300 lugares), inaugurada em 2025",
     "Casa da Música de Maceira"
   ],
-  "email": "sfmaceirense@mail.pt",
+  "email": "sfmaceirense@gmail.com",
   "telefone": null,
   "site": "https://sfmaceirense.pt",
   "redes": {
@@ -65,11 +53,12 @@
     "instagram": "https://www.instagram.com/sfmaceirense/"
   },
   "confirmar": [
-    "maestro e presidente vêm de fonte de 2012",
-    "email (fonte de 2012)",
+    "presidente vem de fonte de 2012",
     "telefone institucional"
   ],
   "fontes": [
+    "Ficha de dados preenchida pela AFCL (1 de dezembro de 2026)",
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://sfmaceirense.pt/historia (via api.sfmaceirense.pt, atualizado 2026-11-15)",
     "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-filarmonica-maceirense-4/ (2012)"
   ],
@@ -79,5 +68,22 @@
     "lado": "direita"
   },
   "logo": "maceira.png",
-  "logoMono": "maceira.png"
+  "logoMono": "maceira.png",
+  "fotos": [
+    {
+      "ficheiro": "maceira-1.jpg",
+      "alt": "Fotografia antiga da banda, a preto e branco",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "maceira-2.jpg",
+      "alt": "A Filarmónica de Maceira em 1967",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "maceira-3.jpg",
+      "alt": "A banda atual, em frente à nova sede",
+      "legenda": ""
+    }
+  ]
 }

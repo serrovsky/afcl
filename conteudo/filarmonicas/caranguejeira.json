@@ -4,15 +4,15 @@
   "nomeCurto": "Caranguejeira",
   "localidade": "Caranguejeira",
   "fundacao": "1945-12-26",
-  "historia": "Em julho de 1945, Manuel António Faria, antigo músico da Filarmónica do Arrabal, propôs formar uma filarmónica na Caranguejeira, com o apoio de Henrique Pereira Rodrigues, José Lopes da Cunha e Francisco Pereira Menezes. A sociedade foi formalmente criada a 26 de dezembro de 1945 e apresentou-se em público a 21 de abril de 1946, data em que celebra o aniversário. Construiu a primeira sede em 1949, junto à igreja paroquial. Venceu festivais regionais em 1972, 1976 e 1978, foi 2.ª no Concurso Nacional de Bandas em 1988 e atuou em França, Canadá, Itália e Alemanha.",
+  "historia": "Fundada a 26 de dezembro de 1945 por Manuel Antunes Faria e apoiada por vários conterrâneos e pelo pároco local, o Pe. Lacerda, a Sociedade Filarmónica São Cristóvão iniciou a sua atividade pública no dia 21 de abril de 1946, executando pelas ruas da vila as marchas Farçola e Mosquito.\n\nEsta instituição conta já com várias internacionalizações, onde se destacam a ida a Bad Orb, Alemanha, a fim de participar no 6.º Festival Internacional de Música Jovem, ou a ida a Toronto, Canadá, para a participação nas Comemorações do 10 de Junho nesta comunidade. Foi também vencedora, nos anos 70, sob a direção de António Cordeiro Gonçalves, de vários concursos para bandas filarmónicas.\n\nDurante os seus quase 80 anos de existência, foram formados na sua escola de música vários músicos e pedagogos do panorama nacional, como Jorge Dias, Jorge Lopes, Luís Casalinho, Marco Barbosa, Rogério Francisco, Marcelo Martins e Sara Dias.\n\nAtualmente é constituída por 57 elementos com idades compreendidas entre os 14 e os 72 anos e conta com cerca de 30 alunos na sua escola de música, que a frequentam sem qualquer custo de propina.\n\nA Sociedade Filarmónica de São Cristóvão da Caranguejeira é um membro ativo da sua comunidade, participando e dinamizando várias atividades de carácter social e lúdico, quer com a sua Banda ou com a recém-criada Orquestra Juvenil. É dirigida atualmente por Nuno Mendes.",
   "marcos": [
     {
       "ano": "1945",
-      "texto": "Constituição formal (26 de dezembro)."
+      "texto": "Fundação por Manuel Antunes Faria (26 de dezembro)."
     },
     {
       "ano": "1946",
-      "texto": "Primeira apresentação pública (21 de abril), data do aniversário."
+      "texto": "Primeira apresentação pública, com as marchas «Farçola» e «Mosquito» (21 de abril)."
     },
     {
       "ano": "1949",
@@ -20,15 +20,7 @@
     },
     {
       "ano": "1972",
-      "texto": "Vence o festival de bandas de Leiria."
-    },
-    {
-      "ano": "1976",
-      "texto": "Vence o festival «Rota do Sol»."
-    },
-    {
-      "ano": "1978",
-      "texto": "Vence o Festival de Orquestras de Sopro da Câmara Municipal de Leiria."
+      "texto": "Primeira de várias vitórias em festivais de bandas nos anos 70, com António Cordeiro Gonçalves."
     },
     {
       "ano": "1988",
@@ -36,18 +28,15 @@
     },
     {
       "ano": "1993",
-      "texto": "Digressão a Toronto, Canadá (repetida em 2001)."
-    },
-    {
-      "ano": "1996",
-      "texto": "50 anos."
+      "texto": "Digressão a Toronto, Canadá, nas comemorações do 10 de Junho."
     }
   ],
-  "maestro": "Jorge Pereira Dias",
+  "maestro": "Nuno Mendes",
   "presidente": "Lucília Pereira Lopes",
-  "musicos": "69 (dados de 2014)",
-  "escola": "Escola de música: Formação Musical, Classe de Conjunto, flauta, oboé, clarinete, saxofone, trompete, trompa, trombone, percussão e piano.",
+  "musicos": "57 (dos 14 aos 72 anos)",
+  "escola": "Escola de música gratuita (sem propinas), com cerca de 30 alunos: Formação Musical, Classe de Conjunto, flauta, oboé, clarinete, saxofone, trompete, trompa, trombone, percussão e piano.",
   "outrasFormacoes": [
+    "Orquestra Juvenil",
     "Projeto «Filar Rock» (a confirmar)"
   ],
   "sede": "R. Padre Joaquim J. Pereira, 3, 2410 Caranguejeira",
@@ -58,11 +47,11 @@
     "facebook": "https://www.facebook.com/filarmonicasaocristovao"
   },
   "confirmar": [
-    "maestro e n.º de músicos são de 2014",
-    "presidente: Lucília Pereira Lopes (site) vs Fernando de Sousa Menino (fonte de 2014)",
-    "código postal completo"
+    "nome do fundador: Manuel Antunes Faria (resumo) vs Manuel António Faria (historial do site)"
   ],
   "fontes": [
+    "Ficha de dados preenchida pela AFCL (1 de dezembro de 2026)",
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://filarmonicacaranguejeira.weebly.com/historial.html (PDF)",
     "https://filarmonicacaranguejeira.weebly.com/oacutergatildeos-sociais.html",
     "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-filarmonica-sao-cristovao-da-caranguejeira/ (c. 2014)"
@@ -73,5 +62,22 @@
     "lado": "direita"
   },
   "logo": "caranguejeira.png",
-  "logoMono": "caranguejeira.png"
+  "logoMono": "caranguejeira.png",
+  "fotos": [
+    {
+      "ficheiro": "caranguejeira-1.jpg",
+      "alt": "Fotografia antiga da banda, a preto e branco",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "caranguejeira-2.jpg",
+      "alt": "A banda em frente a um edifício",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "caranguejeira-3.jpg",
+      "alt": "A banda atual, num salão",
+      "legenda": ""
+    }
+  ]
 }

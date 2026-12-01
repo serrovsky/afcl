@@ -4,23 +4,19 @@
   "nomeCurto": "Arrabal",
   "localidade": "Arrabal",
   "fundacao": "1899-12-27",
-  "historia": "Fundada em 1899, com estatutos aprovados a 27 de dezembro pelo Governador Civil de Leiria; os fundadores foram Luís Lopes Vieira e o Padre João Maria d'Assis Gomes. Começou com 25 executantes e contou 18 maestros ao longo da história, o primeiro dos quais o Capitão António Fernandes Barbosa. Tem sede própria desde 1956 e atividade ininterrupta desde a fundação. Em 1961 esteve na origem da Associação das Filarmónicas do Concelho de Leiria.",
+  "historia": "A Sociedade Artística Musical 20 de Julho de Santa Margarida do Arrabal foi fundada em 1899. Os seus primeiros Estatutos foram aprovados em 27/12/1899 pelo Governador Civil do Distrito de Leiria José de Faria Pinho Vasconcellos Soares de Albergaria, Barão do Salgueiro. Foram seus fundadores os Senhores Luís Lopes Vieira, Presidente da Direção, Padre João Maria D’Assis Gomes, Secretário, que na época era coadjutor do Pároco José da Silva Rosário, o Tesoureiro. Eram 25 executantes e há conhecimento de terem existido 18 Maestros, alguns por diversas vezes, sendo o primeiro o Capitão António Fernandes Barbosa, que era regente da Sociedade Artística Musical de Leiria.\n\nPossui sede própria desde 1956. Em 1991, esteve na origem da criação da Associação das Filarmónicas do Concelho de Leiria. Em maio de 1987, foi-lhe atribuído o galardão do Município pela Câmara Municipal de Leiria. Em agosto de 1993, foi considerada Pessoa Coletiva de Utilidade Pública pela Presidência de Ministros. Recentemente ajudou a fundar a Federação das Bandas Filarmónicas do Distrito de Leiria, pertencendo à Comissão Instaladora.\n\nA atividade da Banda tem sido ininterrupta. Anualmente participa em dezenas de festas e outros eventos. Organiza Encontros de Bandas e participa regularmente em Intercâmbios com outras Filarmónicas. Em 2001, participou num Intercâmbio com a banda de Santa Bárbara da ilha de São Miguel dos Açores e em agosto de 2007 deslocou-se a Câmara de Lobos – Madeira. Em 2012, concluiu o intercâmbio com a filarmónica Euterpe de Castelo Branco do Faial. É de salientar, também, as digressões ao estrangeiro: França e Espanha.\n\nO ano de 1999 é o grande marco histórico da Filarmónica com a Comemoração do seu Centenário, destacando-se um Sarau Musical com o Maestro António Vitorino d’Almeida e o grupo Saxofínia, e a publicação do livro “Filarmónica do Arrabal – Cem anos de vida”, com recolhas efetuadas e que retratam a sua já longa história, bem como a emissão de uma medalha comemorativa da efeméride.\n\nDo seu espólio musical fazem parte a gravação de uma cassete em 1994, um CD em 2001, “Cem Anos de Música”, e em 2002 participou na gravação de outro CD intitulado “As Melhores Bandas da Região Centro” – quarta série.\n\nA Banda é composta por 40 elementos e a Filarmónica tem em funcionamento a sua Escola de Música, onde os alunos têm oportunidade de aprender Formação Musical, Música de Câmara, Instrumentos da banda, Guitarra, Violino e Órgão. Em 2006 foi criado o grupo coral juvenil. Em 2014 foi criado o grupo POP ROCK “Os Cecília”.\n\nO mais recente projeto foi o lançamento da formação para adultos/seniores.",
   "marcos": [
     {
       "ano": "1899",
-      "texto": "Fundação; estatutos aprovados a 27 de dezembro."
+      "texto": "Fundação; primeiros estatutos aprovados a 27 de dezembro."
     },
     {
       "ano": "1956",
       "texto": "Sede própria."
     },
     {
-      "ano": "1961",
+      "ano": "1991",
       "texto": "Está na origem da criação da AFCL."
-    },
-    {
-      "ano": "1987",
-      "texto": "Galardão do Município de Leiria."
     },
     {
       "ano": "1993",
@@ -28,31 +24,31 @@
     },
     {
       "ano": "1999",
-      "texto": "Centenário, com o livro «Filarmónica do Arrabal – Cem anos de vida»."
+      "texto": "Centenário, com sarau, o livro «Filarmónica do Arrabal – Cem anos de vida» e medalha comemorativa."
     },
     {
-      "ano": "2001",
-      "texto": "CD do centenário; intercâmbio com a banda de Santa Bárbara, Açores."
+      "ano": "2014",
+      "texto": "Criação do grupo pop rock «Os Cecília»."
     }
   ],
-  "maestro": "Ruben Carlos Antunes Leiria",
-  "presidente": "Luís Bernardino",
+  "maestro": "Ruben Leiria",
+  "presidente": "Luis Bernardino",
   "musicos": "40",
-  "escola": "Escola de música gratuita com 10 professores: Formação Musical, Música de Câmara, instrumento, Órgão e Viola.",
+  "escola": "Escola de Música com 12 alunos e 6 professores: Formação Musical, Música de Câmara, instrumentos da banda, Guitarra, Violino e Órgão.",
   "outrasFormacoes": [
-    "Formação PopRock \"Os Cecilia\"",
+    "Grupo pop rock «Os Cecília»",
     "Orquestra Juvenil"
   ],
-  "sede": "2420-006 Arrabal, Leiria",
+  "sede": "Rua da Filarmónica, 9, 2420-006 Arrabal, Leiria",
   "email": "filarmonicadoarrabal@gmail.com",
   "telefone": "919 664 684",
-  "emailEscola": "",
+  "emailEscola": "academiadoarrabal@gmail.com",
   "telefoneEscola": "",
   "site": "",
   "redes": {
     "facebook": "https://www.facebook.com/fiarmonicadearrabal",
-    "instagram": "",
-    "youtube": "",
+    "instagram": "https://www.instagram.com/filarmonicadoarrabal",
+    "youtube": "https://www.youtube.com/@filarmonicadoarrabal2749",
     "tiktok": ""
   },
   "logo": "arrabal.jpg",
@@ -62,11 +58,27 @@
     "y": 80.6,
     "lado": "direita"
   },
-  "confirmar": [
-    "página da Junta mistura dados de 2003–2006 com dados atuais: validar maestro, presidente e número de músicos",
-    "morada completa da sede"
-  ],
+  "confirmar": [],
   "fontes": [
+    "Ficha de dados preenchida pela AFCL (1 de dezembro de 2026)",
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://www.arrabal.pt/coletividade-detalhe.php?slug=sociedade-artistica-musical-20-de-julho-de-santa-margarida-do-arrabal"
+  ],
+  "fotos": [
+    {
+      "ficheiro": "arrabal-1.jpg",
+      "alt": "Fotografia antiga da banda, em sépia",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "arrabal-2.jpg",
+      "alt": "A banda em frente à igreja",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "arrabal-3.jpg",
+      "alt": "A banda atual, numa escadaria",
+      "legenda": ""
+    }
   ]
 }

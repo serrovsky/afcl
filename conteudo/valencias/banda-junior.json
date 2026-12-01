@@ -1,0 +1,33 @@
+{
+  "slug": "banda-junior",
+  "ordem": 3,
+  "publicado": true,
+  "logo": "banda-junior.png",
+  "nome": {
+    "pt": "Banda Júnior da AFCL",
+    "en": "AFCL Junior Band"
+  },
+  "kicker": {
+    "pt": "Jovens músicos",
+    "en": "Young musicians"
+  },
+  "resumo": {
+    "pt": "Projeto pedagógico para os músicos mais jovens das filarmónicas do concelho, a tocar em contexto de banda sinfónica.",
+    "en": "An educational project for the youngest musicians of the municipality's bands, playing as a symphonic band."
+  },
+  "corpo": {
+    "pt": [
+      "A Banda Júnior da AFCL é um projeto pedagógico dirigido aos músicos mais jovens das bandas filarmónicas do concelho. O seu principal objetivo é proporcionar uma plataforma de aprendizagem e prática musical, permitindo aos jovens desenvolverem competências técnicas e artísticas em contexto de banda sinfónica.",
+      "Este projeto é essencial para a formação de novos talentos e para o fortalecimento da cultura musical regional, assegurando a continuidade do movimento filarmónico no concelho de Leiria."
+    ],
+    "en": [
+      "The AFCL Junior Band is an educational project for the youngest musicians of the municipality's bands. Its main goal is to offer a platform for learning and playing together, so that young musicians can develop technical and artistic skills in a symphonic band setting.",
+      "The project is key to training new talent and strengthening the region's musical culture, ensuring the future of the band movement in the municipality of Leiria."
+    ]
+  },
+  "factos": [],
+  "marcos": [],
+  "fontes": [
+    "Resumo «Associação das Filarmónicas do Concelho de Leiria» (PDF, dezembro de 2026)"
+  ]
+}

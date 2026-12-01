@@ -2,7 +2,7 @@
   "nome": "Associação das Filarmónicas do Concelho de Leiria",
   "sigla": "AFCL",
   "nif": "502877650",
-  "fundacao": "1961",
+  "fundacao": "1991",
   "lema": {
     "pt": "Mais de mil anos de espírito filarmónico.",
     "en": "Over a thousand years of band music spirit."
@@ -17,13 +17,13 @@
   },
   "historia": {
     "pt": [
-      "A Associação das Filarmónicas do Concelho de Leiria nasceu em 1961, com cerca de 8 filarmónicas entre as suas fundadoras. Reúne hoje as 11 filarmónicas do concelho, a mais antiga das quais fundada em 1872.",
-      "Para além do apoio às filarmónicas associadas, a AFCL junta músicos de todo o concelho em projetos comuns: a Banda Sinfónica da AFCL, criada em 2013, o Ensemble de Sopros, ações de formação e, desde 2025, o FilarFest.",
+      "A Associação das Filarmónicas do Concelho de Leiria foi fundada em 1991, com estatutos de 19 de junho, pelas 10 filarmónicas então existentes: Arrabal, Bidoeira, Caranguejeira, Chãs, Cortes, Maceira, Marrazes, Monte Redondo, Pousos e Soutocico. Em 2004 entrou como sócia a filarmónica da Bajouca, fundada em 2003, e a AFCL passou a reunir as 11 filarmónicas do concelho, a mais antiga das quais fundada em 1872.",
+      "Para além do apoio às filarmónicas associadas, a AFCL junta músicos de todo o concelho em projetos comuns — a Banda Sinfónica da AFCL, criada em 2012 e estreada a 5 de janeiro de 2013, a Banda Veterana (2019), o Ensemble de Sopros (2020), a Banda Júnior e ações de formação — e organiza, desde 2025, o FilarFest, que reúne as 11 filarmónicas.",
       "A associação está registada no programa municipal PRO Leiria e conta com o apoio regular do Município de Leiria."
     ],
     "en": [
-      "The Association of Philharmonic Bands of the Municipality of Leiria was founded in 1961, with around eight bands among its founders. Today it brings together the municipality's 11 community bands, the oldest of which dates from 1872.",
-      "Besides supporting its member bands, AFCL brings musicians from across the municipality together in shared projects: the AFCL Symphonic Band, created in 2013, the Wind Ensemble, training programmes and, since 2025, FilarFest.",
+      "The Association of Philharmonic Bands of the Municipality of Leiria was founded in 1991, with statutes dated 19 June, by the 10 bands then in existence: Arrabal, Bidoeira, Caranguejeira, Chãs, Cortes, Maceira, Marrazes, Monte Redondo, Pousos and Soutocico. In 2004 the Bajouca band, founded in 2003, joined as a member, and AFCL now brings together all 11 bands of the municipality, the oldest of which dates from 1872.",
+      "Besides supporting its member bands, AFCL brings musicians from across the municipality together in shared projects — the AFCL Symphonic Band, created in 2012 and launched on 5 January 2013, the Veterans Band (2019), the Wind Ensemble (2020), the Junior Band and training programmes — and, since 2025, has organised FilarFest, which brings all 11 bands together.",
       "The association is registered in the municipal PRO Leiria programme and receives regular support from the Municipality of Leiria."
     ]
   },
@@ -65,6 +65,7 @@
     }
   ],
   "fontes": [
+    "Resumo «Associação das Filarmónicas do Concelho de Leiria» (PDF, dezembro de 2026)",
     "https://www.arrabal.pt/coletividade-detalhe.php?slug=sociedade-artistica-musical-20-de-julho-de-santa-margarida-do-arrabal",
     "Atas da Câmara Municipal de Leiria (registo PRO Leiria n.º 132/2012)",
     "https://www.antenalivre.pt/musica/leiria-assume-1-de-esperanca-de-ser-cidade-criativa-da-unesco-da-musica"

@@ -4,11 +4,11 @@
   "nomeCurto": "Pousos",
   "localidade": "Pousos",
   "fundacao": "1873",
-  "historia": "Instituição de Utilidade Pública fundada em 1873, tendo como primeiro presidente o Barão de Viamonte; Eça de Queiroz esteve entre as personalidades ligadas à sua constituição. A Banda Filarmónica é o corpo histórico da SAMP, com atividade ininterrupta desde a fundação. Os primeiros regentes vieram da Banda Militar de Leiria e entre os maestros mais marcantes contam-se António Cordeiro Gonçalves, Joaquim Lopes e Alberto Roque. Foi a filarmónica da região especializada em touradas, além das festas religiosas.",
+  "historia": "A SAMP, Sociedade Artística Musical dos Pousos, é uma Instituição de Utilidade Pública fundada em 1873. Teve como primeiro presidente o Barão de Viamonte, figura de realce na política nacional, pertencente aos partidos regenerador e progressista, e por duas vezes Governador Civil do Distrito de Leiria. Entre as várias personalidades que então participaram na sua constituição, conta-se Eça de Queiroz, um dos seus primeiros e maiores Sócios Beneméritos.\n\nCom atividade ininterrupta desde a fundação, apesar das crises provocadas pelas Grandes Guerras e pelas correntes emigrantes, a SAMP tem desempenhado um papel de relevo a nível regional, e em algumas das suas áreas a nível nacional e internacional, seja pelo significativo número de artistas profissionais que dela têm saído, seja pela inovação e qualidade de alguns dos seus programas e projetos.\n\nPara além da Filarmónica, corpo histórico da Instituição, de uma Escola de Artes com Ensino Oficial de Música e de várias Formações Corais e Instrumentais, a SAMP desenvolve, em parceria com diversas instituições e órgãos do Estado, um vasto leque de programas nos âmbitos da Formação, Musicoterapia e Terapias Expressivas.\n\nDe toda a atividade SAMP, destaca-se o seu projeto de Ensino Artístico dedicado à primeira infância, de que foi pioneira a nível nacional e se constitui como referência com alguns dos seus programas, bem como a forte intervenção social que assumem os vários programas que desenvolve no âmbito dos efeitos terapêuticos das Artes.",
   "marcos": [
     {
       "ano": "1873",
-      "texto": "Fundação."
+      "texto": "Fundação, com o Barão de Viamonte como primeiro presidente."
     },
     {
       "ano": "1877",
@@ -38,7 +38,7 @@
     "Filarmónicos Pais & Filhos"
   ],
   "sede": "Rua Coronel José Pereira Pascoal, n.º 3, Pousos, 2410-234 Leiria",
-  "email": null,
+  "email": "geral@samp.pt",
   "telefone": "244 801 685",
   "site": "https://samp.pt",
   "redes": {
@@ -51,6 +51,7 @@
     "número de músicos"
   ],
   "fontes": [
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://samp.pt/historia/",
     "https://samp.pt/premios/",
     "https://samp.pt/corpos-sociais/",
@@ -62,5 +63,22 @@
     "lado": "direita"
   },
   "logo": "pousos.png",
-  "logoMono": "pousos.png"
+  "logoMono": "pousos.png",
+  "fotos": [
+    {
+      "ficheiro": "pousos-1.jpg",
+      "alt": "Fotografia antiga da banda, em sépia",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "pousos-2.jpg",
+      "alt": "A banda em desfile",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "pousos-3.jpg",
+      "alt": "A banda em frente a um edifício",
+      "legenda": ""
+    }
+  ]
 }

@@ -3,41 +3,41 @@
   "nome": "Associação Filarmónica Bidoeirense (AFILBI)",
   "nomeCurto": "Bidoeira",
   "localidade": "Bidoeira de Cima",
-  "fundacao": "1920",
-  "historia": "Fundada em 1920, esteve ativa até 1954. Foi refundada em 1978, depois de Manuel Agostinho e Sousa ter formado jovens músicos a partir do final de 1975; o primeiro concerto da nova banda foi a 28 de maio de 1978, na Bidoeira de Cima. Criou a escola de música em 2004 e atuou em festivais em França (1995), nos Estados Unidos (2002) e na ilha do Faial (2009).",
+  "fundacao": "1920-03-13",
+  "historia": "A Associação Filarmónica Bidoeirense (AFILBI) tem a sua sede na freguesia de Bidoeira de Cima, concelho de Leiria. Foi fundada a 13 de março de 1920 com a denominação de “Sociedade Filarmónica Bidueirense”, tendo a sua banda filarmónica estado em atividade até 1954, ano em que se iniciou um interregno, motivado pelo grande êxodo migratório registado nessa época em Portugal.\n\nUm antigo músico e contramestre da primeira temporada, Manuel Agostinho e Sousa (entretanto regressado de França), tomou a iniciativa de reunir e formar jovens músicos desde os finais de 1975, tendo apresentado a nova banda à população num concerto realizado a 28 de maio de 1978 na Bidoeira de Cima, sob a sua direção. A satisfação gerada por este renascimento da filarmónica, após 24 anos de inatividade, levou a que um grupo de bidoeirenses se juntasse e a refundasse nesse mesmo dia, tendo, no entanto, sido constituída oficialmente apenas em 7 de junho de 1982.\n\nAs atividades predominantes da filarmónica são os serviços religiosos, concertos, festivais de música e outras festividades de cariz civil, sendo de destacar as presenças, em França, em abril de 1995, no Festival de Música de Villiers; nos Estados Unidos da América, nas comemorações do Dia de Portugal, em maio de 2002, na cidade de New Jersey; nos Açores, em outubro de 2009, a convite da Sociedade Filarmónica Unânime Praiense, onde participou nas comemorações do 128.º aniversário da mesma, com sede na Praia do Almoxarife, na Ilha do Faial. Gravou e editou o seu primeiro CD áudio em dezembro de 1999.\n\nEm 2006, 2008, 2010, 2012 e 2014, a Associação Filarmónica Bidoeirense participou no Concurso Internacional de Bandas Filarmónicas realizado pelo Ateneu Artístico Vilafranquense, em Vila Franca de Xira, tendo conquistado em 2014, sob a regência do maestro Sérgio Ventura, um honroso 2.º lugar na 3.ª categoria.\n\nDesde o ano de 2004 que funciona uma escola de música na associação, cujo objetivo é formar novos instrumentistas para ingressarem na banda e promover a aprendizagem da vertente teórica e prática de instrumentos de sopro, cordas e teclas. Neste momento conta com uma média anual de 45 alunos e a sua direção pedagógica é liderada por Mariana Estrada. A direção artística da associação encontra-se atualmente a cargo do maestro Nuno Pinheiro.",
   "marcos": [
     {
       "ano": "1920",
-      "texto": "Fundação."
+      "texto": "Fundação como Sociedade Filarmónica Bidueirense (13 de março)."
     },
     {
       "ano": "1954",
-      "texto": "Início de um interregno."
+      "texto": "Início de um interregno, motivado pela emigração."
     },
     {
       "ano": "1978",
-      "texto": "Concerto de refundação (28 de maio)."
+      "texto": "Concerto de apresentação da nova banda e refundação (28 de maio)."
+    },
+    {
+      "ano": "1982",
+      "texto": "Constituição oficial (7 de junho)."
     },
     {
       "ano": "2004",
       "texto": "Criação da Escola de Música."
     },
     {
-      "ano": "2008",
-      "texto": "Sérgio Ventura assume a direção artística."
-    },
-    {
-      "ano": "2010",
-      "texto": "4.º lugar no concurso internacional de Vila Franca de Xira."
+      "ano": "2014",
+      "texto": "2.º lugar na 3.ª categoria do Concurso Internacional de Bandas de Vila Franca de Xira."
     }
   ],
-  "maestro": "Sérgio de Sousa Ventura",
-  "presidente": "Adriano Sereno Dias",
+  "maestro": "Nuno Pinheiro",
+  "presidente": "Marco Dionisio",
   "musicos": "cerca de 40",
-  "escola": "Escola de Música AFILBI: sopros, cordas e percussão; cerca de 40 alunos.",
+  "escola": "Escola de Música AFILBI (desde 2004): instrumentos de sopro, cordas e teclas, teoria e prática; média anual de 45 alunos. Direção pedagógica de Mariana Estrada.",
   "outrasFormacoes": [],
   "sede": "Centro Cultural e Recreativo Bidoeirense, Bidoeira de Cima",
-  "email": "filarm.bidoeirense@gmail.com",
+  "email": "geral@afilbi.pt",
   "telefone": "",
   "emailEscola": "",
   "telefoneEscola": "",
@@ -51,14 +51,32 @@
     "lado": "direita"
   },
   "confirmar": [
-    "dados de músicos e alunos são de 2012",
-    "mandato da direção",
+    "número de músicos (dado de 2012)",
     "telefone institucional (o site só lista contactos pessoais)"
   ],
   "fontes": [
+    "Ficha de dados preenchida pela AFCL (1 de dezembro de 2026)",
+    "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://filarmonicabidoeira.wordpress.com/",
     "https://filarmonicabidoeira.wordpress.com/maestro/",
     "https://filarmonicabidoeira.wordpress.com/direccao/",
     "https://filarmonicabidoeira.wordpress.com/contactos/"
+  ],
+  "fotos": [
+    {
+      "ficheiro": "bidoeira-1.jpg",
+      "alt": "A banda em frente à igreja",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "bidoeira-2.jpg",
+      "alt": "A banda em frente à sede da associação",
+      "legenda": ""
+    },
+    {
+      "ficheiro": "bidoeira-3.jpg",
+      "alt": "A banda em frente a um edifício público",
+      "legenda": ""
+    }
   ]
 }
