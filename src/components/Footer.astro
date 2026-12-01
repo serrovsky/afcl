@@ -31,7 +31,6 @@ const ano = new Date().getFullYear();
         <ul class="ftr__list">
           {assoc.morada && <li class="morada">{assoc.morada}</li>}
           {assoc.email && <li><a href={`mailto:${assoc.email}`}>{assoc.email}</a></li>}
-          {assoc.telefone && <li>{assoc.telefone}</li>}
           <li><a href={url(lang, '/contactos')}>{_('nav.contactos')} →</a></li>
         </ul>
       </div>

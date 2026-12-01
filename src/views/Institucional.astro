@@ -97,7 +97,6 @@ const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : unde
             <ul class="plain">
               {assoc.morada && <li class="morada">{assoc.morada}</li>}
               {assoc.email && <li><a href={`mailto:${assoc.email}`}>{assoc.email}</a></li>}
-              {assoc.telefone && <li>{assoc.telefone}</li>}
               <li><a href={assoc.redes.facebook} rel="noopener">Facebook ↗</a></li>
               <li><a href={assoc.redes.instagram} rel="noopener">Instagram ↗</a></li>
             </ul>
@@ -110,8 +109,7 @@ const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : unde
                   <a class="contacts__name" href={url(lang, `/filarmonicas/${f.slug}`)}>{f.nomeCurto}</a>
                   <span class="contacts__v">
                     {f.email && <a href={`mailto:${f.email}`}>{f.email}</a>}
-                    {f.telefone && <span>{f.telefone}</span>}
-                    {!f.email && !f.telefone && Object.entries(f.redes).slice(0, 1).map(([r, u]) => <a href={u} rel="noopener">{rotuloRede[r] ?? r} ↗</a>)}
+                    {!f.email && Object.entries(f.redes).slice(0, 1).map(([r, u]) => <a href={u} rel="noopener">{rotuloRede[r] ?? r} ↗</a>)}
                   </span>
                 </li>
               ))}

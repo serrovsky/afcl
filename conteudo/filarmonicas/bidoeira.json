@@ -38,9 +38,7 @@
   "outrasFormacoes": [],
   "sede": "Centro Cultural e Recreativo Bidoeirense, Bidoeira de Cima",
   "email": "geral@afilbi.pt",
-  "telefone": "",
   "emailEscola": "",
-  "telefoneEscola": "",
   "site": "https://filarmonicabidoeira.wordpress.com",
   "redes": null,
   "logo": "logo-bidoeira.jpg",
@@ -51,8 +49,7 @@
     "lado": "direita"
   },
   "confirmar": [
-    "número de músicos (dado de 2012)",
-    "telefone institucional (o site só lista contactos pessoais)"
+    "número de músicos (dado de 2012)"
   ],
   "fontes": [
     "Ficha de dados preenchida pela AFCL (1 de dezembro de 2026)",

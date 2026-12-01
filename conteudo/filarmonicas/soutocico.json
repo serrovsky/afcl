@@ -37,13 +37,11 @@
   ],
   "sede": "Soutocico, 2420-422 Arrabal",
   "email": "filarmonica.soutocico@gmail.com",
-  "telefone": null,
   "site": null,
   "redes": {
     "facebook": "https://www.facebook.com/filarmonicadosoutocico"
   },
   "confirmar": [
-    "telefone",
     "morada completa"
   ],
   "fontes": [

@@ -62,7 +62,7 @@ const jsonLd = {
           <p class="top__place">{f.localidade} · Leiria</p>
         </div>
         <div class="btns">
-          {(f.email || f.telefone) && <a class="btn btn--light" href="#contactos-filarmonica">{_('fil.contact.cta')}</a>}
+          {f.email && <a class="btn btn--light" href="#contactos-filarmonica">{_('fil.contact.cta')}</a>}
           {evs.length > 0 && <a class="btn btn--ghost" href="#agenda-filarmonica">{_('fil.events')}</a>}
         </div>
       </div>
@@ -137,7 +137,6 @@ const jsonLd = {
           <ul class="contact">
             {f.sede && <li>{f.sede}</li>}
             {f.email && <li><a href={`mailto:${f.email}`}>{f.email}</a></li>}
-            {f.telefone && <li><a href={`tel:+351${f.telefone.replace(/\s/g, '')}`}>{f.telefone}</a></li>}
           </ul>
           <ul class="links">
             {f.site && <li><a href={f.site} rel="noopener">{new URL(f.site).hostname.replace('www.', '')} ↗</a></li>}
@@ -149,12 +148,9 @@ const jsonLd = {
           <div class="school">
             <h3 class="school__h">{_('fil.school')}</h3>
             <p lang="pt-PT">{f.escola}</p>
-            {(f.emailEscola || f.telefoneEscola) && (
+            {f.emailEscola && (
               <p class="school__c">
-                {_('fil.school.contact')}:{' '}
-                {f.emailEscola && <a href={`mailto:${f.emailEscola}`}>{f.emailEscola}</a>}
-                {f.emailEscola && f.telefoneEscola && ' · '}
-                {f.telefoneEscola}
+                {_('fil.school.contact')}: <a href={`mailto:${f.emailEscola}`}>{f.emailEscola}</a>
               </p>
             )}
           </div>

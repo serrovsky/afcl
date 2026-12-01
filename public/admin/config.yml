@@ -162,9 +162,7 @@ collections:
         required: false
       - { name: sede, label: Morada da sede, widget: string, required: false }
       - { name: email, label: Email, widget: string, required: false }
-      - { name: telefone, label: Telefone, widget: string, required: false }
       - { name: emailEscola, label: Email da escola, widget: string, required: false }
-      - { name: telefoneEscola, label: Telefone da escola, widget: string, required: false }
       - { name: site, label: Site, widget: string, required: false }
       - name: redes
         label: Redes sociais
@@ -380,7 +378,6 @@ collections:
               - { name: nome, label: Nome, widget: string }
           - { name: morada, label: Morada, hint: 'Uma linha por parte da morada.', widget: text, required: false }
           - { name: email, label: Email, widget: string, required: false }
-          - { name: telefone, label: Telefone, widget: string, required: false }
           - name: redes
             label: Redes sociais
             widget: object

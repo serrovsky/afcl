@@ -31,8 +31,6 @@ const filarmonicas = defineCollection({
     sede: opcional,
     email: opcional,
     emailEscola: opcional,
-    telefone: opcional,
-    telefoneEscola: opcional,
     site: opcional,
     redes: z
       .record(z.string(), z.string().nullish())
