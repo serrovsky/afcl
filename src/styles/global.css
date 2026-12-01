@@ -51,6 +51,8 @@ p { margin: 0 0 1em; }
 .section { padding-block: var(--section); }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 50; background: var(--ink); color: #fff; padding: 10px 16px; }
 .skip:focus { left: 8px; }
+/* O atributo hidden tem de ganhar aos display: flex/grid dos componentes (filtros da agenda). */
+[hidden] { display: none !important; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .kicker { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-text); }
