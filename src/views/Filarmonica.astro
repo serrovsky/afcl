@@ -98,7 +98,12 @@ const jsonLd = {
                   <a href={g.img.src} target="_blank" rel="noopener" aria-label={`${g.alt} (${_('fil.photos.open')})`}>
                     <Image src={g.img} alt={g.alt} widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 720px" loading="lazy" />
                   </a>
-                  {g.legenda && <figcaption lang="pt-PT">{g.legenda}</figcaption>}
+                  {(g.legenda || g.credito) && (
+                    <figcaption lang="pt-PT">
+                      {g.legenda}
+                      {g.credito && <span class="credit">{_('fil.photos.credit')}: {g.credito}</span>}
+                    </figcaption>
+                  )}
                 </figure>
               ))}
             </div>
@@ -191,6 +196,7 @@ const jsonLd = {
   .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .3s ease; }
   .gallery a:hover img { transform: scale(1.02); }
   .gallery figcaption { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .gallery .credit { display: block; font-size: 13px; color: var(--muted); }
   @media (max-width: 520px) { .gallery { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } }
   .empty { padding: 28px 24px; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--ink-2); }

@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import LogoTile from '../components/LogoTile.astro';
+import Legal from '../components/Legal.astro';
 import assoc from '../../conteudo/associacao.json';
 import { anoDe, filarmonicas, logoDe, rotuloRede } from '../lib/dados';
 import { t, url, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
-  pagina: 'associacao' | 'contactos' | 'apoios' | 'privacidade' | 'acessibilidade';
+  pagina: 'associacao' | 'contactos' | 'apoios' | 'privacidade' | 'termos' | 'acessibilidade';
 }
 const { lang, pagina } = Astro.props;
 const _ = t(lang);
@@ -18,15 +19,16 @@ const titulos = {
   associacao: _('assoc.title'),
   contactos: _('contact.title'),
   apoios: _('support.title'),
-  privacidade: _('nav.privacidade'),
+  privacidade: lang === 'en' ? 'Privacy policy' : 'Política de privacidade',
+  termos: lang === 'en' ? 'Terms of use and copyright' : 'Termos de utilização e direitos de autor',
   acessibilidade: lang === 'en' ? 'Accessibility statement' : 'Declaração de acessibilidade',
 };
-const estatisticas = Boolean(import.meta.env.PUBLIC_CF_BEACON_TOKEN);
 const descricoes = {
   associacao: historia[0],
   contactos: _('contact.lead'),
   apoios: _('support.lead'),
-  privacidade: lang === 'en' ? 'How the AFCL website handles your data.' : 'Como o site da AFCL trata os seus dados.',
+  privacidade: lang === 'en' ? 'How the AFCL website handles personal data, and your rights.' : 'Como o site da AFCL trata dados pessoais e quais são os seus direitos.',
+  termos: lang === 'en' ? 'Terms of use of the AFCL website, copyright and how to ask for corrections.' : 'Condições de utilização do site da AFCL, direitos de autor e pedidos de correção.',
   acessibilidade: lang === 'en' ? 'How the AFCL website is made accessible to everyone.' : 'Como o site da AFCL é tornado acessível a todas as pessoas.',
 };
 const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : undefined;
@@ -141,7 +143,7 @@ const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : unde
           <div class="prose gap-sm">
             <p>AFCL wants everyone to be able to use this website, including people who use screen readers, keyboard navigation, magnification or voice control.</p>
             <h2 class="h3 sub">Standard</h2>
-            <p>The website aims to meet the <a href="https://www.w3.org/TR/WCAG21/">Web Content Accessibility Guidelines (WCAG) 2.1</a>, level AA. In an automated test with Lighthouse, every page tested scored 100 out of 100 for accessibility.</p>
+            <p>The website aims to meet the <a href="https://www.w3.org/TR/WCAG21/">Web Content Accessibility Guidelines (WCAG) 2.1</a>, level AA. In the latest automated test with Lighthouse (1 December 2026), all 15 pages tested — at least one of each type, including the English version — scored 100 out of 100 for accessibility. Automated tests do not catch every barrier, so feedback from people who use the site is welcome.</p>
             <h2 class="h3 sub">What we have done</h2>
             <ul class="list">
               <li>Text and buttons with enough colour contrast; content readable at 200% zoom and on mobile phones.</li>
@@ -163,7 +165,7 @@ const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : unde
           <div class="prose gap-sm">
             <p>A AFCL quer que todas as pessoas possam usar este site, incluindo quem usa leitores de ecrã, navegação por teclado, ampliação ou controlo por voz.</p>
             <h2 class="h3 sub">Norma</h2>
-            <p>O site procura cumprir as <a href="https://www.w3.org/TR/WCAG21/">Diretrizes de Acessibilidade para o Conteúdo da Web (WCAG) 2.1</a>, nível AA. Num teste automático com o Lighthouse, todas as páginas testadas obtiveram 100 em 100 em acessibilidade.</p>
+            <p>O site procura cumprir as <a href="https://www.w3.org/TR/WCAG21/">Diretrizes de Acessibilidade para o Conteúdo da Web (WCAG) 2.1</a>, nível AA. Na última avaliação automática com o Lighthouse (1 de dezembro de 2026), as 15 páginas testadas — pelo menos uma de cada tipo, incluindo a versão inglesa — obtiveram 100 em 100 em acessibilidade. Os testes automáticos não detetam todas as barreiras, por isso a opinião de quem usa o site é bem-vinda.</p>
             <h2 class="h3 sub">O que fizemos</h2>
             <ul class="list">
               <li>Texto e botões com contraste de cor suficiente; conteúdo legível com ampliação a 200% e no telemóvel.</li>
@@ -186,31 +188,11 @@ const active = pagina === 'associacao' || pagina === 'contactos' ? pagina : unde
     </section>
   )}
 
-  {pagina === 'privacidade' && (
+  {(pagina === 'privacidade' || pagina === 'termos') && (
     <section class="section">
       <div class="wrap narrow">
-        <h1 class="h1">{titulos.privacidade}</h1>
-        {lang === 'en' ? (
-          <div class="prose gap-sm">
-            <p>This website does not use cookies and does not collect personal data through forms. That is why there is no cookie notice.</p>
-            {estatisticas
-              ? <p>Visits are counted with Cloudflare Web Analytics, which does not use cookies or identify visitors.</p>
-              : <p>No visitor statistics are collected.</p>}
-            <p>Fonts and images are served from this website, with no requests to third parties.</p>
-            <p>Links to social networks, maps and calendars take you to external services, which have their own privacy policies.</p>
-            <p>Questions about this policy or requests to correct content: contact AFCL through the details on the contact page.</p>
-          </div>
-        ) : (
-          <div class="prose gap-sm">
-            <p>Este site não usa cookies e não recolhe dados pessoais através de formulários. Por isso não apresenta aviso de cookies.</p>
-            {estatisticas
-              ? <p>As visitas são contadas com o Cloudflare Web Analytics, que não usa cookies nem identifica os visitantes.</p>
-              : <p>O site não recolhe estatísticas de visitas.</p>}
-            <p>Os tipos de letra e as imagens são servidos pelo próprio site, sem pedidos a terceiros.</p>
-            <p>As ligações para redes sociais, mapas e calendários levam a serviços externos, com as suas próprias políticas de privacidade.</p>
-            <p>Dúvidas sobre esta política ou pedidos de correção de conteúdos: contacte a AFCL através dos dados da página de contactos.</p>
-          </div>
-        )}
+        <h1 class="h1">{titulos[pagina]}</h1>
+        <div class="gap-sm"><Legal lang={lang} pagina={pagina} /></div>
       </div>
     </section>
   )}

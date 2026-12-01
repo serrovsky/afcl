@@ -202,6 +202,7 @@ collections:
             public_folder: ''
           - { name: alt, label: Descrição (para quem não vê a imagem), widget: string, required: false }
           - { name: legenda, label: Legenda visível (ex.: A banda em 1967), widget: string, required: false }
+          - { name: credito, label: Autor da fotografia (crédito), hint: 'Nome do fotógrafo, se for conhecido.', widget: string, required: false }
       - name: mapa
         label: Posição no mapa
         hint: 'Percentagens a partir do canto superior esquerdo do mapa.'

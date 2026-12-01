@@ -45,7 +45,7 @@ const filarmonicas = defineCollection({
     /** Versão a preto e branco, usada na página inicial (opcional). */
     logoMono: opcional,
     /** Fotografias em conteudo/fotos/, por ordem de apresentação. */
-    fotos: lista(z.object({ ficheiro: z.string(), alt: opcional, legenda: opcional })),
+    fotos: lista(z.object({ ficheiro: z.string(), alt: opcional, legenda: opcional, credito: opcional })),
   }),
 });
 

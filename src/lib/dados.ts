@@ -67,7 +67,7 @@ export function fotosDe(f: Filarmonica) {
       console.warn(`[conteúdo] Fotografia não encontrada para «${f.nomeCurto}»: conteudo/fotos/${nomeFicheiro(foto.ficheiro)}.`);
       return [];
     }
-    return [{ img, alt: foto.alt ?? `${f.nomeCurto} — fotografia`, legenda: foto.legenda }];
+    return [{ img, alt: foto.alt ?? `${f.nomeCurto} — fotografia`, legenda: foto.legenda, credito: foto.credito }];
   });
 }
 

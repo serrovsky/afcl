@@ -1,0 +1,171 @@
+---
+/**
+ * Textos legais: política de privacidade e termos de utilização (PT e EN).
+ * Ao mudar o conteúdo, atualizar também a data de «última atualização».
+ */
+import assoc from '../../conteudo/associacao.json';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; pagina: 'privacidade' | 'termos' }
+const { lang, pagina } = Astro.props;
+const estatisticas = Boolean(import.meta.env.PUBLIC_CF_BEACON_TOKEN);
+const email = assoc.email;
+const morada = assoc.morada.replace(/\n/g, ', ');
+const atualizado = { pt: '1 de dezembro de 2026', en: '1 December 2026' }[lang];
+---
+{pagina === 'privacidade' && lang === 'pt' && (
+  <div class="prose legal">
+    <p class="upd">Última atualização: {atualizado}</p>
+
+    <h2 class="h3 sub">Quem é responsável</h2>
+    <p>O responsável pelo tratamento dos dados pessoais deste site é a {assoc.nome} ({assoc.sigla}), NIF {assoc.nif}, com sede em {morada}. Para qualquer questão sobre privacidade: <a href={`mailto:${email}`}>{email}</a>.</p>
+
+    <h2 class="h3 sub">Que dados pessoais aparecem no site</h2>
+    <ul class="list">
+      <li>Nomes de dirigentes, maestros e outros responsáveis da AFCL e das filarmónicas associadas.</li>
+      <li>Fotografias de músicos e de atividades das filarmónicas, em que podem aparecer pessoas identificáveis.</li>
+      <li>Contactos das filarmónicas (morada, telefone e email), indicados por elas para contacto do público.</li>
+    </ul>
+    <p>Estes dados são fornecidos pelas filarmónicas ou já são públicos (por exemplo, nos seus sites). Servem para divulgar a atividade cultural da AFCL e das filarmónicas e para facilitar o contacto com elas. O fundamento é o interesse legítimo da associação nessa divulgação (artigo 6.º, n.º 1, alínea f, do RGPD) e, quando necessário, o consentimento das pessoas — em particular nas imagens de menores, que só são publicadas com autorização dos responsáveis legais, obtida pelas filarmónicas. Os dados ficam publicados enquanto forem atuais ou até que alguém peça a sua correção ou remoção.</p>
+
+    <h2 class="h3 sub">Quando visita o site</h2>
+    <ul class="list">
+      <li>O site não usa cookies, não tem formulários e não pede dados pessoais. Por isso não apresenta aviso de cookies.</li>
+      <li>Os tipos de letra e as imagens são servidos pelo próprio site, sem pedidos a terceiros.</li>
+      <li>O site está alojado no Cloudflare. Como qualquer servidor, recebe dados técnicos de cada pedido (endereço IP, navegador, página pedida), usados apenas para entregar as páginas e proteger o site contra abusos, e conservados pelo Cloudflare pelo período definido na sua política.</li>
+      {estatisticas
+        ? <li>As visitas são contadas com o Cloudflare Web Analytics, que não usa cookies nem identifica os visitantes; só guardamos totais (por exemplo, número de visitas por página).</li>
+        : <li>O site não recolhe estatísticas de visitas.</li>}
+    </ul>
+
+    <h2 class="h3 sub">Prestadores de serviços</h2>
+    <ul class="list">
+      <li><b>Cloudflare, Inc.</b> — {estatisticas ? 'alojamento, segurança e estatísticas sem cookies' : 'alojamento e segurança'}.</li>
+      <li><b>GitHub, Inc.</b> — armazenamento dos conteúdos do site e da área de gestão usada pelos editores.</li>
+    </ul>
+    <p>Estas empresas podem tratar dados fora da União Europeia, ao abrigo dos mecanismos previstos no RGPD, como o Quadro de Privacidade de Dados UE-EUA ou cláusulas contratuais-tipo.</p>
+
+    <h2 class="h3 sub">Área de gestão</h2>
+    <p>A área de gestão de conteúdos (/admin) é usada apenas pelos editores da AFCL. Quem entra com uma conta GitHub fica com a sessão guardada no próprio navegador, e a página carrega o editor Sveltia CMS a partir de unpkg.com. Os visitantes do site não passam por esta área.</p>
+
+    <h2 class="h3 sub">Ligações externas</h2>
+    <p>As ligações para redes sociais, vídeos, mapas, calendários e sites das filarmónicas levam a serviços externos, com as suas próprias políticas de privacidade.</p>
+
+    <h2 class="h3 sub">Os seus direitos</h2>
+    <p>Pode pedir o acesso, a retificação, o apagamento ou a limitação dos seus dados, ou opor-se à sua publicação — por exemplo, para retirar uma fotografia em que aparece ou corrigir um nome. Basta escrever para <a href={`mailto:${email}`}>{email}</a>; respondemos no prazo máximo de um mês. Tem também o direito de apresentar queixa à <a href="https://www.cnpd.pt" rel="noopener">Comissão Nacional de Proteção de Dados (CNPD)</a>.</p>
+
+    <h2 class="h3 sub">Alterações</h2>
+    <p>Esta política pode ser atualizada quando o site mudar. A data no topo indica a versão em vigor.</p>
+  </div>
+)}
+
+{pagina === 'privacidade' && lang === 'en' && (
+  <div class="prose legal">
+    <p class="upd">Last updated: {atualizado}</p>
+
+    <h2 class="h3 sub">Who is responsible</h2>
+    <p>The controller of the personal data on this website is the {assoc.nome} ({assoc.sigla}), tax number {assoc.nif}, registered at {morada}. For any privacy question: <a href={`mailto:${email}`}>{email}</a>.</p>
+
+    <h2 class="h3 sub">Personal data shown on the website</h2>
+    <ul class="list">
+      <li>Names of board members, conductors and other officers of AFCL and its member bands.</li>
+      <li>Photographs of musicians and band activities, which may show identifiable people.</li>
+      <li>The bands' contact details (address, phone and email), provided by them for public contact.</li>
+    </ul>
+    <p>This information is provided by the bands or is already public (for example, on their own websites). It is used to promote the cultural activity of AFCL and its bands and to make it easy to contact them. The legal basis is the association's legitimate interest in that promotion (Article 6(1)(f) GDPR) and, where needed, the consent of the people concerned — in particular for images of minors, which are only published with the authorisation of their legal guardians, obtained by the bands. The data stays online while it is current or until someone asks for it to be corrected or removed.</p>
+
+    <h2 class="h3 sub">When you visit the website</h2>
+    <ul class="list">
+      <li>The website uses no cookies, has no forms and does not ask for personal data. That is why there is no cookie notice.</li>
+      <li>Fonts and images are served from this website, with no requests to third parties.</li>
+      <li>The website is hosted on Cloudflare. Like any server, it receives technical data with each request (IP address, browser, page requested), used only to deliver pages and protect the site from abuse, and kept by Cloudflare for the period set in its policy.</li>
+      {estatisticas
+        ? <li>Visits are counted with Cloudflare Web Analytics, which uses no cookies and does not identify visitors; we only keep totals (for example, visits per page).</li>
+        : <li>No visitor statistics are collected.</li>}
+    </ul>
+
+    <h2 class="h3 sub">Service providers</h2>
+    <ul class="list">
+      <li><b>Cloudflare, Inc.</b> — {estatisticas ? 'hosting, security and cookie-free statistics' : 'hosting and security'}.</li>
+      <li><b>GitHub, Inc.</b> — storage of the website content and of the editors' content management area.</li>
+    </ul>
+    <p>These companies may process data outside the European Union under the mechanisms provided for in the GDPR, such as the EU-US Data Privacy Framework or standard contractual clauses.</p>
+
+    <h2 class="h3 sub">Content management area</h2>
+    <p>The content management area (/admin) is used only by AFCL's editors. Editors who sign in with a GitHub account keep their session in their own browser, and the page loads the Sveltia CMS editor from unpkg.com. Website visitors never go through this area.</p>
+
+    <h2 class="h3 sub">External links</h2>
+    <p>Links to social networks, videos, maps, calendars and the bands' websites take you to external services, which have their own privacy policies.</p>
+
+    <h2 class="h3 sub">Your rights</h2>
+    <p>You may ask to access, correct, erase or restrict your data, or object to its publication — for example, to remove a photograph of you or correct a name. Just write to <a href={`mailto:${email}`}>{email}</a>; we reply within one month at most. You also have the right to lodge a complaint with the Portuguese data protection authority, <a href="https://www.cnpd.pt" rel="noopener">CNPD</a>.</p>
+
+    <h2 class="h3 sub">Changes</h2>
+    <p>This policy may be updated when the website changes. The date at the top shows the version in force.</p>
+  </div>
+)}
+
+{pagina === 'termos' && lang === 'pt' && (
+  <div class="prose legal">
+    <p class="upd">Última atualização: {atualizado}</p>
+
+    <h2 class="h3 sub">Identificação</h2>
+    <p>Este site é da {assoc.nome} ({assoc.sigla}), associação sem fins lucrativos, NIF {assoc.nif}, com sede em {morada}. Contacto: <a href={`mailto:${email}`}>{email}</a>.</p>
+
+    <h2 class="h3 sub">Conteúdos</h2>
+    <p>Os conteúdos têm fins informativos. Fazemos por mantê-los corretos e atualizados, mas podem conter imprecisões. As informações de cada filarmónica são fornecidas por ela. Datas, horários, locais e preços dos eventos podem mudar: em caso de dúvida, confirme com a entidade organizadora.</p>
+
+    <h2 class="h3 sub">Direitos de autor e marcas</h2>
+    <ul class="list">
+      <li>Os textos e o design do site pertencem à AFCL.</li>
+      <li>Os logótipos, nomes e fotografias das filarmónicas pertencem a cada filarmónica e aos respetivos autores, e são publicados com a sua autorização. Quando o autor de uma fotografia é conhecido, é indicado junto dela.</li>
+      <li>Os cartazes dos eventos pertencem às entidades organizadoras.</li>
+    </ul>
+    <p>Pode partilhar ligações para qualquer página e citar pequenos excertos indicando a fonte. Para outras utilizações — em especial de fotografias, logótipos e cartazes — peça autorização à AFCL ou ao respetivo titular.</p>
+
+    <h2 class="h3 sub">Correções e remoção de conteúdos</h2>
+    <p>Se encontrar um erro, ou se aparecer numa fotografia ou for titular de um conteúdo e quiser que seja retirado, escreva para <a href={`mailto:${email}`}>{email}</a>. Analisamos todos os pedidos e respondemos com brevidade.</p>
+
+    <h2 class="h3 sub">Ligações externas</h2>
+    <p>O site tem ligações para sites e serviços de terceiros, pelos quais a AFCL não é responsável.</p>
+
+    <h2 class="h3 sub">Lei aplicável</h2>
+    <p>Estes termos regem-se pela lei portuguesa. O tratamento de dados pessoais está descrito na <a href="/privacidade">política de privacidade</a>.</p>
+  </div>
+)}
+
+{pagina === 'termos' && lang === 'en' && (
+  <div class="prose legal">
+    <p class="upd">Last updated: {atualizado}</p>
+
+    <h2 class="h3 sub">Who we are</h2>
+    <p>This website belongs to the {assoc.nome} ({assoc.sigla}), a non-profit association, tax number {assoc.nif}, registered at {morada}. Contact: <a href={`mailto:${email}`}>{email}</a>.</p>
+
+    <h2 class="h3 sub">Content</h2>
+    <p>The content is for information only. We try to keep it accurate and up to date, but it may contain errors. Each band's information is provided by the band itself. Event dates, times, venues and prices may change: if in doubt, check with the organiser.</p>
+
+    <h2 class="h3 sub">Copyright and trademarks</h2>
+    <ul class="list">
+      <li>The website's texts and design belong to AFCL.</li>
+      <li>The bands' logos, names and photographs belong to each band and to their authors, and are published with their permission. When a photographer is known, they are credited next to the photo.</li>
+      <li>Event posters belong to the organisers.</li>
+    </ul>
+    <p>You may share links to any page and quote short excerpts with credit. For any other use — especially of photographs, logos and posters — ask AFCL or the rights holder for permission.</p>
+
+    <h2 class="h3 sub">Corrections and removal</h2>
+    <p>If you find a mistake, or if you appear in a photograph or own some content and want it removed, write to <a href={`mailto:${email}`}>{email}</a>. We review every request and reply promptly.</p>
+
+    <h2 class="h3 sub">External links</h2>
+    <p>The website links to third-party sites and services, for which AFCL is not responsible.</p>
+
+    <h2 class="h3 sub">Governing law</h2>
+    <p>These terms are governed by Portuguese law. How personal data is handled is described in the <a href="/en/privacidade">privacy policy</a>.</p>
+  </div>
+)}
+
+<style>
+  .upd { color: var(--muted); font-size: 15px; }
+  .sub { margin: 36px 0 12px; }
+  .list { padding-left: 1.2em; color: var(--ink-2); line-height: 1.7; }
+  .list li { margin-bottom: 8px; }
+</style>
