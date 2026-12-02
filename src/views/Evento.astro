@@ -53,7 +53,7 @@ const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmon
   <section class="ev">
     <div class="wrap ev__row">
       {cartaz ? (
-        <a class="cartaz" href={cartaz.src} target="_blank" rel="noopener">
+        <a class="cartaz" href={cartaz.src} data-lightbox aria-label={`Cartaz — ${titulo} (${_('fil.photos.open')})`}>
           <Image src={cartaz} alt={`Cartaz — ${titulo}`} width={920} loading="eager" fetchpriority="high" />
         </a>
       ) : (

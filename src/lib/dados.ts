@@ -60,15 +60,27 @@ export function cartazDe(e: Evento): ImageMetadata | null {
 
 const fotos = import.meta.glob<ImageMetadata>('/conteudo/fotos/*.{png,jpg,jpeg,webp,avif}', { eager: true, import: 'default' });
 
-export function fotosDe(f: Filarmonica) {
-  return f.fotos.flatMap((foto) => {
+function fotosDaLista(dono: string, lista: { ficheiro: string; alt: string | null; legenda: string | null; credito: string | null }[]) {
+  return lista.flatMap((foto) => {
     const img = fotos[`/conteudo/fotos/${nomeFicheiro(foto.ficheiro)}`];
     if (!img) {
-      console.warn(`[conteúdo] Fotografia não encontrada para «${f.nomeCurto}»: conteudo/fotos/${nomeFicheiro(foto.ficheiro)}.`);
+      console.warn(`[conteúdo] Fotografia não encontrada para «${dono}»: conteudo/fotos/${nomeFicheiro(foto.ficheiro)}.`);
       return [];
     }
-    return [{ img, alt: foto.alt ?? `${f.nomeCurto} — fotografia`, legenda: foto.legenda, credito: foto.credito }];
+    return [{ img, alt: foto.alt ?? `${dono} — fotografia`, legenda: foto.legenda, credito: foto.credito }];
   });
+}
+
+export function fotosDe(f: Filarmonica) {
+  return fotosDaLista(f.nomeCurto, f.fotos);
+}
+
+export function fotosValencia(v: Valencia, lang: Lang) {
+  const em = (t: { pt: string | null; en: string | null } | null) => (t ? (lang === 'en' && t.en) || t.pt : null);
+  return fotosDaLista(
+    lang === 'en' && v.nome.en ? v.nome.en : v.nome.pt,
+    v.fotos.map((f) => ({ ficheiro: f.ficheiro, alt: em(f.alt), legenda: em(f.legenda), credito: f.credito })),
+  );
 }
 
 export const anoDe = (f: Filarmonica) => f.fundacao.slice(0, 4);

@@ -1,0 +1,44 @@
+# Publica o site no Cloudflare a cada push para o main (inclui as gravações feitas no CMS).
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Uma publicação de cada vez; se chegar um push novo, a anterior é cancelada.
+concurrency:
+  group: publicar
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Compilar
+        run: npx astro build
+        env:
+          # Variável do repositório: «true» enquanto o site estiver em pré-visualização.
+          PUBLIC_NOINDEX: ${{ vars.PUBLIC_NOINDEX }}
+          PUBLIC_CF_BEACON_TOKEN: ${{ vars.PUBLIC_CF_BEACON_TOKEN }}
+
+      - name: Publicar no Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.169.1'
+          command: deploy

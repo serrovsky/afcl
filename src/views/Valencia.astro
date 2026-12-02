@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import EventoLinha from '../components/EventoLinha.astro';
+import Galeria from '../components/Galeria.astro';
 import { Image } from 'astro:assets';
-import { eventos, eventosPassados, logoValencia, valencias } from '../lib/dados';
+import { eventos, eventosPassados, fotosValencia, logoValencia, valencias } from '../lib/dados';
 import { pick, t, url, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang; slug: string }
@@ -16,6 +17,7 @@ const passados = (await eventosPassados()).filter((e) => e.valencia === slug);
 const corpo = lang === 'en' && v.corpo.en.length ? v.corpo.en : v.corpo.pt;
 const soPt = lang === 'en' && !v.corpo.en.length;
 const logo = logoValencia(v);
+const galeria = fotosValencia(v, lang);
 ---
 <Base lang={lang} title={pick(v.nome, lang)} description={pick(v.resumo, lang)} active="valencias">
   <section class="top">
@@ -73,6 +75,15 @@ const logo = logoValencia(v);
     </div>
   </section>
 
+  {galeria.length > 0 && (
+    <section class="section fotos">
+      <div class="wrap">
+        <h2 class="h2 sec">{_('fil.photos')}</h2>
+        <Galeria lang={lang} fotos={galeria} />
+      </div>
+    </section>
+  )}
+
   {evs.length > 0 && (
     <section class="section evs">
       <div class="wrap">
@@ -117,7 +128,8 @@ const logo = logoValencia(v);
   .fl { margin-top: 10px; font-size: 15px; color: var(--on-night-soft); }
   .sec { margin-bottom: 20px; font-size: 32px; }
   .notice { margin-bottom: 20px; }
-  .evs { padding-top: 0; }
+  .evs, .fotos { padding-top: 0; }
+  .fotos :global(.gallery) { max-width: 960px; }
   .others { border-top: 1px solid var(--line); padding-block: 40px 72px; }
   .others__h { font-family: var(--f-body); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
   .others ul { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 0; padding: 0; }

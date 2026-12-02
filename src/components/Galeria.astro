@@ -1,0 +1,38 @@
+---
+/** Galeria de fotografias (filarmónicas e valências). Cada foto abre na pré-visualização (Lightbox). */
+import { Image } from 'astro:assets';
+import { t, type Lang } from '../i18n/ui';
+
+export interface Foto { img: ImageMetadata; alt: string; legenda?: string | null; credito?: string | null }
+interface Props { lang: Lang; fotos: Foto[]; textoLang?: string }
+const { lang, fotos, textoLang } = Astro.props;
+const _ = t(lang);
+---
+<div class="gallery">
+  {fotos.map((g, k) => (
+    <figure class:list={['gallery__item', { 'gallery__item--wide': k === fotos.length - 1 && fotos.length % 2 === 1 }]}>
+      <a href={g.img.src} data-lightbox="galeria" data-caption={g.legenda} aria-label={`${g.alt} (${_('fil.photos.open')})`}>
+        <Image src={g.img} alt={g.alt} widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 720px" loading="lazy" />
+      </a>
+      {(g.legenda || g.credito) && (
+        <figcaption lang={textoLang}>
+          {g.legenda}
+          {g.credito && <span class="credit">{_('fil.photos.credit')}: {g.credito}</span>}
+        </figcaption>
+      )}
+    </figure>
+  ))}
+</div>
+
+<style>
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gallery__item { margin: 0; }
+  .gallery__item--wide { grid-column: 1 / -1; }
+  .gallery a { display: block; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .3s ease; }
+  .gallery a:hover img { transform: scale(1.02); }
+  .gallery figcaption { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .gallery .credit { display: block; font-size: 13px; color: var(--muted); }
+  @media (max-width: 520px) { .gallery { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } }
+</style>

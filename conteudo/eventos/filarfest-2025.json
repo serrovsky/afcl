@@ -8,18 +8,19 @@
   "organizador": "AFCL, com o apoio do Município de Leiria",
   "valencia": null,
   "filarmonica": null,
-  "inicio": null,
+  "inicio": "2025-04-26T17:30",
   "fim": null,
-  "data": "2025-04-26",
+  "data": null,
   "mes": "2025-04",
   "local": "Largo do Papa (Festa do Povo)",
   "morada": "Leiria",
   "preco": null,
   "link": null,
   "descricao": {
-    "pt": "Primeira edição do FILARFEST, integrada na Festa do Povo que assinalou os 51 anos do 25 de Abril, com as 11 bandas filarmónicas do concelho (Arrabal, Bajouca, Bidoeirense, Caranguejeira, Chãs, Cortes, Maceirense, Marrazes, Monte Redondo, Pousos e Soutocico) e mais de 600 músicos. Cerca de cinco horas de música em dois palcos. Entrada livre.",
+    "pt": "Primeira edição do FILARFEST, integrada na Festa do Povo que assinalou os 51 anos do 25 de Abril, com as 11 bandas filarmónicas do concelho (Arrabal, Bajouca, Bidoeirense, Caranguejeira, Chãs, Cortes, Maceirense, Marrazes, Monte Redondo, Pousos e Soutocico) e mais de 600 músicos. Cerca de cinco horas de música em dois palcos. Entrada livre. Horário dos concertos: 17:30 Caranguejeira, 17:55 Arrabal, 18:20 Bajouca, 18:45 Bidoeira, 19:10 Chãs, 19:35 Cortes, 20:00 Maceira, 20:25 Marrazes, 20:50 Monte Redondo, 21:15 Pousos, 21:40 Soutocico.",
     "en": ""
   },
+  "cartaz": "filarfest-2025.jpg",
   "fontes": [
     "https://www.jornaldeleiria.pt/noticia/mais-de-600-musicos-e-11-filarmonicas-no-primeiro-filarfest"
   ]

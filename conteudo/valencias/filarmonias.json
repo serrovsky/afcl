@@ -1,0 +1,111 @@
+{
+  "slug": "filarmonias",
+  "ordem": 8,
+  "publicado": true,
+  "logo": "filarmonias.jpg",
+  "nome": {
+    "pt": "Filarmonias: Música para Todos",
+    "en": "Filarmonias: Music for All"
+  },
+  "kicker": {
+    "pt": "Inclusão pela música",
+    "en": "Inclusion through music"
+  },
+  "resumo": {
+    "pt": "Aprendizagem musical gratuita nas filarmónicas do concelho para jovens migrantes e em situação de vulnerabilidade social. 1.º lugar nacional na categoria Cultura dos Prémios Nacionais de Educação 2026.",
+    "en": "Free music education in the municipality's bands for young migrants and young people in vulnerable situations. First place nationally in the Culture category of the 2026 National Education Awards."
+  },
+  "corpo": {
+    "pt": [
+      "«Filarmonias: Música para Todos» é um projeto de inclusão social e cultural que levou jovens dos 10 aos 16 anos, com particular atenção a jovens imigrantes, de diferentes contextos culturais e em situação de vulnerabilidade social, para dentro do universo das bandas filarmónicas do concelho de Leiria.",
+      "Ao longo de 30 semanas, os participantes tiveram acesso gratuito a aulas de instrumento, formação musical e prática de conjunto, dinamizadas pelas filarmónicas do concelho, complementadas por audições, apresentações públicas e atividades de integração nas próprias filarmónicas.",
+      "O projeto foi promovido pelo Município de Leiria e envolveu as filarmónicas do concelho, em articulação com a AFCL e quatro associações de imigrantes, com o apoio do Centro 2030 (Aviso Inclusão pela Cultura). Usou a rede filarmónica como estrutura de proximidade para a formação, a participação cultural e a inclusão, e valorizou as filarmónicas enquanto património cultural vivo e espaço de encontro entre gerações e comunidades.",
+      "O percurso culminou no Concerto Final, a 25 de julho de 2026, no Teatro José Lúcio da Silva, com os jovens participantes, músicos das filarmónicas e convidados, sob a direção musical de Mickael Faustino. O concerto incluiu a apresentação pública de um documentário sobre o projeto.",
+      "A 30 de setembro de 2026, o projeto conquistou o 1.º lugar na categoria Cultura da 5.ª edição dos Prémios Nacionais de Educação, promovidos pela Betweien."
+    ],
+    "en": [
+      "“Filarmonias: Music for All” is a social and cultural inclusion project that brought young people aged 10 to 16 — with particular attention to young immigrants, from different cultural backgrounds and in vulnerable social situations — into the world of the municipality of Leiria's community bands.",
+      "Over 30 weeks, participants had free instrument lessons, music theory and ensemble playing, run by the municipality's bands, alongside recitals, public performances and activities to integrate them into the bands themselves.",
+      "The project was led by the Municipality of Leiria and involved the municipality's bands, working with AFCL and four immigrant associations, with support from Centro 2030 (Inclusion through Culture call). It used the band network as a local structure for training, cultural participation and inclusion, and highlighted the bands as living cultural heritage and a meeting place between generations and communities.",
+      "The project ended with the Final Concert on 25 July 2026 at Teatro José Lúcio da Silva, with the young participants, band musicians and guests, under the musical direction of Mickael Faustino. The concert included the public premiere of a documentary about the project.",
+      "On 30 September 2026 the project won first place in the Culture category of the 5th National Education Awards, promoted by Betweien."
+    ]
+  },
+  "factos": [
+    {
+      "valor": "10–16",
+      "pt": "anos, idade dos jovens participantes",
+      "en": "years old, the participants' age range"
+    },
+    {
+      "valor": "30",
+      "pt": "semanas de aulas gratuitas",
+      "en": "weeks of free lessons"
+    },
+    {
+      "valor": "1.º",
+      "pt": "lugar nacional, categoria Cultura — Prémios Nacionais de Educação 2026",
+      "en": "place nationally, Culture category — 2026 National Education Awards"
+    }
+  ],
+  "marcos": [
+    {
+      "ano": "2026",
+      "pt": "Concerto Final no Teatro José Lúcio da Silva (25 de julho), com estreia do documentário do projeto.",
+      "en": "Final Concert at Teatro José Lúcio da Silva (25 July), with the premiere of the project's documentary."
+    },
+    {
+      "ano": "2026",
+      "pt": "1.º lugar na categoria Cultura dos Prémios Nacionais de Educação (30 de setembro).",
+      "en": "First place in the Culture category of the National Education Awards (30 September)."
+    }
+  ],
+  "links": [
+    {
+      "titulo": {
+        "pt": "Vídeos do projeto no Instagram",
+        "en": "Project videos on Instagram"
+      },
+      "url": "https://www.instagram.com/filarmonias_leiria/reels/"
+    }
+  ],
+  "fotos": [
+    {
+      "ficheiro": "filarmonias-1.jpg",
+      "alt": {
+        "pt": "Jovem com camisola verde do projeto a tocar flauta transversal em palco",
+        "en": "Young participant in a green project T-shirt playing the flute on stage"
+      },
+      "credito": ""
+    },
+    {
+      "ficheiro": "filarmonias-2.jpg",
+      "alt": {
+        "pt": "Palco preparado para o concerto, com imagens do documentário projetadas no ecrã: jovens a tocar tuba, bombardino e saxofone",
+        "en": "The stage set for the concert, with footage from the documentary on the screen: young people playing tuba, euphonium and saxophone"
+      },
+      "credito": ""
+    },
+    {
+      "ficheiro": "filarmonias-3.jpg",
+      "alt": {
+        "pt": "Rapaz a tocar trompa no meio da banda de jovens, todos com camisolas verdes",
+        "en": "A boy playing the French horn among the youth band, all in green T-shirts"
+      },
+      "credito": ""
+    },
+    {
+      "ficheiro": "filarmonias-4.jpg",
+      "alt": {
+        "pt": "O maestro a dirigir a banda de jovens participantes em palco",
+        "en": "The conductor leading the band of young participants on stage"
+      },
+      "credito": ""
+    }
+  ],
+  "fontes": [
+    "https://leiriagenda.cm-leiria.pt/pt/agenda/filarmonias-musica-para-todos",
+    "https://www.cm-leiria.pt/municipio/comunicacao/noticias/noticia/leiria-conquista-1-lugar-nacional-com-o-projeto-filarmonias-musica-para-todos",
+    "https://www.instagram.com/filarmonias_leiria/"
+  ]
+}

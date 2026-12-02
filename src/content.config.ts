@@ -12,6 +12,7 @@ const opcional = z
   .transform((v) => (v && v.trim() ? v.trim() : null));
 const lista = <T extends z.ZodTypeAny>(item: T) => z.array(item).nullish().transform((v) => v ?? []);
 const texto = z.object({ pt: z.string(), en: opcional });
+const textoOpcional = z.object({ pt: opcional, en: opcional }).nullish().transform((v) => (v?.pt ? v : null));
 
 const filarmonicas = defineCollection({
   loader: glob({ pattern: '*.json', base: './conteudo/filarmonicas' }),
@@ -62,6 +63,8 @@ const valencias = defineCollection({
     marcos: lista(z.object({ ano: z.string(), pt: z.string(), en: z.string() })),
     /** Links para ver ou ouvir (vídeos, gravações), mostrados na página da valência. */
     links: lista(z.object({ titulo: texto, url: z.string().url() })),
+    /** Fotografias em conteudo/fotos/, por ordem de apresentação. */
+    fotos: lista(z.object({ ficheiro: z.string(), alt: textoOpcional, legenda: textoOpcional, credito: opcional })),
     fontes: lista(z.string()),
   }),
 });

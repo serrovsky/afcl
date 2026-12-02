@@ -316,6 +316,33 @@ collections:
               - { name: pt, label: Português, widget: string }
               - { name: en, label: Inglês, widget: string, required: false }
           - { name: url, label: Endereço, widget: string }
+      - name: fotos
+        label: Fotografias
+        hint: 'Aparecem na página da valência, por esta ordem. JPG com 1600 a 2000 px no lado maior.'
+        widget: list
+        required: false
+        summary: '{{fields.alt.pt}}'
+        fields:
+          - name: ficheiro
+            label: Fotografia
+            widget: image
+            media_folder: /conteudo/fotos
+            public_folder: ''
+          - name: alt
+            label: Descrição (para quem não vê a imagem)
+            widget: object
+            required: false
+            fields:
+              - { name: pt, label: Português, widget: string, required: false }
+              - { name: en, label: Inglês, widget: string, required: false }
+          - name: legenda
+            label: Legenda visível
+            widget: object
+            required: false
+            fields:
+              - { name: pt, label: Português, widget: string, required: false }
+              - { name: en, label: Inglês, widget: string, required: false }
+          - { name: credito, label: Autor da fotografia (crédito), hint: 'Nome do fotógrafo, se for conhecido.', widget: string, required: false }
       - name: fontes
         label: Fontes (links)
         widget: list
