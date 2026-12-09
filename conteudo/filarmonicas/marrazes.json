@@ -28,7 +28,6 @@
     }
   ],
   "maestro": "Luís Casalinho",
-  "contramestre": "Rui Miguel Aldeia Silva",
   "presidente": "António Luís Ferreira Ferrinho",
   "musicos": "cerca de 40 (dos 10 aos 80 anos)",
   "escola": "Escola de música com cerca de 60 alunos e 15 professores; inscrições abertas a partir dos 6 anos.",
@@ -38,7 +37,37 @@
   "emailEscola": "fstm.escola.musica@gmail.com",
   "site": "https://fstmarrazes.wordpress.com",
   "redes": {
-    "facebook": "https://www.facebook.com/Banda-Filarm%C3%B3nica-de-S%C3%A3o-Tiago-de-Marrazes-225647127481344/"
+    "facebook": "https://www.facebook.com/Banda-Filarm%C3%B3nica-de-S%C3%A3o-Tiago-de-Marrazes-225647127481344/",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "logo": "marrazes.jpeg",
+  "logoMono": "marrazes.png",
+  "fotos": [
+    {
+      "ficheiro": "marrazes-1.jpg",
+      "alt": "A banda em frente a uma capela",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "marrazes-2.jpg",
+      "alt": "A banda em concerto, em palco",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "marrazes-3.jpg",
+      "alt": "Fotografia antiga da banda, emoldurada",
+      "legenda": "",
+      "credito": ""
+    }
+  ],
+  "mapa": {
+    "x": 47.3,
+    "y": 60.8,
+    "lado": "esquerda"
   },
   "confirmar": [
     "número de músicos e alunos: resumo de 2024 (cerca de 40 / 60) vs site (36 / 37)",
@@ -52,28 +81,5 @@
     "https://fstmarrazes.wordpress.com/escola-de-musica/",
     "https://fstmarrazes.wordpress.com/contacto/"
   ],
-  "mapa": {
-    "x": 47.3,
-    "y": 60.8,
-    "lado": "esquerda"
-  },
-  "logo": "marrazes.png",
-  "logoMono": "marrazes.png",
-  "fotos": [
-    {
-      "ficheiro": "marrazes-1.jpg",
-      "alt": "A banda em frente a uma capela",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "marrazes-2.jpg",
-      "alt": "A banda em concerto, em palco",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "marrazes-3.jpg",
-      "alt": "Fotografia antiga da banda, emoldurada",
-      "legenda": ""
-    }
-  ]
+  "contramestre": "Rui Miguel Aldeia Silva"
 }

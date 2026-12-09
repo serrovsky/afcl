@@ -40,9 +40,40 @@
   ],
   "sede": "Edifício Quinta da Cerca – Cortes, 2410-847 Leiria",
   "email": "filarmonicadecortes@gmail.com",
+  "emailEscola": "",
   "site": "https://www.filarmonicadecortes.pt",
   "redes": {
-    "facebook": "https://www.facebook.com/filarmonicadascortes"
+    "facebook": "https://www.facebook.com/filarmonicadascortes",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "logo": "cortes.jpg",
+  "logoMono": "cortes.png",
+  "fotos": [
+    {
+      "ficheiro": "cortes-1.jpg",
+      "alt": "Fotografia antiga da filarmónica, a preto e branco",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "cortes-2.jpg",
+      "alt": "Os músicos com os instrumentos, a preto e branco",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "cortes-3.jpg",
+      "alt": "A filarmónica atual, ao ar livre",
+      "legenda": "",
+      "credito": ""
+    }
+  ],
+  "mapa": {
+    "x": 52.9,
+    "y": 78.1,
+    "lado": "esquerda"
   },
   "confirmar": [
     "ano da designação atual: 1958 (resumo) vs 1950 (fonte de 2006)"
@@ -51,29 +82,5 @@
     "Ficha de dados preenchida pela AFCL (1 de dezembro de 2026)",
     "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-artistica-musical-cortesense/"
-  ],
-  "mapa": {
-    "x": 52.9,
-    "y": 78.1,
-    "lado": "esquerda"
-  },
-  "logo": "cortes.png",
-  "logoMono": "cortes.png",
-  "fotos": [
-    {
-      "ficheiro": "cortes-1.jpg",
-      "alt": "Fotografia antiga da filarmónica, a preto e branco",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "cortes-2.jpg",
-      "alt": "Os músicos com os instrumentos, a preto e branco",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "cortes-3.jpg",
-      "alt": "A filarmónica atual, ao ar livre",
-      "legenda": ""
-    }
   ]
 }

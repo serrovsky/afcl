@@ -41,9 +41,40 @@
   ],
   "sede": "R. Padre Joaquim J. Pereira, 3, 2410 Caranguejeira",
   "email": "filarmonicadacaranguejeira@gmail.com",
+  "emailEscola": "",
   "site": "https://filarmonicacaranguejeira.weebly.com",
   "redes": {
-    "facebook": "https://www.facebook.com/filarmonicasaocristovao"
+    "facebook": "https://www.facebook.com/filarmonicasaocristovao",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "logo": "caranguejeira.jpeg",
+  "logoMono": "caranguejeira.png",
+  "fotos": [
+    {
+      "ficheiro": "caranguejeira-1.jpg",
+      "alt": "Fotografia antiga da banda, a preto e branco",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "caranguejeira-2.jpg",
+      "alt": "A banda em frente a um edifício",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "caranguejeira-3.jpg",
+      "alt": "A banda atual, num salão",
+      "legenda": "",
+      "credito": ""
+    }
+  ],
+  "mapa": {
+    "x": 73.6,
+    "y": 66.1,
+    "lado": "direita"
   },
   "confirmar": [
     "nome do fundador: Manuel Antunes Faria (resumo) vs Manuel António Faria (historial do site)"
@@ -54,29 +85,5 @@
     "https://filarmonicacaranguejeira.weebly.com/historial.html (PDF)",
     "https://filarmonicacaranguejeira.weebly.com/oacutergatildeos-sociais.html",
     "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-filarmonica-sao-cristovao-da-caranguejeira/ (c. 2014)"
-  ],
-  "mapa": {
-    "x": 73.6,
-    "y": 66.1,
-    "lado": "direita"
-  },
-  "logo": "caranguejeira.png",
-  "logoMono": "caranguejeira.png",
-  "fotos": [
-    {
-      "ficheiro": "caranguejeira-1.jpg",
-      "alt": "Fotografia antiga da banda, a preto e branco",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "caranguejeira-2.jpg",
-      "alt": "A banda em frente a um edifício",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "caranguejeira-3.jpg",
-      "alt": "A banda atual, num salão",
-      "legenda": ""
-    }
   ]
 }

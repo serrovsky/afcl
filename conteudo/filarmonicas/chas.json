@@ -33,7 +33,7 @@
   ],
   "maestro": "Pedro Henriques",
   "presidente": "Hermínia Moteiro Dinis Gaspar",
-  "musicos": null,
+  "musicos": "",
   "escola": "Escola de Música de Chãs (e=mc2), em funcionamento desde a década de 1990, com direção pedagógica de Juliana Gaspar: Formação Musical e todos os instrumentos de banda, Guitarra Clássica e Elétrica, Baixo, Piano, Violino, Canto e Música de Câmara; Classe Infantil a partir dos 3 anos.",
   "outrasFormacoes": [
     "Orquestra de Sopros",
@@ -48,7 +48,35 @@
   "redes": {
     "facebook": "https://www.facebook.com/filarchas",
     "instagram": "https://www.instagram.com/filarchas",
-    "youtube": "https://www.youtube.com/@filarchas"
+    "youtube": "https://www.youtube.com/@filarchas",
+    "tiktok": ""
+  },
+  "logo": "chas.png",
+  "logoMono": "chas.png",
+  "fotos": [
+    {
+      "ficheiro": "chas-1.jpg",
+      "alt": "Fotografia antiga da filarmónica, a preto e branco",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "chas-2.jpg",
+      "alt": "A filarmónica em frente a um edifício, a preto e branco",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "chas-3.jpg",
+      "alt": "A filarmónica em concerto, em palco",
+      "legenda": "",
+      "credito": ""
+    }
+  ],
+  "mapa": {
+    "x": 45.0,
+    "y": 53.6,
+    "lado": "esquerda"
   },
   "confirmar": [
     "número de músicos"
@@ -61,29 +89,5 @@
     "https://filarchas.pt/corpos-sociais/",
     "https://filarchas.pt/sobre-a-escola/",
     "https://filarchas.pt/contactos/"
-  ],
-  "mapa": {
-    "x": 45.0,
-    "y": 53.6,
-    "lado": "esquerda"
-  },
-  "logo": "chas.png",
-  "logoMono": "chas.png",
-  "fotos": [
-    {
-      "ficheiro": "chas-1.jpg",
-      "alt": "Fotografia antiga da filarmónica, a preto e branco",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "chas-2.jpg",
-      "alt": "A filarmónica em frente a um edifício, a preto e branco",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "chas-3.jpg",
-      "alt": "A filarmónica em concerto, em palco",
-      "legenda": ""
-    }
   ]
 }

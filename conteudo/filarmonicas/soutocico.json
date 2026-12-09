@@ -37,9 +37,40 @@
   ],
   "sede": "Soutocico, 2420-422 Arrabal",
   "email": "filarmonica.soutocico@gmail.com",
-  "site": null,
+  "emailEscola": "",
+  "site": "",
   "redes": {
-    "facebook": "https://www.facebook.com/filarmonicadosoutocico"
+    "facebook": "https://www.facebook.com/filarmonicadosoutocico",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "logo": "soutocico.jpeg",
+  "logoMono": "soutocico.png",
+  "fotos": [
+    {
+      "ficheiro": "soutocico-1.jpg",
+      "alt": "Fotografia antiga da filarmónica, a preto e branco",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "soutocico-2.jpg",
+      "alt": "A filarmónica com fardas azuis",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "soutocico-3.jpg",
+      "alt": "A filarmónica em frente à sede",
+      "legenda": "",
+      "credito": ""
+    }
+  ],
+  "mapa": {
+    "x": 63.6,
+    "y": 75.6,
+    "lado": "direita"
   },
   "confirmar": [
     "morada completa"
@@ -47,29 +78,5 @@
   "fontes": [
     "Resumo enviado pela filarmónica à AFCL (PDF, dezembro de 2026)",
     "https://www.arrabal.pt/coletividade-detalhe.php?slug=sociedade-filarmonica-senhor-dos-aflitos-do-soutocico"
-  ],
-  "mapa": {
-    "x": 63.6,
-    "y": 75.6,
-    "lado": "direita"
-  },
-  "logo": "soutocico.png",
-  "logoMono": "soutocico.png",
-  "fotos": [
-    {
-      "ficheiro": "soutocico-1.jpg",
-      "alt": "Fotografia antiga da filarmónica, a preto e branco",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "soutocico-2.jpg",
-      "alt": "A filarmónica com fardas azuis",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "soutocico-3.jpg",
-      "alt": "A filarmónica em frente à sede",
-      "legenda": ""
-    }
   ]
 }

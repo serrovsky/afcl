@@ -41,15 +41,41 @@
     "Classe de conjunto"
   ],
   "sede": "Rua Cónego Pereira da Costa, 2405-004 Maceira, Leiria",
-  "outrosEspacos": [
-    "Nova sede com auditório (300 lugares), inaugurada em 2025",
-    "Casa da Música de Maceira"
-  ],
   "email": "sfmaceirense@gmail.com",
+  "emailEscola": "",
   "site": "https://sfmaceirense.pt",
   "redes": {
     "facebook": "https://www.facebook.com/sfmaceirense",
-    "instagram": "https://www.instagram.com/sfmaceirense/"
+    "instagram": "https://www.instagram.com/sfmaceirense/",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "logo": "maceira.webp",
+  "logoMono": "maceira.png",
+  "fotos": [
+    {
+      "ficheiro": "maceira-1.jpg",
+      "alt": "Fotografia antiga da banda, a preto e branco",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "maceira-2.jpg",
+      "alt": "A Filarmónica de Maceira em 1967",
+      "legenda": "",
+      "credito": ""
+    },
+    {
+      "ficheiro": "maceira-3.jpg",
+      "alt": "A banda atual, em frente à nova sede",
+      "legenda": "",
+      "credito": ""
+    }
+  ],
+  "mapa": {
+    "x": 23.4,
+    "y": 82.7,
+    "lado": "direita"
   },
   "confirmar": [
     "presidente vem de fonte de 2012"
@@ -60,28 +86,8 @@
     "https://sfmaceirense.pt/historia (via api.sfmaceirense.pt, atualizado 2026-11-15)",
     "https://www.bandasfilarmonicas.com/bandas-site/cpt_bandas/sociedade-filarmonica-maceirense-4/ (2012)"
   ],
-  "mapa": {
-    "x": 23.4,
-    "y": 82.7,
-    "lado": "direita"
-  },
-  "logo": "maceira.png",
-  "logoMono": "maceira.png",
-  "fotos": [
-    {
-      "ficheiro": "maceira-1.jpg",
-      "alt": "Fotografia antiga da banda, a preto e branco",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "maceira-2.jpg",
-      "alt": "A Filarmónica de Maceira em 1967",
-      "legenda": ""
-    },
-    {
-      "ficheiro": "maceira-3.jpg",
-      "alt": "A banda atual, em frente à nova sede",
-      "legenda": ""
-    }
+  "outrosEspacos": [
+    "Nova sede com auditório (300 lugares), inaugurada em 2025",
+    "Casa da Música de Maceira"
   ]
 }
