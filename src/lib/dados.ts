@@ -102,7 +102,8 @@ export async function valencias() {
 
 const chaveData = (e: Evento) => e.inicio ?? e.data ?? `${e.mes}-99`;
 
-const hojeISO = () => new Date().toISOString().slice(0, 10);
+// Data de hoje em Lisboa (AAAA-MM-DD); en-CA formata as datas assim.
+const hojeISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon' }).format(new Date());
 
 /** Um evento já aconteceu? Sem dia conhecido, conta como passado só depois do fim do mês. */
 export function realizado(e: Evento, hoje = hojeISO()) {

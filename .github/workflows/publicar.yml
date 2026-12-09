@@ -1,9 +1,14 @@
-# Publica o site no Cloudflare a cada push para o main (inclui as gravações feitas no CMS).
+# Publica o site no Cloudflare a cada push para o main (inclui as gravações feitas no CMS)
+# e todos os dias logo após a meia-noite: o site é estático e a separação entre próximos
+# eventos e eventos realizados é feita na compilação, por isso tem de ser recompilado diariamente.
 name: Publicar
 
 on:
   push:
     branches: [main]
+  schedule:
+    # 00:05 UTC = 00:05 em Lisboa no inverno, 01:05 no verão.
+    - cron: '5 0 * * *'
   workflow_dispatch:
 
 # Uma publicação de cada vez; se chegar um push novo, a anterior é cancelada.
