@@ -63,10 +63,10 @@
   "links": [
     {
       "titulo": {
-        "pt": "Vídeos do projeto no Instagram",
-        "en": "Project videos on Instagram"
+        "pt": "Documentário Filarmonias",
+        "en": "Filarmonias Documentary"
       },
-      "url": "https://www.instagram.com/filarmonias_leiria/reels/"
+      "url": "https://www.youtube.com/watch?v=7BvvT5rL9kA"
     }
   ],
   "fotos": [
@@ -76,6 +76,7 @@
         "pt": "Jovem com camisola verde do projeto a tocar flauta transversal em palco",
         "en": "Young participant in a green project T-shirt playing the flute on stage"
       },
+      "legenda": null,
       "credito": ""
     },
     {
@@ -84,6 +85,7 @@
         "pt": "Palco preparado para o concerto, com imagens do documentário projetadas no ecrã: jovens a tocar tuba, bombardino e saxofone",
         "en": "The stage set for the concert, with footage from the documentary on the screen: young people playing tuba, euphonium and saxophone"
       },
+      "legenda": null,
       "credito": ""
     },
     {
@@ -92,6 +94,7 @@
         "pt": "Rapaz a tocar trompa no meio da banda de jovens, todos com camisolas verdes",
         "en": "A boy playing the French horn among the youth band, all in green T-shirts"
       },
+      "legenda": null,
       "credito": ""
     },
     {
@@ -100,6 +103,7 @@
         "pt": "O maestro a dirigir a banda de jovens participantes em palco",
         "en": "The conductor leading the band of young participants on stage"
       },
+      "legenda": null,
       "credito": ""
     }
   ],
