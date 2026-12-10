@@ -13,7 +13,7 @@ const ano = new Date().getFullYear();
       <span class="ftr__label">{_('footer.support')}</span>
       <ul>
         {assoc.apoios.map((a) => (
-          <li><a href={a.url} rel="noopener">{a.nome}</a></li>
+          <li><a href={a.url} rel="noopener">{a.logo && <img src={a.logo} alt="" width="36" height="38" />}{a.nome}</a></li>
         ))}
       </ul>
       <a class="link-arrow" href={url(lang, '/apoios')}>{_('nav.apoios')} →</a>
@@ -67,7 +67,8 @@ const ano = new Date().getFullYear();
   .ftr__support-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding-block: 28px; }
   .ftr__label { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .ftr__support ul { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 0; padding: 0; flex: 1 1 auto; }
-  .ftr__support ul a { font-family: var(--f-display); font-size: 20px; color: var(--ink); text-decoration: none; }
+  .ftr__support ul a { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-display); font-size: 20px; color: var(--ink); text-decoration: none; }
+  .ftr__support ul img { height: 38px; width: auto; }
   .ftr__main { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; padding-block: 64px 40px; }
   .ftr__mark { font-family: var(--f-mark); font-weight: 700; font-size: 32px; color: #fff; letter-spacing: .02em; }
   .ftr__name { margin: 10px 0 20px; font-size: 15px; line-height: 1.55; color: var(--on-night-soft); max-width: 18em; }

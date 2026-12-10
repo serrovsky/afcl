@@ -419,6 +419,7 @@ collections:
               - { name: nome, label: Entidade, widget: string }
               - { name: url, label: Site, widget: string, required: false }
               - { name: logo, label: Logótipo, widget: image, required: false, media_folder: /public/apoios, public_folder: /apoios }
+              - { name: credito, label: Crédito do logótipo, hint: 'Autor e licença, se a imagem o exigir.', widget: string, required: false }
           - name: numeros
             label: Números da página inicial
             widget: list
