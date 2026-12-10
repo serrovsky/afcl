@@ -1,0 +1,25 @@
+{
+  "slug": "concerto-natal-monte-redondo-2026",
+  "titulo": {
+    "pt": "Concerto de Natal",
+    "en": "Christmas Concert"
+  },
+  "tipo": "filarmonica",
+  "organizador": "Filarmónica de Monte Redondo Senhora da Piedade",
+  "valencia": null,
+  "filarmonica": "monte-redondo",
+  "inicio": "2026-12-19T21:30",
+  "fim": "",
+  "data": "",
+  "mes": "2026-12",
+  "local": "Colégio Dr. Luís Pereira da Costa",
+  "morada": "Monte Redondo, Leiria",
+  "preco": "",
+  "link": "",
+  "descricao": {
+    "pt": "Concerto de Natal da Filarmónica de Monte Redondo Senhora da Piedade, com Ricardo Silva (guitarra portuguesa), João Silva (guitarra clássica) e outros convidados surpresa. Entrada livre.",
+    "en": "Christmas concert by the Monte Redondo Senhora da Piedade Philharmonic Band, with Ricardo Silva (Portuguese guitar), João Silva (classical guitar) and other surprise guests. Free admission."
+  },
+  "cartaz": "concerto-natal-monte-redondo-2026.jpeg",
+  "fontes": []
+}
