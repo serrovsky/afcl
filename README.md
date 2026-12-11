@@ -82,9 +82,9 @@ As alterações ficam nos ficheiros locais e aparecem logo no site em http://loc
 
 O site está no Cloudflare, como Worker com ficheiros estáticos (configuração em `wrangler.jsonc`).
 
-- **Pré-visualização:** https://afcl.serrovsky.workers.dev — com `noindex`, fora dos motores de pesquisa.
-- **Publicar uma nova versão:** `npm run deploy:preview` (compila com `PUBLIC_NOINDEX=true` e envia). Precisa de sessão no Cloudflare: `npx wrangler login`.
-- **No lançamento:** ligar o domínio afcleiria.pt em *Workers & Pages → afcl → Settings → Domains & Routes* e passar a publicar com `npm run deploy` (sem `noindex`).
+- **Site:** https://afcleiria.pt (domínio ligado em *Workers & Pages → afcl → Settings → Domains & Routes*).
+- **Publicação automática:** o workflow `.github/workflows/publicar.yml` publica a cada push para o `main` e todos os dias às 00:05 UTC (para a agenda passar os eventos realizados para o arquivo). Precisa do segredo `CLOUDFLARE_API_TOKEN` e da variável `CLOUDFLARE_ACCOUNT_ID` no repositório.
+- **Publicar à mão:** `npm run deploy`. Precisa de sessão no Cloudflare: `npx wrangler login`. (`npm run deploy:preview` compila com `noindex`, só para pré-visualizações.)
 
 Variáveis de compilação:
 
