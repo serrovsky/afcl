@@ -1,12 +1,21 @@
 {
-  // Publicação no Cloudflare (Workers com ficheiros estáticos).
-  // Compilar antes de publicar: npm run build (em pré-visualização: PUBLIC_NOINDEX=true npm run build)
+  // Publicação no Cloudflare (Worker com ficheiros estáticos).
+  // Publicar: npm run deploy (pré-visualização com noindex: npm run deploy:preview)
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "afcl",
   "compatibility_date": "2026-11-27",
+  // Mantém também o endereço de pré-visualização afcl.serrovsky.workers.dev.
+  "workers_dev": true,
+  // Os domínios (afcleiria.pt e www.afcleiria.pt) são ligados no painel do Cloudflare:
+  // Workers & Pages → afcl → Settings → Domains & Routes.
+  // O Worker só redireciona www → domínio principal; o resto são os ficheiros de dist/.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // Passa sempre pelo Worker, para o redirecionamento do www apanhar também os ficheiros.
+    "run_worker_first": true
   }
 }
