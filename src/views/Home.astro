@@ -7,8 +7,9 @@ import LogoTile from '../components/LogoTile.astro';
 import Curiosidade from '../components/Curiosidade.astro';
 import Lira from '../components/Lira.astro';
 import Ornamento from '../components/Ornamento.astro';
+import ProximoConcerto from '../components/ProximoConcerto.astro';
 import assoc from '../../conteudo/associacao.json';
-import { anoDe, eventos, filarmonicas, logoMonoDe, valencias, dataEvento, logoValencia } from '../lib/dados';
+import { anoDe, eventos, filarmonicas, logoMonoDe, valencias, logoValencia } from '../lib/dados';
 import { pick, t, url, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -17,8 +18,6 @@ const _ = t(lang);
 const fils = await filarmonicas();
 const evs = await eventos();
 const vals = await valencias();
-const proximo = evs[0];
-const pd = proximo ? dataEvento(proximo, lang) : null;
 const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
 ---
 <Base lang={lang} description={pick(assoc.apresentacao, lang)} active="inicio">
@@ -40,16 +39,7 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
             {fils.map((f) => <li><LogoTile src={logoMonoDe(f)} alt="" size={64} mono /></li>)}
           </ul>
         </div>
-        {proximo && pd && (
-          <a class="hero__next" href={url(lang, `/agenda/${proximo.slug}`)}>
-            <span class="kicker">{_('home.next')}</span>
-            <span class="hero__next-t">{pick(proximo.titulo, lang)}</span>
-            <span class="hero__next-m">
-              {proximo.organizador} · {pd.confirmada ? `${pd.longa}, ${pd.hora}` : `${pd.longa} (${_('event.tbc').toLowerCase()})`}
-              {proximo.local && ` · ${proximo.local}`}
-            </span>
-          </a>
-        )}
+        <ProximoConcerto lang={lang} eventos={evs} nomesCurtos={Object.fromEntries(fils.map((f) => [f.slug, f.nomeCurto]))} />
       </div>
     </div>
   </section>
@@ -153,18 +143,14 @@ const hrefFil = (slug: string) => url(lang, `/filarmonicas/${slug}`);
   .hero__row { align-items: center; }
   .hero__staff { margin: 32px 0; }
   .hero .lead { margin-bottom: 36px; }
-  .hero__art { position: relative; }
-  .hero__panel { aspect-ratio: 5 / 4; display: flex; align-items: flex-start; justify-content: center; padding: clamp(18px, 2.4vw, 28px) 24px; }
+  .hero__art { position: relative; display: flex; flex-direction: column; }
+  /* Altura pelo conteúdo: os 11 logótipos ficam todos à vista; o fundo (64px) é onde o cartão pousa. */
+  .hero__panel { display: flex; align-items: flex-start; justify-content: center; padding: clamp(18px, 2.4vw, 28px) 24px 64px; }
   .hero__logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 10px; justify-content: center; }
-  .hero__next { position: absolute; left: 20px; right: 20px; bottom: 20px; max-width: 400px; display: block; padding: 22px 24px; background: var(--surface); border-radius: var(--radius); text-decoration: none; color: var(--ink); box-shadow: 0 12px 32px rgba(15,42,48,.18); }
-  .hero__next .kicker { margin-bottom: 8px; font-size: 12px; }
-  .hero__next-t { display: block; font-family: var(--f-display); font-size: 24px; line-height: 1.2; }
-  .hero__next-m { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); }
   @media (max-width: 520px) {
     .hero__logos { grid-template-columns: repeat(4, auto); gap: 8px; margin-bottom: 0; }
     .hero__logos :global(.tile) { --s: 48px !important; --i: 35px !important; }
-    .hero__panel { aspect-ratio: auto; padding: 24px 16px; }
-    .hero__next { position: static; margin-top: -8px; max-width: none; }
+    .hero__panel { padding: 24px 16px 60px; }
   }
 
   .nums { background: var(--surface); border-block: 1px solid var(--line); }
