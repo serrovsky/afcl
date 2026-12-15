@@ -1,0 +1,25 @@
+{
+  "slug": "concerto-natal-chas-milagres-2026",
+  "titulo": {
+    "pt": "Concerto de Natal",
+    "en": "Christmas Concert"
+  },
+  "tipo": "filarmonica",
+  "organizador": "Filarmónica do Sagrado Coração de Jesus e Maria de Chãs",
+  "valencia": null,
+  "filarmonica": "chas",
+  "inicio": "2026-12-20T16:00",
+  "fim": "",
+  "data": "",
+  "mes": "2026-12",
+  "local": "Santuário Senhor Jesus dos Milagres",
+  "morada": "Milagres, Leiria",
+  "preco": "",
+  "link": "",
+  "descricao": {
+    "pt": "Concerto de Natal da Filarmónica de Chãs com o Coro da Escola de Música de Chãs, no Santuário Senhor Jesus dos Milagres.",
+    "en": "A Christmas concert by the Filarmónica de Chãs with the choir of the Chãs Music School, at the Sanctuary of Senhor Jesus dos Milagres."
+  },
+  "cartaz": "concerto-natal-chas-milagres-2026.jpg",
+  "fontes": []
+}
