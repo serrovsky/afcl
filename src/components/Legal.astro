@@ -11,7 +11,7 @@ const { lang, pagina } = Astro.props;
 const estatisticas = Boolean(import.meta.env.PUBLIC_CF_BEACON_TOKEN);
 const email = assoc.email;
 const morada = assoc.morada.replace(/\n/g, ', ');
-const atualizado = { pt: '1 de dezembro de 2026', en: '1 December 2026' }[lang];
+const atualizado = { pt: '17 de dezembro de 2026', en: '17 December 2026' }[lang];
 ---
 {pagina === 'privacidade' && lang === 'pt' && (
   <div class="prose legal">
@@ -30,7 +30,7 @@ const atualizado = { pt: '1 de dezembro de 2026', en: '1 December 2026' }[lang];
 
     <h2 class="h3 sub">Quando visita o site</h2>
     <ul class="list">
-      <li>O site não usa cookies, não tem formulários e não pede dados pessoais. Por isso não apresenta aviso de cookies.</li>
+      <li>As páginas do site não usam cookies nem pedem dados pessoais. A única exceção é o Passaporte Filarmónico, para quem decide criar um (ver abaixo). Por isso o site não apresenta aviso de cookies.</li>
       <li>Os tipos de letra e as imagens são servidos pelo próprio site, sem pedidos a terceiros.</li>
       <li>O site está alojado no Cloudflare. Como qualquer servidor, recebe dados técnicos de cada pedido (endereço IP, navegador, página pedida), usados apenas para entregar as páginas e proteger o site contra abusos, e conservados pelo Cloudflare pelo período definido na sua política.</li>
       {estatisticas
@@ -38,9 +38,21 @@ const atualizado = { pt: '1 de dezembro de 2026', en: '1 December 2026' }[lang];
         : <li>O site não recolhe estatísticas de visitas.</li>}
     </ul>
 
+    <h2 class="h3 sub">Passaporte Filarmónico</h2>
+    <p>O Passaporte Filarmónico (/passaporte) é opcional. Quem o cria dá-nos:</p>
+    <ul class="list">
+      <li><b>O email</b>, para identificar o passaporte e enviar o código de acesso de 6 dígitos;</li>
+      <li><b>O primeiro nome</b>, se o quiser indicar, para aparecer no passaporte;</li>
+      <li><b>Os concertos em que carimbou</b>, com a data e a hora da leitura do QR;</li>
+      <li><b>A escolha sobre as novidades da AFCL</b> por email (desligada por omissão).</li>
+    </ul>
+    <p>O fundamento é a prestação do serviço que pediu (artigo 6.º, n.º 1, alínea b, do RGPD); o envio de novidades depende do seu consentimento (alínea a), que pode retirar a qualquer momento nas definições do passaporte. A sessão fica num cookie técnico (<code>pp_sessao</code>), necessário ao funcionamento do passaporte, válido por um ano. Para evitar abusos, guardamos durante 7 dias uma impressão irreversível (hash) do endereço IP de quem pede códigos.</p>
+    <p>Pode apagar a conta a qualquer momento, na página do passaporte: o email, o nome e os carimbos são apagados de imediato. As contas sem atividade durante 2 anos são apagadas automaticamente. Ficam apenas contagens anónimas de carimbos por concerto, que a AFCL e as filarmónicas usam como indicador de público. O passaporte é privado: não há rankings nem perfis públicos.</p>
+
     <h2 class="h3 sub">Prestadores de serviços</h2>
     <ul class="list">
-      <li><b>Cloudflare, Inc.</b> — {estatisticas ? 'alojamento, segurança e estatísticas sem cookies' : 'alojamento e segurança'}.</li>
+      <li><b>Cloudflare, Inc.</b> — {estatisticas ? 'alojamento, segurança e estatísticas sem cookies' : 'alojamento e segurança'}; base de dados do Passaporte Filarmónico.</li>
+      <li><b>Resend, Inc.</b> — envio dos emails com os códigos de acesso ao Passaporte Filarmónico.</li>
       <li><b>GitHub, Inc.</b> — armazenamento dos conteúdos do site e da área de gestão usada pelos editores.</li>
     </ul>
     <p>Estas empresas podem tratar dados fora da União Europeia, ao abrigo dos mecanismos previstos no RGPD, como o Quadro de Privacidade de Dados UE-EUA ou cláusulas contratuais-tipo.</p>
@@ -76,7 +88,7 @@ const atualizado = { pt: '1 de dezembro de 2026', en: '1 December 2026' }[lang];
 
     <h2 class="h3 sub">When you visit the website</h2>
     <ul class="list">
-      <li>The website uses no cookies, has no forms and does not ask for personal data. That is why there is no cookie notice.</li>
+      <li>The website's pages use no cookies and do not ask for personal data. The only exception is the Band Passport, for those who choose to create one (see below). That is why there is no cookie notice.</li>
       <li>Fonts and images are served from this website, with no requests to third parties.</li>
       <li>The website is hosted on Cloudflare. Like any server, it receives technical data with each request (IP address, browser, page requested), used only to deliver pages and protect the site from abuse, and kept by Cloudflare for the period set in its policy.</li>
       {estatisticas
@@ -84,9 +96,21 @@ const atualizado = { pt: '1 de dezembro de 2026', en: '1 December 2026' }[lang];
         : <li>No visitor statistics are collected.</li>}
     </ul>
 
+    <h2 class="h3 sub">Band Passport</h2>
+    <p>The Band Passport (/en/passaporte) is optional. If you create one, you give us:</p>
+    <ul class="list">
+      <li><b>Your email</b>, to identify the passport and send the 6-digit sign-in code;</li>
+      <li><b>Your first name</b>, if you choose to give it, shown on the passport;</li>
+      <li><b>The concerts you stamped</b>, with the date and time of the QR scan;</li>
+      <li><b>Your choice about AFCL news</b> by email (off by default).</li>
+    </ul>
+    <p>The legal basis is providing the service you asked for (Article 6(1)(b) GDPR); AFCL news is only sent with your consent (Article 6(1)(a)), which you can withdraw at any time in the passport settings. Your session is kept in a technical cookie (<code>pp_sessao</code>), needed for the passport to work, valid for one year. To prevent abuse, we keep an irreversible hash of the IP address of anyone requesting codes for 7 days.</p>
+    <p>You can delete your account at any time on the passport page: your email, name and stamps are deleted immediately. Accounts inactive for 2 years are deleted automatically. Only anonymous stamp counts per concert are kept, which AFCL and the bands use as an audience indicator. The passport is private: there are no rankings or public profiles.</p>
+
     <h2 class="h3 sub">Service providers</h2>
     <ul class="list">
-      <li><b>Cloudflare, Inc.</b> — {estatisticas ? 'hosting, security and cookie-free statistics' : 'hosting and security'}.</li>
+      <li><b>Cloudflare, Inc.</b> — {estatisticas ? 'hosting, security and cookie-free statistics' : 'hosting and security'}; Band Passport database.</li>
+      <li><b>Resend, Inc.</b> — sending the emails with Band Passport sign-in codes.</li>
       <li><b>GitHub, Inc.</b> — storage of the website content and of the editors' content management area.</li>
     </ul>
     <p>These companies may process data outside the European Union under the mechanisms provided for in the GDPR, such as the EU-US Data Privacy Framework or standard contractual clauses.</p>

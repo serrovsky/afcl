@@ -110,6 +110,12 @@ collections:
         fields:
           - { name: pt, label: Português, widget: text }
           - { name: en, label: Inglês, widget: text, required: false }
+      - name: passaporte
+        label: Conta para o Passaporte Filarmónico
+        hint: 'Desligue só se o evento não for um concerto (por exemplo, um seminário ou um curso).'
+        widget: boolean
+        default: true
+        required: false
       - name: cartaz
         label: Cartaz
         hint: 'JPG ou PNG, de preferência vertical e com pelo menos 1200 px. Dê ao ficheiro o nome do evento (ex.: concerto-ano-novo-2027.jpg). Também é a imagem que aparece quando se partilha o evento.'

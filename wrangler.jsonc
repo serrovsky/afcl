@@ -17,5 +17,17 @@
     "html_handling": "auto-trailing-slash",
     // Passa sempre pelo Worker, para o redirecionamento do www apanhar também os ficheiros.
     "run_worker_first": true
+  },
+  // Passaporte Filarmónico: tarefa de hora a hora (códigos adiados, contas paradas, limpeza).
+  "triggers": { "crons": ["15 * * * *"] },
+  // Valores públicos do passaporte. Os secretos vão por `wrangler secret put`:
+  // PASSAPORTE_SEGREDO, RESEND_API_KEY, ACCESS_TEAM, ACCESS_AUD.
+  // A base de dados D1 (binding PASSAPORTE_DB) junta-se aqui quando for criada — ver README.
+  "vars": {
+    "ORIGEM": "https://afcleiria.pt",
+    "RESPONDER_PARA": "direcao@afcleiria.pt",
+    "AVISO_PARA": "direcao@afcleiria.pt",
+    "LIMITE_EMAILS_DIA": "100",
+    "AVISO_EMAILS_DIA": "80"
   }
 }

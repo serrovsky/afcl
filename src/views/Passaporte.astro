@@ -1,0 +1,230 @@
+---
+// Passaporte Filarmónico: /passaporte (explicação, entrar, o meu passaporte) e
+// /passaporte/carimbo (destino do QR de cada concerto). A interface é montada no navegador
+// por src/scripts/passaporte.ts, que fala com a API do Worker (/api/passaporte/*).
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { eventos, filarmonicas, logoDe } from '../lib/dados';
+import { EDICAO, concertosPassaporte } from '../lib/passaporte';
+import { textosPassaporte } from '../i18n/passaporte';
+import { url, type Lang } from '../i18n/ui';
+import logoAfcl from '../assets/logo-afcl.png';
+
+interface Props { lang: Lang; modo: 'passaporte' | 'carimbo' }
+const { lang, modo } = Astro.props;
+const T = textosPassaporte(lang);
+
+const fils = await filarmonicas();
+const logos = await Promise.all(fils.map((f) => getImage({ src: logoDe(f), width: 128 })));
+const afcl = await getImage({ src: logoAfcl, width: 128 });
+const concertos = concertosPassaporte(await eventos({ incluirPassados: true }));
+
+const dados = {
+  lang,
+  modo,
+  edicao: EDICAO,
+  urls: { passaporte: url(lang, '/passaporte'), agenda: url(lang, '/agenda'), evento: url(lang, '/agenda/'), outraLingua: url(lang === 'pt' ? 'en' : 'pt', '/passaporte/carimbo') },
+  logoAfcl: afcl.src,
+  filarmonicas: fils.map((f, i) => ({ slug: f.slug, nome: f.nomeCurto, logo: logos[i].src })),
+  concertos: concertos.map((c) => ({ slug: c.slug, filarmonica: c.filarmonica, titulo: lang === 'en' ? c.titulo.en : c.titulo.pt, local: c.local, abre: c.abre, inicio: c.inicio, data: c.data })),
+  t: T,
+};
+const privacidade = T.privacidade.replace('{url}', url(lang, '/privacidade'));
+---
+<Base lang={lang} title={T.nome} description={T.descricao}>
+  <section class="section pp" data-pp>
+    <div class="wrap">
+      <p class="kicker">{T.nome} {EDICAO}</p>
+      {modo === 'passaporte' && (
+        <div class="pp__intro" data-pp-intro>
+          <h1 class="h1 pp__h1">{T.titulo}</h1>
+          <p class="lead">{T.lead}</p>
+        </div>
+      )}
+
+      <noscript><p class="pp__aviso">{lang === 'en' ? 'The Band Passport needs JavaScript to work.' : 'O Passaporte Filarmónico precisa de JavaScript para funcionar.'}</p></noscript>
+
+      <div class="pp__palco">
+        <p class="pp__estado" data-pp-carregar role="status">{modo === 'carimbo' ? T.aValidar : ''}</p>
+
+        <!-- Erros na leitura do QR -->
+        <div class="pp__cartao" data-pp-erroqr hidden>
+          <h2 class="pp__h2" data-pp-erroqr-t></h2>
+          <p data-pp-erroqr-m></p>
+          <a class="btn btn--ghost" href={url(lang, '/passaporte')}>{T.verPassaporte}</a>
+        </div>
+
+        <!-- Entrar: email -->
+        <form class="pp__cartao" data-pp-entrar hidden novalidate>
+          <h2 class="pp__h2" data-pp-entrar-t>{T.entrarTitulo}</h2>
+          <p class="pp__m" data-pp-entrar-m>{T.entrarLead}</p>
+          <label class="pp__campo">{T.email}
+            <input type="email" name="email" autocomplete="email" inputmode="email" required />
+          </label>
+          <label class="pp__campo">{T.nomeCampo}
+            <input type="text" name="nome" autocomplete="given-name" maxlength="40" aria-describedby="pp-nome-ajuda" />
+            <small id="pp-nome-ajuda">{T.nomeAjuda}</small>
+          </label>
+          <label class="pp__check"><input type="checkbox" name="privacidade" required /> <span set:html={privacidade} /></label>
+          <label class="pp__check"><input type="checkbox" name="novidades" /> <span>{T.novidades}</span></label>
+          <p class="pp__erro" data-pp-erro role="alert"></p>
+          <button class="btn btn--primary" type="submit">{T.enviarCodigo}</button>
+        </form>
+
+        <!-- Entrar: código -->
+        <form class="pp__cartao" data-pp-codigo hidden novalidate>
+          <h2 class="pp__h2">{T.codigoTitulo}</h2>
+          <p class="pp__m" data-pp-codigo-m></p>
+          <label class="pp__campo">{T.codigo}
+            <input class="pp__codigo" type="text" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required />
+          </label>
+          <p class="pp__erro" data-pp-erro role="alert"></p>
+          <div class="pp__botoes">
+            <button class="btn btn--primary" type="submit">{T.confirmar}</button>
+            <button class="pp__ligacao" type="button" data-pp-outro>{T.outroEmail}</button>
+          </div>
+        </form>
+
+        <!-- Resultado do carimbo -->
+        <div class="pp__cartao pp__sucesso" data-pp-sucesso hidden>
+          <div class="pp__selo" data-pp-selo aria-hidden="true"><img alt="" data-pp-selo-img /></div>
+          <h2 class="pp__h2" data-pp-sucesso-t tabindex="-1"></h2>
+          <p class="pp__concerto" data-pp-sucesso-c></p>
+          <p class="pp__progresso" data-pp-sucesso-p></p>
+          <h3 class="pp__h3">{T.faltam}</h3>
+          <ul class="pp__proximos" data-pp-proximos></ul>
+          <div class="pp__botoes">
+            <a class="btn btn--primary" href={url(lang, '/passaporte')}>{T.verPassaporte}</a>
+            <a class="btn btn--ghost" href={url(lang, '/agenda')}>{T.verAgenda}</a>
+          </div>
+        </div>
+
+        <!-- O meu passaporte -->
+        <div class="pp__meu" data-pp-meu hidden>
+          <h2 class="h2" data-pp-ola tabindex="-1"></h2>
+          <p class="pp__progresso" data-pp-progresso></p>
+          <h3 class="pp__h3">{T.filarmonicas}</h3>
+          <ul class="pp__grelha">
+            {dados.filarmonicas.map((f) => (
+              <li data-pp-fil={f.slug}>
+                <span class="pp__tile"><img src={f.logo} alt="" width="64" height="64" loading="lazy" /></span>
+                <span class="pp__fil">{f.nome}</span>
+              </li>
+            ))}
+          </ul>
+          <h3 class="pp__h3">{T.especiais}</h3>
+          <ul class="pp__especiais" data-pp-especiais></ul>
+          <h3 class="pp__h3">{T.historico}</h3>
+          <ol class="pp__historico" data-pp-historico></ol>
+
+          <details class="pp__definicoes">
+            <summary>{T.definicoes}</summary>
+            <form data-pp-perfil class="pp__perfil">
+              <p class="pp__m" data-pp-email></p>
+              <label class="pp__campo">{T.nomeCampo}<input type="text" name="nome" autocomplete="given-name" maxlength="40" /></label>
+              <label class="pp__check"><input type="checkbox" name="novidades" /> <span>{T.novidades}</span></label>
+              <div class="pp__botoes">
+                <button class="btn btn--primary" type="submit">{T.guardar}</button>
+                <span class="pp__m" data-pp-guardado role="status"></span>
+              </div>
+            </form>
+            <div class="pp__botoes">
+              <button class="btn btn--ghost" type="button" data-pp-sair>{T.sair}</button>
+              <button class="pp__perigo" type="button" data-pp-apagar>{T.apagar}</button>
+            </div>
+            <p class="pp__m">{T.apagarAjuda}</p>
+          </details>
+        </div>
+      </div>
+
+      {modo === 'passaporte' && (
+        <div class="pp__info" data-pp-info>
+          <h2 class="h2">{T.comoTitulo}</h2>
+          <ol class="pp__passos">
+            <li><b>1</b>{T.passo1}</li>
+            <li><b>2</b>{T.passo2}</li>
+            <li><b>3</b>{T.passo3}</li>
+          </ol>
+          <h2 class="h2">{T.faqTitulo}</h2>
+          <dl class="pp__faq">
+            {T.faq.map(([p, r]) => (<><dt>{p}</dt><dd>{r}</dd></>))}
+          </dl>
+          <p class="pp__m" data-pp-totais></p>
+        </div>
+      )}
+    </div>
+  </section>
+  <script type="application/json" id="pp-dados" set:html={JSON.stringify(dados).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  import { iniciar } from '../scripts/passaporte';
+  iniciar();
+</script>
+
+<style is:global>
+  /* Global de propósito: o script cria elementos (histórico, carimbos especiais) que os estilos isolados não apanhariam. Tudo começa por .pp. */
+  .pp__h1 { max-width: 14em; margin-bottom: 20px; }
+  .pp__intro[hidden] { display: none; }
+  .pp__palco { margin-top: 32px; max-width: 640px; }
+  .pp__estado:empty { display: none; }
+  .pp__aviso { padding: 12px 16px; background: var(--teal-tint); border-radius: var(--radius); }
+  .pp__cartao { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 4vw, 32px); box-shadow: 0 12px 32px rgba(15,42,48,.08); }
+  .pp__cartao[hidden], .pp__meu[hidden] { display: none; }
+  .pp__h2 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 3vw, 32px); line-height: 1.15; }
+  .pp__h2:focus, .h2:focus { outline: none; }
+  .pp__h3 { margin: 32px 0 12px; font-family: var(--f-body); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-text); }
+  .pp__m { color: var(--muted); }
+  .pp__campo { display: flex; flex-direction: column; gap: 6px; margin: 16px 0; font-weight: 600; font-size: 15px; }
+  .pp__campo small { font-weight: 400; color: var(--muted); }
+  .pp__campo input { font: inherit; font-weight: 400; font-size: 17px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; color: var(--ink); }
+  .pp__codigo { font-size: 28px !important; letter-spacing: .3em; font-variant-numeric: tabular-nums; max-width: 9em; }
+  .pp__check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 15px; line-height: 1.45; }
+  .pp__check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--teal-text); }
+  .pp__erro { color: #a3261b; font-weight: 600; min-height: 0; margin: 8px 0; }
+  .pp__erro:empty { display: none; }
+  .pp__botoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+  .pp__ligacao, .pp__perigo { font: inherit; font-weight: 600; background: none; border: 0; padding: 0 4px; min-height: 44px; cursor: pointer; color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+  .pp__perigo { color: #a3261b; }
+  .pp__sucesso { text-align: center; }
+  .pp__selo { width: 132px; height: 132px; margin: 4px auto 16px; border-radius: 50%; background: #fff; border: 3px dashed var(--teal-text); display: grid; place-items: center; animation: carimbo .6s cubic-bezier(.2,1.6,.4,1) both; }
+  .pp__selo img { width: 92px; height: 92px; object-fit: contain; }
+  @keyframes carimbo { 0% { transform: scale(2.2) rotate(-18deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1) rotate(-8deg); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .pp__selo { animation: none; transform: rotate(-8deg); } }
+  .pp__concerto { font-family: var(--f-display); font-size: 20px; margin: 4px 0; }
+  .pp__progresso { font-weight: 600; color: var(--teal-text); font-size: 18px; }
+  .pp__sucesso .pp__h3 { text-align: left; }
+  .pp__sucesso .pp__botoes { justify-content: center; }
+  .pp__proximos { list-style: none; margin: 0; padding: 0; text-align: left; border-top: 1px solid var(--line); }
+  .pp__proximos li { border-bottom: 1px solid var(--line); }
+  .pp__proximos a { display: block; padding: 10px 4px; text-decoration: none; color: var(--ink); }
+  .pp__proximos a:hover b { text-decoration: underline; }
+  .pp__proximos small { display: block; color: var(--muted); font-size: 14px; }
+  .pp__grelha { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 12px; }
+  .pp__grelha li { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .pp__tile { width: 80px; height: 80px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; }
+  .pp__tile img { width: 56px; height: 56px; object-fit: contain; filter: grayscale(1); opacity: .35; transition: filter .3s, opacity .3s; }
+  .pp__fil { font-size: 14px; line-height: 1.3; color: var(--muted); }
+  .pp__grelha li.tem .pp__tile { border: 2px solid var(--teal-text); }
+  .pp__grelha li.tem img { filter: none; opacity: 1; }
+  .pp__grelha li.tem .pp__fil { color: var(--ink); font-weight: 600; }
+  .pp__especiais { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .pp__especiais li { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: 15px; }
+  .pp__especiais img { width: 32px; height: 32px; object-fit: contain; }
+  .pp__especiais li.vazio { border: 0; background: none; padding: 0; color: var(--muted); }
+  .pp__historico { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .pp__historico li { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .pp__historico time { flex: 0 0 7em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pp__historico small { color: var(--muted); }
+  .pp__historico li.vazio { color: var(--muted); }
+  .pp__definicoes { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .pp__definicoes summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .pp__info[hidden] { display: none; }
+  .pp__info { margin-top: var(--section); max-width: 760px; }
+  .pp__passos { list-style: none; margin: 16px 0 48px; padding: 0; display: grid; gap: 20px; }
+  .pp__passos li { display: flex; gap: 16px; font-size: 17px; line-height: 1.6; }
+  .pp__passos b { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--teal-tint); color: var(--teal-text); font-family: var(--f-display); font-weight: 400; font-size: 22px; display: grid; place-items: center; }
+  .pp__faq dt { font-weight: 600; margin-top: 20px; }
+  .pp__faq dd { margin: 4px 0 0; color: var(--ink-2); line-height: 1.6; }
+  .pp__totais:empty { display: none; }
+</style>

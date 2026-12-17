@@ -93,6 +93,32 @@ Variáveis de compilação:
 
 A compilação gera `pagina.html` em vez de `pagina/index.html` (`build.format: 'file'`), para o Cloudflare servir `/agenda` diretamente, sem redirecionar.
 
+## Passaporte Filarmónico
+
+Programa de incentivo: em cada concerto há um QR; quem o lê fica com o carimbo da filarmónica no seu passaporte digital.
+
+- **Páginas:** `/passaporte` (explicação, entrar, o meu passaporte) e `/passaporte/carimbo` (destino do QR), em PT e EN — `src/views/Passaporte.astro` e `src/scripts/passaporte.ts`.
+- **Regras:** `src/lib/passaporte.ts` (edição, piloto, abertura, que eventos contam, janela do QR). A compilação gera `/passaporte/concertos.json`, que o Worker lê. Um evento que não seja concerto marca-se com `"passaporte": false` (campo no CMS).
+- **Worker:** `worker/passaporte/` — API (`/api/passaporte/*`), emails (Resend), administração (`/passaporte/admin`, atrás do Cloudflare Access) e tarefa de hora a hora (códigos adiados, contas paradas há 2 anos, limpeza).
+- **Dados:** base de dados D1 (`migrations/`). Os emails ficam só no D1, nunca no repositório (que é público).
+- **Testes:** `npm test`.
+- **Mudar o slug de um concerto invalida os cartazes já impressos** (o código do QR depende do slug).
+
+### Pôr a funcionar (uma vez)
+
+1. Criar a base de dados: `npx wrangler@4 d1 create afcl-passaporte` e juntar ao `wrangler.jsonc`:
+   `"d1_databases": [{ "binding": "PASSAPORTE_DB", "database_name": "afcl-passaporte", "database_id": "<id>", "migrations_dir": "migrations" }]`
+2. Aplicar as migrações: `npx wrangler@4 d1 migrations apply afcl-passaporte --remote`.
+3. Segredos: `npx wrangler@4 secret put PASSAPORTE_SEGREDO` (texto aleatório longo — **não mudar depois**, invalida os QR), `RESEND_API_KEY`, `ACCESS_TEAM` (ex.: `afcl.cloudflareaccess.com`) e `ACCESS_AUD`.
+4. Resend: verificar o domínio `afcleiria.pt` (registos SPF/DKIM no DNS do Cloudflare) para enviar de `passaporte@afcleiria.pt`.
+5. Cloudflare Access: aplicação para `afcleiria.pt/passaporte/admin*`, com login por código enviado por email, e copiar o AUD.
+6. Administradores (AFCL: `filarmonica` = NULL; filarmónica: o seu slug):
+   `npx wrangler@4 d1 execute afcl-passaporte --remote --command "INSERT INTO administradores (email, filarmonica) VALUES ('…', NULL)"`
+
+### Testar localmente
+
+Com `npm run build` feito, criar uma configuração do wrangler à parte (com o D1 local) e um `.dev.vars` com `AMBIENTE=dev`, `PASSAPORTE_SEGREDO`, `DEV_ADMIN_EMAIL` e, opcionalmente, `AGORA_TESTE` (simula a hora). Em desenvolvimento, sem `RESEND_API_KEY`, os emails são escritos na consola.
+
 ## Próximos passos
 
 - Publicar no Cloudflare Pages e configurar o início de sessão GitHub no CMS.
