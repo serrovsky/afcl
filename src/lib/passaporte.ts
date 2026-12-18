@@ -7,7 +7,16 @@ import { instante, type Evento } from './dados';
 /** Ano da edição em curso (uma edição por ano civil). */
 export const EDICAO = 2027;
 
-/** Antes desta data só os concertos do piloto têm QR; a partir dela, todos os concertos da edição. */
+/** Primeira edição a sério. As edições anteriores à em curso continuam na lista, para «Os meus passaportes». */
+const PRIMEIRA_REAL = 2027;
+
+/**
+ * Simulação local (`npm run passaporte:demo`, que compila com PASSAPORTE_PRIMEIRA=2026): finge que já houve
+ * edições antes da primeira, com todos os concertos desses anos. A publicação compila sempre sem esta variável.
+ */
+const PRIMEIRA = Math.min(PRIMEIRA_REAL, Number((import.meta.env?.PASSAPORTE_PRIMEIRA ?? process.env.PASSAPORTE_PRIMEIRA) || PRIMEIRA_REAL));
+
+/** Na primeira edição, antes desta data só os concertos do piloto têm QR; a partir dela, todos. */
 export const ABERTURA = '2027-02-01';
 
 /** Concertos do piloto (QR disponível mesmo antes da abertura). */
@@ -53,6 +62,8 @@ export interface ConcertoPassaporte {
   ano: number;
   /** Filarmónica organizadora; null = carimbo especial (AFCL, FilarFest). */
   filarmonica: string | null;
+  /** FilarFest (para o carimbo especial levar o logótipo do festival). */
+  festival: boolean;
   titulo: { pt: string; en: string };
   local: string | null;
   inicio: string | null;
@@ -61,19 +72,63 @@ export interface ConcertoPassaporte {
   fecha: string;
 }
 
-/** Concertos com QR: da edição, com dia conhecido, e do piloto ou a partir da abertura. */
+/**
+ * Concertos fictícios de filarmónicas, só para testes locais (`npm run passaporte:dev`, que compila
+ * com PASSAPORTE_TESTE=true). A publicação compila sempre sem essa variável: nunca chegam ao site.
+ * Os três primeiros coincidem com a hora simulada de teste (10 jan. 2027, 11:30 UTC), para se
+ * poderem carimbar; os outros dois são futuros, para a lista "próximos concertos das que faltam".
+ */
+const CONCERTOS_TESTE: [slug: string, filarmonica: string, titulo: string, local: string, inicio: string][] = [
+  ['teste-maceira', 'maceira', '[Teste] Concerto da Maceirense', 'Casa da Música de Maceira', '2027-01-10T11:00'],
+  ['teste-pousos', 'pousos', '[Teste] Concerto da SAMP', 'Igreja Paroquial dos Pousos', '2027-01-10T11:00'],
+  ['teste-chas', 'chas', '[Teste] Concerto de Chãs', 'Santuário Senhor Jesus dos Milagres', '2027-01-10T11:00'],
+  ['teste-cortes', 'cortes', '[Teste] Concerto de Primavera das Cortes', 'Cortes', '2027-03-14T16:00'],
+  ['teste-marrazes', 'marrazes', '[Teste] Concerto de Marrazes', 'Marrazes', '2027-03-21T21:30'],
+  // Um por filarmónica em 2025, para a simulação de um passaporte completo (npm run passaporte:demo).
+  // Só entram quando a simulação começa em 2025 (PASSAPORTE_PRIMEIRA); nos outros testes ficam de fora.
+  ['teste-2025-monte-redondo', 'monte-redondo', '[Teste] Concerto de Reis', 'Monte Redondo', '2025-01-12T16:00'],
+  ['teste-2025-pousos', 'pousos', '[Teste] Concerto de Carnaval da SAMP', 'Pousos', '2025-03-02T16:00'],
+  ['teste-2025-maceira', 'maceira', '[Teste] Concerto da Primavera', 'Maceira', '2025-03-23T16:00'],
+  ['teste-2025-cortes', 'cortes', '[Teste] Concerto do 25 de Abril', 'Cortes', '2025-04-25T17:00'],
+  ['teste-2025-marrazes', 'marrazes', '[Teste] Concerto do Dia da Mãe', 'Marrazes', '2025-05-04T16:00'],
+  ['teste-2025-chas', 'chas', '[Teste] Festa de Verão', 'Chãs', '2025-06-14T21:30'],
+  ['teste-2025-arrabal', 'arrabal', '[Teste] Concerto no Adro', 'Arrabal', '2025-07-20T21:30'],
+  ['teste-2025-bidoeira', 'bidoeira', '[Teste] Concerto de Verão', 'Bidoeira de Cima', '2025-08-10T21:30'],
+  ['teste-2025-caranguejeira', 'caranguejeira', '[Teste] Concerto de Outono', 'Caranguejeira', '2025-10-12T16:00'],
+  ['teste-2025-soutocico', 'soutocico', '[Teste] Concerto de São Martinho', 'Soutocico', '2025-11-09T16:00'],
+  ['teste-2025-bajouca', 'bajouca', '[Teste] Concerto de Natal da SAMB', 'Bajouca', '2025-12-14T16:00'],
+];
+
+const comTeste = () => (import.meta.env?.PASSAPORTE_TESTE ?? process.env.PASSAPORTE_TESTE) === 'true';
+
+function eventosTeste(): Evento[] {
+  return CONCERTOS_TESTE.map(([slug, filarmonica, titulo, local, inicio]) => ({
+    slug, filarmonica, local, inicio, tipo: 'filarmonica', titulo: { pt: titulo, en: titulo },
+    organizador: filarmonica, valencia: null, fim: null, data: null, mes: null, morada: null, preco: null,
+    link: null, descricao: { pt: '', en: null }, cartaz: null, passaporte: true, fontes: [],
+  }) as Evento);
+}
+
+/**
+ * Concertos com QR, da primeira edição até à em curso (cada um com o ano da sua edição): com dia conhecido
+ * e, em 2027, do piloto ou a partir da abertura.
+ */
 export function concertosPassaporte(eventos: Evento[]): ConcertoPassaporte[] {
   const lista: ConcertoPassaporte[] = [];
-  for (const e of eventos) {
+  const teste = comTeste() ? eventosTeste() : [];
+  for (const e of [...eventos, ...teste]) {
     const dia = diaDe(e);
     const j = janela(e);
     if (!dia || !j || !eConcerto(e)) continue;
-    if (Number(dia.slice(0, 4)) !== EDICAO) continue;
-    if (!PILOTO.includes(e.slug) && dia < ABERTURA) continue;
+    const ano = Number(dia.slice(0, 4));
+    if (ano < PRIMEIRA || ano > EDICAO) continue;
+    const antesDaAbertura = ano === PRIMEIRA_REAL && dia < ABERTURA;
+    if (antesDaAbertura && !PILOTO.includes(e.slug) && !teste.includes(e)) continue;
     lista.push({
       slug: e.slug,
-      ano: EDICAO,
+      ano,
       filarmonica: e.tipo === 'filarmonica' && e.filarmonica ? e.filarmonica : null,
+      festival: e.tipo === 'festival',
       titulo: { pt: e.titulo.pt, en: e.titulo.en || e.titulo.pt },
       local: e.local || null,
       inicio: e.inicio || null,

@@ -117,7 +117,19 @@ Programa de incentivo: em cada concerto há um QR; quem o lê fica com o carimbo
 
 ### Testar localmente
 
-Com `npm run build` feito, criar uma configuração do wrangler à parte (com o D1 local) e um `.dev.vars` com `AMBIENTE=dev`, `PASSAPORTE_SEGREDO`, `DEV_ADMIN_EMAIL` e, opcionalmente, `AGORA_TESTE` (simula a hora). Em desenvolvimento, sem `RESEND_API_KEY`, os emails são escritos na consola.
+```
+npm run passaporte:dev
+```
+
+Compila o site, prepara uma base D1 local (em `.wrangler/`, nunca a da Cloudflare), regista um administrador de teste, mostra os links dos QR e arranca o Worker em http://localhost:8787 (configuração em `wrangler.dev.jsonc`).
+
+- Na primeira vez cria `.dev.vars` (fora do git) com `AMBIENTE=dev`, um segredo de teste, `DEV_ADMIN_EMAIL` (dispensa o Access na administração) e `AGORA_TESTE`, que simula a hora para o QR estar dentro da janela do concerto. Apague essa linha para usar a hora real.
+- Não se enviam emails: os códigos de acesso aparecem no terminal. Qualquer email serve como utilizador de teste.
+- Junta concertos fictícios de filarmónicas («[Teste]», em `src/lib/passaporte.ts`), para testar as páginas das 11 filarmónicas. Só entram nesta compilação local (variável `PASSAPORTE_TESTE=true`): a publicação compila sempre sem eles. O terminal indica quais dá para carimbar com a hora simulada.
+- `npm run passaporte:demo` simula edições anteriores já preenchidas, para ver «Os meus passaportes»: compila como se tivesse havido passaporte desde 2025 (variável `PASSAPORTE_PRIMEIRA=2025`) e cria a conta `demo@teste.local` com tudo carimbado. Em 2025 há um concerto «[Teste]» por filarmónica (um passaporte completo, com coroa); em 2026, os concertos reais. Mais três carimbos de 2027. Entre com esse email; o código aparece no terminal.
+- Se a porta 8787 estiver ocupada: `PORTA=8788 npm run passaporte:dev`.
+- Para recomeçar do zero, apague `.wrangler/`.
+- No telemóvel é preciso HTTPS (o cookie da sessão é `Secure`): use um túnel, por exemplo `cloudflared tunnel --url http://localhost:8787`, e arranque com o endereço do túnel: `ORIGEM=https://….trycloudflare.com npm run passaporte:dev`.
 
 ## Próximos passos
 

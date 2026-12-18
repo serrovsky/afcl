@@ -53,7 +53,8 @@ export async function admin(request, env, url) {
   if (!quem) return html(pagina('Sem acesso', '<p class="k">Passaporte Filarmónico</p><h1>Sem acesso</h1><p>Esta conta não tem acesso à administração do passaporte. Fale com a direção da AFCL.</p>'), 403);
 
   const dados = await concertos(env);
-  const visiveis = dados.concertos.filter((c) => quem.afcl || c.filarmonica === quem.filarmonica);
+  // Os concertos de edições anteriores só servem para juntar carimbos à mão (pedidos tardios).
+  const visiveis = dados.concertos.filter((c) => c.ano === dados.edicao && (quem.afcl || c.filarmonica === quem.filarmonica));
   const caminho = url.pathname.replace(/\/$/, '');
 
   const cartaz = caminho.match(/^\/passaporte\/admin\/cartaz\/([a-z0-9-]+)$/);

@@ -10,7 +10,9 @@
     "start": "astro dev --open",
     "deploy:preview": "PUBLIC_NOINDEX=true astro build && npx --yes wrangler@4 deploy",
     "deploy": "astro build && npx --yes wrangler@4 deploy",
-    "test": "node --test worker/"
+    "test": "node --test worker/",
+    "passaporte:dev": "node scripts/passaporte-dev.mjs",
+    "passaporte:demo": "node scripts/passaporte-dev.mjs --edicao 2025"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
