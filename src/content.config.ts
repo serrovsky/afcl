@@ -93,6 +93,8 @@ const eventos = defineCollection({
       descricao: texto,
       /** Ficheiro em conteudo/cartazes/ (opcional). */
       cartaz: opcional,
+      /** Passaporte Filarmónico: false exclui um evento que não é concerto (por omissão, conta). */
+      passaporte: z.boolean().nullish(),
       fontes: lista(z.string()),
     })
     .refine((e) => e.inicio || e.data || (e.mes && /^\d{4}-\d{2}$/.test(e.mes)), {

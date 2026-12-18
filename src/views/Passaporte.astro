@@ -1,0 +1,332 @@
+---
+// Passaporte Filarmónico: /passaporte (explicação, entrar, o meu passaporte) e
+// /passaporte/carimbo (destino do QR de cada concerto). A interface é montada no navegador
+// por src/scripts/passaporte.ts, que fala com a API do Worker (/api/passaporte/*).
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { eventos, filarmonicas, logoDe, logoMonoDe } from '../lib/dados';
+import { EDICAO, concertosPassaporte } from '../lib/passaporte';
+import { textosPassaporte } from '../i18n/passaporte';
+import { url, type Lang } from '../i18n/ui';
+import logoAfcl from '../assets/logo-afcl.png';
+import logoFilarfest from '../../conteudo/logos/valencias/filarfest.png';
+
+interface Props { lang: Lang; modo: 'passaporte' | 'carimbo' }
+const { lang, modo } = Astro.props;
+const T = textosPassaporte(lang);
+
+const fils = await filarmonicas();
+const logos = await Promise.all(fils.map((f) => getImage({ src: logoDe(f), width: 128 })));
+// Versões a uma cor, usadas como máscara: o carimbo pinta-as com a cor da tinta.
+const monos = await Promise.all(fils.map((f) => getImage({ src: logoMonoDe(f), width: 256 })));
+const afcl = await getImage({ src: logoAfcl, width: 128 });
+const filarfest = await getImage({ src: logoFilarfest, width: 192 });
+const concertos = concertosPassaporte(await eventos({ incluirPassados: true }));
+
+const dados = {
+  lang,
+  modo,
+  edicao: EDICAO,
+  urls: { passaporte: url(lang, '/passaporte'), agenda: url(lang, '/agenda'), evento: url(lang, '/agenda/'), outraLingua: url(lang === 'pt' ? 'en' : 'pt', '/passaporte/carimbo') },
+  logoAfcl: afcl.src,
+  logoFilarfest: filarfest.src,
+  filarmonicas: fils.map((f, i) => ({
+    slug: f.slug, nome: f.nomeCurto, completo: f.nome, fundacao: f.fundacao.slice(0, 4), localidade: f.localidade,
+    logo: logos[i].src, mono: monos[i].src, url: url(lang, `/filarmonicas/${f.slug}`),
+  })),
+  concertos: concertos.map((c) => ({ slug: c.slug, ano: c.ano, filarmonica: c.filarmonica, festival: c.festival, titulo: lang === 'en' ? c.titulo.en : c.titulo.pt, local: c.local, abre: c.abre, inicio: c.inicio, data: c.data })),
+  t: T,
+};
+const privacidade = T.privacidade.replace('{url}', url(lang, '/privacidade'));
+---
+<Base lang={lang} title={T.nome} description={T.descricao}>
+  <section class="section pp" data-pp>
+    <div class="wrap">
+      <p class="kicker">{T.nome} {EDICAO}</p>
+      {modo === 'passaporte' && (
+        <div class="pp__intro" data-pp-intro>
+          <h1 class="h1 pp__h1">{T.titulo}</h1>
+          <p class="lead">{T.lead}</p>
+        </div>
+      )}
+
+      <noscript><p class="pp__aviso">{lang === 'en' ? 'The Band Passport needs JavaScript to work.' : 'O Passaporte Filarmónico precisa de JavaScript para funcionar.'}</p></noscript>
+
+      <div class="pp__palco">
+        <p class="pp__estado" data-pp-carregar role="status">{modo === 'carimbo' ? T.aValidar : ''}</p>
+
+        <!-- Erros na leitura do QR -->
+        <div class="pp__cartao" data-pp-erroqr hidden>
+          <h2 class="pp__h2" data-pp-erroqr-t></h2>
+          <p data-pp-erroqr-m></p>
+          <a class="btn btn--ghost" href={url(lang, '/passaporte')}>{T.verPassaporte}</a>
+        </div>
+
+        <!-- Entrar: email -->
+        <form class="pp__cartao" data-pp-entrar hidden novalidate>
+          <h2 class="pp__h2" data-pp-entrar-t>{T.entrarTitulo}</h2>
+          <p class="pp__m" data-pp-entrar-m>{T.entrarLead}</p>
+          <label class="pp__campo">{T.email}
+            <input type="email" name="email" autocomplete="email" inputmode="email" required />
+          </label>
+          <label class="pp__campo">{T.nomeCampo}
+            <input type="text" name="nome" autocomplete="given-name" maxlength="40" aria-describedby="pp-nome-ajuda" />
+            <small id="pp-nome-ajuda">{T.nomeAjuda}</small>
+          </label>
+          <label class="pp__check"><input type="checkbox" name="privacidade" required /> <span set:html={privacidade} /></label>
+          <label class="pp__check"><input type="checkbox" name="novidades" /> <span>{T.novidades}</span></label>
+          <p class="pp__erro" data-pp-erro role="alert"></p>
+          <button class="btn btn--primary" type="submit">{T.enviarCodigo}</button>
+        </form>
+
+        <!-- Entrar: código -->
+        <form class="pp__cartao" data-pp-codigo hidden novalidate>
+          <h2 class="pp__h2">{T.codigoTitulo}</h2>
+          <p class="pp__m" data-pp-codigo-m></p>
+          <label class="pp__campo">{T.codigo}
+            <input class="pp__codigo" type="text" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required />
+          </label>
+          <p class="pp__erro" data-pp-erro role="alert"></p>
+          <div class="pp__botoes">
+            <button class="btn btn--primary" type="submit">{T.confirmar}</button>
+            <button class="pp__ligacao" type="button" data-pp-outro>{T.outroEmail}</button>
+          </div>
+        </form>
+
+        <!-- Resultado do carimbo -->
+        <div class="pp__cartao pp__sucesso" data-pp-sucesso hidden>
+          <div class="pp__papel pp__selo" data-pp-selo></div>
+          <h2 class="pp__h2" data-pp-sucesso-t tabindex="-1"></h2>
+          <p class="pp__concerto" data-pp-sucesso-c></p>
+          <p class="pp__progresso" data-pp-sucesso-p></p>
+          <h3 class="pp__h3">{T.faltam}</h3>
+          <ul class="pp__proximos" data-pp-proximos></ul>
+          <div class="pp__botoes">
+            <a class="btn btn--primary" href={url(lang, '/passaporte')} data-pp-ver>{T.verPassaporte}</a>
+            <a class="btn btn--ghost" href={url(lang, '/agenda')}>{T.verAgenda}</a>
+          </div>
+        </div>
+
+        <!-- O meu passaporte -->
+        <div class="pp__meu" data-pp-meu hidden>
+          <h2 class="h2" data-pp-ola tabindex="-1"></h2>
+          <p class="pp__progresso" data-pp-progresso></p>
+          <div class="pp__livro" data-pp-livro>
+            <div class="pp__prateleira" data-pp-prateleira hidden>
+              <h3 class="pp__h3">{T.estanteTitulo}</h3>
+              <div class="pp__estante" data-pp-estante></div>
+            </div>
+            <div class="pp__folhas" data-pp-folhas></div>
+            <nav class="pp__nav" aria-label={T.folhear}>
+              <button type="button" class="pp__seta" data-pp-ant aria-label={T.anterior}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+              <p class="pp__onde" data-pp-onde aria-live="polite"></p>
+              <button type="button" class="pp__seta pp__seta--seg" data-pp-seg aria-label={T.seguinte}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            </nav>
+          </div>
+
+          <details class="pp__definicoes">
+            <summary>{T.definicoes}</summary>
+            <form data-pp-perfil class="pp__perfil">
+              <p class="pp__m" data-pp-email></p>
+              <label class="pp__campo">{T.nomeCampo}<input type="text" name="nome" autocomplete="given-name" maxlength="40" /></label>
+              <label class="pp__check"><input type="checkbox" name="novidades" /> <span>{T.novidades}</span></label>
+              <div class="pp__botoes">
+                <button class="btn btn--primary" type="submit">{T.guardar}</button>
+                <span class="pp__m" data-pp-guardado role="status"></span>
+              </div>
+            </form>
+            <div class="pp__botoes">
+              <button class="btn btn--ghost" type="button" data-pp-sair>{T.sair}</button>
+              <button class="pp__perigo" type="button" data-pp-apagar>{T.apagar}</button>
+            </div>
+            <p class="pp__m">{T.apagarAjuda}</p>
+          </details>
+        </div>
+      </div>
+
+      {modo === 'passaporte' && (
+        <div class="pp__info" data-pp-info>
+          <h2 class="h2">{T.comoTitulo}</h2>
+          <ol class="pp__passos">
+            <li><b>1</b>{T.passo1}</li>
+            <li><b>2</b>{T.passo2}</li>
+            <li><b>3</b>{T.passo3}</li>
+          </ol>
+          <h2 class="h2">{T.faqTitulo}</h2>
+          <dl class="pp__faq">
+            {T.faq.map(([p, r]) => (<><dt>{p}</dt><dd>{r}</dd></>))}
+          </dl>
+          <p class="pp__m" data-pp-totais></p>
+        </div>
+      )}
+    </div>
+  </section>
+  <script type="application/json" id="pp-dados" set:html={JSON.stringify(dados).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  import { iniciar } from '../scripts/passaporte';
+  iniciar();
+</script>
+
+<style is:global>
+  /* Global de propósito: o script cria elementos (histórico, carimbos especiais) que os estilos isolados não apanhariam. Tudo começa por .pp. */
+  .pp__h1 { max-width: 14em; margin-bottom: 20px; }
+  .pp__intro[hidden] { display: none; }
+  .pp__palco { margin-top: 32px; }
+  .pp__palco > :not(.pp__meu), .pp__meu > :not(.pp__livro) { max-width: 640px; }
+  .pp__estado:empty { display: none; }
+  .pp__aviso { padding: 12px 16px; background: var(--teal-tint); border-radius: var(--radius); }
+  .pp__cartao { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 4vw, 32px); box-shadow: 0 12px 32px rgba(15,42,48,.08); }
+  .pp__cartao[hidden], .pp__meu[hidden] { display: none; }
+  .pp__h2 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 3vw, 32px); line-height: 1.15; }
+  .pp__h2:focus, .h2:focus { outline: none; }
+  .pp__h3 { margin: 32px 0 12px; font-family: var(--f-body); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-text); }
+  .pp__m { color: var(--muted); }
+  .pp__campo { display: flex; flex-direction: column; gap: 6px; margin: 16px 0; font-weight: 600; font-size: 15px; }
+  .pp__campo small { font-weight: 400; color: var(--muted); }
+  .pp__campo input { font: inherit; font-weight: 400; font-size: 17px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; color: var(--ink); }
+  .pp__codigo { font-size: 28px !important; letter-spacing: .3em; font-variant-numeric: tabular-nums; max-width: 9em; }
+  .pp__check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 15px; line-height: 1.45; }
+  .pp__check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--teal-text); }
+  .pp__erro { color: #a3261b; font-weight: 600; min-height: 0; margin: 8px 0; }
+  .pp__erro:empty { display: none; }
+  .pp__botoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+  .pp__ligacao, .pp__perigo { font: inherit; font-weight: 600; background: none; border: 0; padding: 0 4px; min-height: 44px; cursor: pointer; color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+  .pp__perigo { color: #a3261b; }
+  .pp__sucesso { text-align: center; }
+  .pp__concerto { font-family: var(--f-display); font-size: 20px; margin: 4px 0; }
+  .pp__progresso { font-weight: 600; color: var(--teal-text); font-size: 18px; }
+  .pp__sucesso .pp__h3 { text-align: left; }
+  .pp__sucesso .pp__botoes { justify-content: center; }
+  .pp__proximos { list-style: none; margin: 0; padding: 0; text-align: left; border-top: 1px solid var(--line); }
+  .pp__proximos li { border-bottom: 1px solid var(--line); }
+  .pp__proximos a { display: block; padding: 10px 4px; text-decoration: none; color: var(--ink); }
+  .pp__proximos a:hover b { text-decoration: underline; }
+  .pp__proximos small { display: block; color: var(--muted); font-size: 14px; }
+  .pp__definicoes { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .pp__definicoes summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .pp__info[hidden] { display: none; }
+  .pp__info { margin-top: var(--section); max-width: 760px; }
+  .pp__passos { list-style: none; margin: 16px 0 48px; padding: 0; display: grid; gap: 20px; }
+  .pp__passos li { display: flex; gap: 16px; font-size: 17px; line-height: 1.6; }
+  .pp__passos b { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--teal-tint); color: var(--teal-text); font-family: var(--f-display); font-weight: 400; font-size: 22px; display: grid; place-items: center; }
+  .pp__faq dt { font-weight: 600; margin-top: 20px; }
+  .pp__faq dd { margin: 4px 0 0; color: var(--ink-2); line-height: 1.6; }
+  .pp__totais:empty { display: none; }
+
+  /* ——— Caderno: o passaporte como um passaporte em papel ——— */
+  .pp__livro { margin-top: 24px; }
+  .pp__folhas { position: relative; display: flex; justify-content: center; max-width: 440px; margin: 0 auto; touch-action: pan-y; }
+  /* Altura fixa: o caderno não muda de tamanho de página para página. O que não couber rola por dentro (.pp__rolar). */
+  .pp__pag { flex: 1 1 0; min-width: 0; height: 680px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; padding: 22px 22px 20px; border-radius: 4px; box-shadow: 0 10px 28px rgba(15,42,48,.16); }
+  .pp__pag[hidden] { display: none; }
+  .pp__papel { background-color: #f7f2e7; background-image: repeating-radial-gradient(circle at 50% 46%, rgba(11,115,131,.07) 0 1px, transparent 1px 9px), repeating-linear-gradient(115deg, rgba(11,115,131,.035) 0 1px, transparent 1px 6px); color: var(--ink); }
+  .pp__cab { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--teal-deep); }
+  .pp__pag h3 { margin: 18px 0 4px; font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: 1.1; }
+  .pp__pag h3:focus { outline: none; }
+  .pp__sub { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .pp__zona { flex: 1 0 auto; display: grid; place-items: center; min-height: 250px; padding: 12px 0; }
+  .pp__rolar { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  /* O fundo da lista esbate-se: quando há mais concertos do que cabem, percebe-se que rola. */
+  .pp__notas, .pp__especiais.pp__rolar { padding-bottom: 18px; -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+  .pp__nota { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .pp__nota + .pp__nota { margin-top: 6px; }
+  .pp__nota small { color: var(--muted); }
+  .pp__pag .btn { margin-top: 12px; }
+  /* Logótipos a uma cor usados como máscara: ganham a cor do texto (a tinta). */
+  .pp__lg { display: block; background: currentColor; -webkit-mask: var(--lg) center / contain no-repeat; mask: var(--lg) center / contain no-repeat; }
+  /* Carimbo redondo de cada filarmónica */
+  .pp__carimbo { --t: 236px; position: relative; flex: none; width: var(--t); height: var(--t); color: var(--tinta, var(--teal-deep)); opacity: .9; mix-blend-mode: multiply; rotate: var(--rot, -6deg); }
+  .pp__carimbo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pp__carimbo .pp__lg { position: absolute; left: 29.7%; top: 26.3%; width: 40.7%; height: 40.7%; }
+  .pp__data { position: absolute; left: 50%; bottom: 21%; translate: -50% 0; padding: .14em .55em; border: 2px solid currentColor; background: #f7f2e7; font-weight: 700; font-size: calc(var(--t) * .06); letter-spacing: .06em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pp__zona--varios, .pp__zona--muitos { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; }
+  .pp__zona--varios .pp__carimbo, .pp__zona--muitos .pp__carimbo { --t: 140px; margin: -4px; translate: var(--dx, 0) var(--dy, 0); }
+  .pp__zona--muitos .pp__carimbo { --t: 108px; }
+  .pp__vazio { width: 224px; height: 224px; box-sizing: border-box; border-radius: 50%; border: 2px dashed rgba(11,94,107,.35); display: grid; place-items: center; text-align: center; padding: 34px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .pp__vazio .pp__lg { width: 70px; height: 70px; margin: 0 auto 10px; color: rgba(11,94,107,.16); }
+  .pp__vazio p { margin: 0; }
+  /* Carimbos especiais: retangulares, a vermelho, como um visto */
+  .pp__especiais { list-style: none; margin: 10px 0 0; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .pp__especiais li { width: min(300px, 100%); box-sizing: border-box; display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 4px; }
+  .pp__especiais .pp__lg { flex: none; width: 50px; height: 60px; }
+  .pp__lgimg { flex: none; width: 64px; height: auto; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.3); }
+  .pp__especiais li.falta .pp__lgimg { opacity: .3; }
+  .pp__especiais b { display: block; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+  .pp__especiais span { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .pp__especiais li.tem { color: #8c2f39; border: 3px double currentColor; outline: 1.5px solid currentColor; outline-offset: 4px; opacity: .9; mix-blend-mode: multiply; rotate: var(--rot, -3deg); }
+  .pp__especiais li.tem .pp__dataesp { display: inline-block; margin-top: 6px; font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: none; }
+  .pp__especiais li.falta { border: 2px dashed rgba(11,94,107,.35); color: var(--muted); }
+  .pp__especiais li.falta .pp__lg { color: rgba(11,94,107,.2); }
+  .pp__especiais li.falta b { color: var(--ink-2); text-transform: none; letter-spacing: 0; }
+  .pp__especiais li.falta span { text-transform: none; letter-spacing: 0; font-size: 13px; }
+  .pp__especiais li.livre { height: 88px; justify-content: center; border: 2px dashed rgba(11,94,107,.2); color: var(--muted); font-size: 13px; }
+  /* Animação de carimbar (página aberta a partir do carimbo e ecrã de sucesso) */
+  .pp__bate { animation: pp-bate .55s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes pp-bate { from { transform: scale(1.9) rotate(-24deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pp__bate { animation: none; } }
+  /* Capa */
+  .pp__capa { position: relative; align-items: center; justify-content: center; text-align: center; gap: 0; background: var(--night); color: #d4b062; border-radius: 6px 14px 14px 6px; box-shadow: inset 10px 0 18px rgba(0,0,0,.35), 0 18px 40px rgba(15,42,48,.3); padding: 40px 28px; }
+  .pp__capa::before { content: ''; position: absolute; inset: 14px; border: 1.5px solid rgba(212,176,98,.55); border-radius: 4px 10px 10px 4px; pointer-events: none; }
+  .pp__capa p { margin: 0; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; }
+  .pp__capa p:first-child { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  .pp__capa .pp__lg { width: 110px; height: 158px; margin: 40px 0 36px; }
+  .pp__capa strong { font-family: var(--f-display); font-weight: 600; font-size: 32px; line-height: 1.08; letter-spacing: .08em; text-transform: uppercase; }
+  .pp__capa .pp__ano { margin-top: 14px; font-family: var(--f-display); font-size: 22px; letter-spacing: .3em; }
+  .pp__abrir { position: relative; margin-top: 48px; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1.5px solid #d4b062; background: transparent; color: #d4b062; font: 600 16px var(--f-body); cursor: pointer; }
+  .pp__abrir:hover { background: rgba(212,176,98,.12); }
+  /* Identificação */
+  .pp__dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 0; font-size: 15px; }
+  .pp__dl dt { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .pp__dl dd { margin: 0; overflow-wrap: anywhere; }
+  .pp__total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 0 6px; }
+  .pp__total b { font-family: var(--f-display); font-weight: 400; font-size: 20px; color: var(--teal-text); }
+  .pp__total span { font-size: 13px; color: var(--muted); }
+  .pp__barra { display: flex; gap: 5px; margin-bottom: 14px; }
+  .pp__barra i { flex: 1; height: 6px; border-radius: 3px; background: rgba(11,94,107,.18); }
+  .pp__barra i.tem { background: var(--teal-text); }
+  .pp__indice-t { margin: 0 0 4px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--teal-deep); }
+  .pp__indice { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(11,94,107,.18); }
+  .pp__indice li { border-bottom: 1px solid rgba(11,94,107,.18); }
+  .pp__indice button { width: 100%; min-height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 2px; border: 0; background: none; font: 15px var(--f-body); color: var(--ink); cursor: pointer; text-align: left; }
+  .pp__indice button:hover span:first-child { text-decoration: underline; }
+  .pp__indice span:first-child { flex: 1; }
+  .pp__indice .pp__n { width: 24px; text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pp__mrz { margin: auto 0 0; padding-top: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .08em; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+  /* Os meus passaportes: uma capa por ano */
+  .pp__prateleira { max-width: 920px; margin: 0 auto 20px; }
+  .pp__prateleira[hidden] { display: none; }
+  .pp__prateleira .pp__h3 { margin: 0 0 10px; }
+  .pp__estante { display: flex; flex-wrap: wrap; gap: 14px; }
+  .pp__estante button { width: 76px; height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: 3px 8px 8px 3px; background: var(--night); color: #d4b062; box-shadow: inset 5px 0 8px rgba(0,0,0,.35), 0 4px 10px rgba(15,42,48,.18); font: 600 12px var(--f-body); cursor: pointer; opacity: .72; transition: opacity .2s, transform .2s; }
+  .pp__estante button:hover { opacity: 1; transform: translateY(-2px); }
+  .pp__estante button[aria-pressed='true'] { opacity: 1; outline: 3px solid var(--teal); outline-offset: 3px; }
+  .pp__estante b { font-family: var(--f-display); font-weight: 600; font-size: 20px; letter-spacing: .06em; }
+  .pp__estante span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+  /* Coroa dos passaportes completos: canto superior direito da capa */
+  .pp__coroa { position: absolute; top: 26px; right: 24px; width: 58px; height: auto; rotate: 16deg; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
+  .pp__coroa-capa { position: absolute; top: -12px; right: -12px; width: 34px; height: auto; rotate: 18deg; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); pointer-events: none; }
+  .pp__estante button { position: relative; }
+  .pp__coroa-mini { width: 26px; height: auto; margin-right: 8px; vertical-align: -3px; }
+  /* Navegação */
+  .pp__nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; max-width: 440px; margin: 16px auto 0; }
+  .pp__seta { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1.5px solid var(--teal-deep); background: var(--surface); color: var(--teal-deep); cursor: pointer; display: grid; place-items: center; }
+  .pp__seta--seg { background: var(--teal-deep); color: #fff; }
+  .pp__seta:disabled { opacity: .35; cursor: default; }
+  .pp__onde { margin: 0; text-align: center; font-size: 13px; color: var(--ink-2); }
+  .pp__onde b { display: block; font-size: 15px; color: var(--ink); }
+  /* Computador: duas páginas lado a lado, como um livro aberto */
+  @media (min-width: 960px) {
+    .pp__folhas { max-width: 920px; padding: 12px; border-radius: 10px; background: var(--night); box-shadow: 0 24px 48px rgba(15,42,48,.25); }
+    .pp__folhas::after { content: ''; position: absolute; top: 12px; bottom: 12px; left: calc(50% - 30px); width: 60px; background: linear-gradient(90deg, transparent, rgba(15,42,48,.2) 48%, rgba(15,42,48,.3) 50%, rgba(15,42,48,.2) 52%, transparent); pointer-events: none; }
+    .pp__folhas .pp__pag { box-shadow: none; }
+    .pp__folhas .pp__pag.esq { border-radius: 4px 0 0 4px; }
+    .pp__folhas .pp__pag.dir { border-radius: 0 4px 4px 0; }
+    .pp__folhas .pp__capa { border-radius: 4px 0 0 4px; box-shadow: none; }
+    .pp__nav { max-width: 920px; }
+  }
+  /* Ecrã de sucesso: um bocadinho da página com o carimbo */
+  .pp__selo { display: grid; place-items: center; margin: 0 auto 16px; padding: 18px; max-width: 300px; border-radius: 4px; box-shadow: 0 6px 18px rgba(15,42,48,.12); }
+  .pp__selo .pp__especiais { margin: 0; }
+</style>
