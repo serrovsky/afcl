@@ -99,7 +99,7 @@ const tipo = { afcl: _('agenda.type.afcl'), filarmonica: _('agenda.type.filarmon
 
         <h2 class="h3 about">{_('event.about')}</h2>
         {soPt && <p class="notice">{_('pt.only')}</p>}
-        <div class="prose" lang={soPt ? 'pt-PT' : undefined}><p>{descricao}</p></div>
+        <div class="prose" lang={soPt ? 'pt-PT' : undefined}>{descricao.split(/\n\s*\n/).map((p) => <p>{p.trim()}</p>)}</div>
         {mapa && <p><a class="link-arrow" href={mapa} rel="noopener">{_('event.map')} ↗</a></p>}
         <p class="org"><strong>{_('event.organizer')}</strong> · {e.organizador}</p>
         {e.fontes.some((f) => /^https?:\/\//.test(f)) && (
